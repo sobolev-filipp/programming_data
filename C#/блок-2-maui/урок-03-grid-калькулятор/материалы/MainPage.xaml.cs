@@ -6,151 +6,155 @@ namespace CalculatorApp;
 
 public partial class MainPage : ContentPage
 {
-    private double? firstNumber;
-    private string? pendingOperation;
-    private bool startNewNumber = true;
-    private bool hasSecondNumber;
-    private bool afterResult;
-    private bool hasError;
+    // Первое число и знак должны сохраниться до нажатия «=».
+    private double firstNumber = 0;
+    private string operation = "";
+    // После результата или ошибки следующая цифра заменит экран.
+    private bool newNumber = true;
 
     public MainPage()
     {
-        InitializeComponent();
+        InitializeComponent(); // Создаём элементы из XAML.
     }
 
     private void OnDigitClicked(object? sender, EventArgs e)
     {
+        // Получаем именно ту кнопку, которую нажали.
         if (sender is not Button)
+        {
             return;
-
+        }
         Button button = (Button)sender;
-        string digit = button.Text;
 
-        if (hasError || afterResult)
-            Clear();
+        // Ограничиваем длину ввода, чтобы число помещалось на экране.
+        if (!newNumber && DisplayLabel.Text.Length >= 12)
+        {
+            return;
+        }
 
-        if (startNewNumber || DisplayLabel.Text == "0")
-            DisplayLabel.Text = digit;
+        // Начинаем число заново или дописываем цифру справа.
+        if (newNumber || DisplayLabel.Text == "0")
+        {
+            DisplayLabel.Text = button.Text;
+        }
         else
-            DisplayLabel.Text += digit;
-
-        startNewNumber = false;
-        if (pendingOperation is not null)
-            hasSecondNumber = true;
-    }
-
-    private void OnDecimalClicked(object? sender, EventArgs e)
-    {
-        if (hasError || afterResult)
-            Clear();
-
-        string separator = CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator;
-        if (startNewNumber)
-            DisplayLabel.Text = "0" + separator;
-        else if (!DisplayLabel.Text.Contains(separator))
-            DisplayLabel.Text += separator;
-
-        startNewNumber = false;
-        if (pendingOperation is not null)
-            hasSecondNumber = true;
+        {
+            DisplayLabel.Text += button.Text;
+        }
+        newNumber = false;
+        if (operation == "")
+        {
+            OperationLabel.Text = "Ввод числа";
+        }
     }
 
     private void OnOperationClicked(object? sender, EventArgs e)
     {
-        if (sender is not Button button || hasError)
-            return;
-
-        if (!double.TryParse(DisplayLabel.Text, NumberStyles.Float,
-                             CultureInfo.CurrentCulture, out double number))
-            return;
-
-        if (pendingOperation is not null && hasSecondNumber && firstNumber.HasValue)
+        if (sender is not Button)
         {
-            if (pendingOperation == "÷" && number == 0)
+            return;
+        }
+        Button button = (Button)sender;
+
+        // Если второе число ещё не начали вводить, можно сменить знак.
+        if (operation != "")
+        {
+            if (DisplayLabel.Text == "")
             {
-                ShowDivisionError();
-                return;
+                operation = button.Text;
+                OperationLabel.Text = firstNumber + " " + operation;
             }
-            number = Calculate(firstNumber.Value, number, pendingOperation);
-            DisplayLabel.Text = Format(number);
+            // Цепочки действий пока не считаем: сначала нажми «=».
+            return;
         }
 
+        // Label хранит текст. Превращаем его в число.
+        if (!double.TryParse(DisplayLabel.Text, out double number))
+        {
+            return;
+        }
         firstNumber = number;
-        pendingOperation = button.Text;
-        OperationLabel.Text = Format(number) + " " + pendingOperation;
-        startNewNumber = true;
-        hasSecondNumber = false;
-        afterResult = false;
+        operation = button.Text;
+        OperationLabel.Text = firstNumber + " " + operation;
+        DisplayLabel.Text = ""; // Пустой экран ждёт второго числа.
+        newNumber = true;
     }
 
     private void OnEqualsClicked(object? sender, EventArgs e)
     {
-        if (hasError || pendingOperation is null || !firstNumber.HasValue || !hasSecondNumber)
-            return;
-
-        if (!double.TryParse(DisplayLabel.Text, NumberStyles.Float,
-                             CultureInfo.CurrentCulture, out double secondNumber))
-            return;
-
-        if (pendingOperation == "÷" && secondNumber == 0)
+        // Без знака или второго числа считать нечего.
+        if (operation == "")
         {
-            ShowDivisionError();
+            return;
+        }
+        if (!double.TryParse(DisplayLabel.Text, out double secondNumber))
+        {
             return;
         }
 
-        double result = Calculate(firstNumber.Value, secondNumber, pendingOperation);
-        DisplayLabel.Text = Format(result);
-        OperationLabel.Text = "Готово";
-        firstNumber = null;
-        pendingOperation = null;
-        startNewNumber = true;
-        hasSecondNumber = false;
-        afterResult = true;
-    }
-
-    private double Calculate(double left, double right, string operation)
-    {
-        double result = operation switch
+        // Проверяем делитель до выполнения деления.
+        if (operation == "÷" && secondNumber == 0)
         {
-            "+" => left + right,
-            "−" => left - right,
-            "×" => left * right,
-            "÷" => left / right,
-            _ => left
-        };
-        return Math.Round(result, 8);
-    }
+            DisplayLabel.Text = "Ошибка";
+            OperationLabel.Text = "На ноль делить нельзя";
+        }
+        else
+        {
+            double result = 0;
+            // Выбираем одно из четырёх знакомых действий.
+            if (operation == "+")
+            {
+                result = firstNumber + secondNumber;
+            }
+            else if (operation == "−")
+            {
+                result = firstNumber - secondNumber;
+            }
+            else if (operation == "×")
+            {
+                result = firstNumber * secondNumber;
+            }
+            else if (operation == "÷")
+            {
+                result = firstNumber / secondNumber;
+            }
+            DisplayLabel.Text = Math.Round(result, 8).ToString();
+            OperationLabel.Text = "Готово";
+        }
 
-    private string Format(double number)
-    {
-        return number.ToString("G", CultureInfo.CurrentCulture);
-    }
-
-    private void ShowDivisionError()
-    {
-        DisplayLabel.Text = "Ошибка";
-        OperationLabel.Text = "На ноль делить нельзя";
-        firstNumber = null;
-        pendingOperation = null;
-        startNewNumber = true;
-        hasSecondNumber = false;
-        hasError = true;
+        // Вычисление закончено. Старый знак больше не нужен.
+        firstNumber = 0;
+        operation = "";
+        newNumber = true;
     }
 
     private void OnClearClicked(object? sender, EventArgs e)
     {
-        Clear();
-    }
-
-    private void Clear()
-    {
+        // Возвращаем и экран, и память к начальному состоянию.
+        firstNumber = 0;
+        operation = "";
+        newNumber = true;
         DisplayLabel.Text = "0";
         OperationLabel.Text = "Готов к работе";
-        firstNumber = null;
-        pendingOperation = null;
-        startNewNumber = true;
-        hasSecondNumber = false;
-        afterResult = false;
-        hasError = false;
+    }
+
+    private void OnDecimalClicked(object? sender, EventArgs e)
+    {
+        // Дополнение: на разных компьютерах разделитель бывает разным.
+        string separator = CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator;
+        if (newNumber)
+        {
+            DisplayLabel.Text = "0" + separator;
+        }
+        else if (!DisplayLabel.Text.Contains(separator))
+        {
+            // Второй разделитель в одном числе не добавляем.
+            DisplayLabel.Text += separator;
+        }
+        newNumber = false;
+        if (operation == "")
+        {
+            OperationLabel.Text = "Ввод числа";
+        }
     }
 }

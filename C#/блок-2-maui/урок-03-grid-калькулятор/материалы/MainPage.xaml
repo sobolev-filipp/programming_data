@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="CalculatorApp.MainPage"
              BackgroundColor="#EDF2FA">
+    <!-- Прокрутка нужна, если окно ниже клавиатуры. -->
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="14"
                              MaximumWidthRequest="480"
@@ -11,6 +12,7 @@
                    FontAttributes="Bold" TextColor="#183153" />
             <Label Text="Сначала число, затем действие и второе число"
                    TextColor="#425B7A" FontSize="14" />
+            <!-- Экран: подсказка и текущее число. -->
             <Border Stroke="#C6D3E7" StrokeThickness="1"
                     BackgroundColor="White" Padding="16">
                 <VerticalStackLayout Spacing="4">
@@ -22,9 +24,11 @@
                            LineBreakMode="TailTruncation" />
                 </VerticalStackLayout>
             </Border>
+            <!-- Пять строк и четыре равных столбца. -->
             <Grid x:Name="Keypad" RowDefinitions="64,64,64,64,64"
                   ColumnDefinitions="*,*,*,*"
                   RowSpacing="8" ColumnSpacing="8">
+                <!-- Верхний ряд: очистка и операции. -->
                 <Button Grid.Row="0" Grid.Column="0" Text="C"
                         BackgroundColor="#D9E6F7" TextColor="#183153"
                         Clicked="OnClearClicked" />
@@ -46,12 +50,14 @@
                 <Button Grid.Row="2" Grid.Column="0" Text="4" Clicked="OnDigitClicked" />
                 <Button Grid.Row="2" Grid.Column="1" Text="5" Clicked="OnDigitClicked" />
                 <Button Grid.Row="2" Grid.Column="2" Text="6" Clicked="OnDigitClicked" />
+                <!-- Равно занимает три строки. -->
                 <Button Grid.Row="2" Grid.Column="3" Grid.RowSpan="3" Text="="
                         BackgroundColor="#385EA8" TextColor="White"
                         Clicked="OnEqualsClicked" />
                 <Button Grid.Row="3" Grid.Column="0" Text="1" Clicked="OnDigitClicked" />
                 <Button Grid.Row="3" Grid.Column="1" Text="2" Clicked="OnDigitClicked" />
                 <Button Grid.Row="3" Grid.Column="2" Text="3" Clicked="OnDigitClicked" />
+                <!-- Ноль занимает два столбца. -->
                 <Button Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2"
                         Text="0" Clicked="OnDigitClicked" />
                 <Button Grid.Row="4" Grid.Column="2" Text="."
