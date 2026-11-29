@@ -120,7 +120,7 @@ const POOLS = {
   1:'ОАМПНТКИ', 2:'ОАМПНТКИРСЛВЕ', 3:'ОАМПНТКИРСЛВЕУДБЯ',
   4:'ОАМПНТКИРСЛВЕУДБЯГЗЖХШ', 5:'ОАМПНТКИРСЛВЕУДБЯГЗЖХШЙЦЕНЧ'
 };
-function pool(){ return POOLS[Math.min(5, Math.max(1,LESSON_LEVEL>4?5:LESSON_LEVEL))].split(''); }
+function pool(){ const core=POOLS[5]; return (LESSON_LEVEL<=19?core.slice(0,19):LESSON_LEVEL===20?core.slice(0,25):core).split(''); }
 
 // Слова/фразы по уровню (длинный банк — детям хватает, не заканчивается быстро)
 const WORDBANK = {
@@ -130,7 +130,7 @@ const WORDBANK = {
   4:['РАКЕТА','ПИКСЕЛЬ','ДРАКОН','КОМПЬЮТЕР','РИСУНОК','КЛАВИАТУРА','ПРОГРАММА','МОНИТОР','ХУДОЖНИК','АНИМАЦИЯ','ПЕРСОНАЖ','НЕЙРОСЕТЬ','ТЕКСТУРА','ИНТЕРНЕТ','ФАНТАЗИЯ'],
   5:['МОЙ КОТ','ЯРКОЕ ЛЕТО','ПИКСЕЛЬ АРТ','ДОБРЫЙ БИП','МОЯ ИГРА','НОВЫЙ ГЕРОЙ','ЖИВОЙ РОБОТ','ЛЕТАЮ В КОСМОС','СИНИЙ ДРАКОН','МОЙ НОВЫЙ МИР','ЛОВЛЮ ЗВЕЗДЫ','КРУТАЯ ИГРА','ПИКСЕЛЬНЫЙ МИР','ВЕСЕЛЫЙ БИП']
 };
-function words(){ return WORDBANK[Math.min(5, Math.max(1,LESSON_LEVEL>4?5:LESSON_LEVEL))]; }
+function words(){ const base=WORDBANK[5]; if(LESSON_LEVEL<=19)return base.filter(w=>w.length<=12); if(LESSON_LEVEL===20)return base.filter(w=>w.length<=16); return [...base.filter(w=>w.length>=9),'ГОНОЧНАЯ ТРАССА','БЫСТРЫЙ РОБОТ','СЛОЖНЫЙ ПОВОРОТ','ЧЕСТНАЯ ГОНКА']; }
 
 document.getElementById('lvlLabel').textContent='Уровень '+LESSON_LEVEL;
 
@@ -167,7 +167,7 @@ function startMode(m){
   if(m===1){ // Знакомство — полный тур по клавишам уровня (каждую хотя бы раз)
     useHint=true;
     const p=pool();
-    queue=shuffle([...p]); while(queue.length<24) queue.push(...shuffle([...p])); // не короче 24 — дольше тренируем
+    queue=shuffle([...p]); while(queue.length<(LESSON_LEVEL<=19?20:LESSON_LEVEL===20?24:30)) queue.push(...shuffle([...p])); // не короче 24 — дольше тренируем
     total=queue.length;
     document.getElementById('target').textContent='Найди букву на клавиатуре и нажми её:';
     nextLetter();
@@ -179,7 +179,7 @@ function startMode(m){
     nextLetter();
   } else { // Пишем слова — 8 слов
     useHint=(LESSON_LEVEL<=3);
-    queue=shuffle([...words()]); total=Math.min(12, queue.length); queue=queue.slice(0,total);
+    queue=shuffle([...words()]); total=Math.min(LESSON_LEVEL<=19?8:LESSON_LEVEL===20?10:12, queue.length); queue=queue.slice(0,total);
     document.getElementById('letter').classList.add('hidden');
     document.getElementById('word').classList.remove('hidden');
     document.getElementById('target').textContent='Напечатай слово по буквам:';
