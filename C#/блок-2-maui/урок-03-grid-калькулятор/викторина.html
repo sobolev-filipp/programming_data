@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Викторина — Урок 3: Grid и калькулятор</title>
+<style>
+:root{--bg1:#493789;--bg2:#8a65b1;--card:#fff;--ink:#1c2541;--accent:#6246a7;--soft:#eee8f8;--ok:#15744e;--bad:#aa2f4d}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,var(--bg1),var(--bg2));font-family:Segoe UI,system-ui,sans-serif;color:var(--ink)}
+.app{width:min(760px,100%);background:var(--card);border-radius:22px;padding:28px;box-shadow:0 24px 70px #1a153950}
+h1{font-size:26px;margin:0 0 6px}.sub{margin:0 0 18px;color:#5e6680}.bar{height:10px;border-radius:99px;background:var(--soft);overflow:hidden}.bar span{display:block;height:100%;background:var(--accent);transition:width .25s}
+.meta{display:flex;justify-content:space-between;margin:14px 0;color:#56617a;font-size:14px}.question{font-size:21px;font-weight:700;line-height:1.4;margin:10px 0 18px}.options{display:grid;gap:10px}
+.option{width:100%;border:2px solid #dadce7;background:#fff;border-radius:12px;padding:14px;text-align:left;font-size:17px;color:var(--ink);cursor:pointer}.option:hover:not(:disabled),.option:focus-visible{border-color:var(--accent);background:var(--soft)}.option:disabled{cursor:default}.option.ok{border-color:var(--ok);background:#dcf6e9}.option.bad{border-color:var(--bad);background:#ffe8ee}
+.feedback{min-height:48px;line-height:1.4;margin:14px 0;color:#3e4861}.next{border:0;border-radius:12px;padding:13px 20px;background:var(--accent);color:#fff;font-size:17px;font-weight:700;cursor:pointer}.next:focus-visible{outline:3px solid #222}.hint{color:#667087;font-size:13px;margin:18px 0 0}
+</style>
+</head>
+<body>
+<main class="app" id="app" aria-live="polite"></main>
+<script>
+const bank=[
+ {q:'Как Grid размещает элементы?',a:['По строкам и столбцам','Только слева направо','Только сверху вниз','По времени добавления'],e:'Grid использует адрес из строки и столбца.'},
+ {q:'Какой индекс у первой строки Grid?',a:['0','1','-1','2'],e:'Нумерация начинается с нуля.'},
+ {q:'Что означает Grid.Column="2"?',a:['Третий столбец','Второй столбец','Два столбца сразу','Столбец шириной 2'],e:'Индекс 2 — третий по счёту.'},
+ {q:'Для чего нужен Grid.ColumnSpan="2"?',a:['Занять два столбца','Начать со столбца 2','Добавить два столбца','Сделать зазор 2'],e:'Span — количество занятых ячеек.'},
+ {q:'Что задаёт RowDefinitions="Auto,*"?',a:['Высоты двух строк','Ширины двух столбцов','Адрес двух кнопок','Два обработчика'],e:'RowDefinitions описывает строки; Auto по содержимому, * — остаток.'},
+ {q:'Две колонки *,2*: как делится остаток?',a:['Одна и две доли','Две равные доли','Две и одна доля','Одна и три доли'],e:'2* вдвое больше * при одинаковых условиях.'},
+ {q:'Что в Grid означает Auto?',a:['По содержимому','Фиксированный размер','Доля остатка','Размер родителя'],e:'Auto подстраивается под содержимое.'},
+ {q:'Где записывают Grid.Row для кнопки?',a:['На самой кнопке','В RowDefinition','В ColumnDefinition','В обработчике Clicked'],e:'Это присоединённое свойство дочернего элемента.'},
+ {q:'Для чего нужен ColumnSpacing?',a:['Зазор колонок','Внутренний отступ','Ширина колонки','Внешний отступ'],e:'ColumnSpacing задаёт место между столбцами.'},
+ {q:'Что делает Padding у Grid?',a:['Отступ внутри сетки','Отступ вне кнопки','Высоту первой строки','Ширину всех колонок'],e:'Padding отодвигает содержимое от границы контейнера.'},
+ {q:'Где находится Text нажатой кнопки?',a:['В Button из sender','В EventArgs через e','В свойстве Grid.Row','В тексте ContentPage'],e:'sender указывает на кнопку, из неё читают Text.'},
+ {q:'Зачем проверять sender перед (Button)sender?',a:['Проверить тип объекта','Получить надпись кнопки','Проверить индекс сетки','Изменить цвет кнопки'],e:'Неверное приведение вызовет ошибку.'},
+ {q:'Почему первое число хранится в поле класса?',a:['Оно нужно при следующем нажатии','Оно задаёт цвет кнопок','Оно создаёт строки Grid','Оно заменяет InitializeComponent'],e:'Поле остаётся доступным между вызовами обработчиков.'},
+ {q:'Что делать при 8 ÷ 0 = ?',a:['Показать ошибку','Показать прежнее число','Показать ноль на экране','Повторить действие ÷'],e:'Ноль проверяют до вычисления.'},
+ {q:'Что даёт double.TryParse при неверном тексте?',a:['Вернёт false без ошибки','Вернёт true','Выдаст исключение','Вернёт строку'],e:'TryParse сообщает об успехе логическим значением.'},
+ {q:'После 12 + и сразу = что разумно сделать?',a:['Подождать ввода второго числа','Удвоить 12','Показать ошибку Grid','Очистить всю страницу'],e:'Без второго числа вычислять нечего.'},
+ {q:'После результата 20 нажали цифру 3. Что показать?',a:['Новое число 3','Продолжение 203','Старое число 20','Произведение 60'],e:'Новая цифра после = начинает новый ввод.'},
+ {q:'Что делает InitializeComponent()?',a:['Создаёт элементы из XAML','Вычисляет результат','Создаёт разметку Grid','Устанавливает пакеты'],e:'Метод создаёт элементы страницы и связывает события.'}
+];
+const app=document.getElementById('app');let questions=[],index=0,score=0,locked=false,finished=false;
+function shuffle(items){for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}return items;}
+function start(){questions=shuffle(bank.map(item=>({q:item.q,e:item.e,options:shuffle(item.a.map((text,i)=>({text,correct:i===0})))})));index=0;score=0;locked=false;finished=false;render();}
+function render(){if(index>=questions.length){finished=true;app.innerHTML='';const h=document.createElement('h1');h.textContent='Итог викторины';app.append(h);const p=document.createElement('p');p.textContent=`Верно: ${score} из ${questions.length}`;app.append(p);const b=document.createElement('button');b.className='next';b.textContent='Пройти ещё раз';b.onclick=start;app.append(b);return;}
+ const item=questions[index];app.innerHTML='';const h=document.createElement('h1');h.textContent='Grid и калькулятор';app.append(h);const sub=document.createElement('p');sub.className='sub';sub.textContent='Урок 3 · C# + MAUI';app.append(sub);const bar=document.createElement('div');bar.className='bar';const fill=document.createElement('span');fill.style.width=`${index/questions.length*100}%`;bar.append(fill);app.append(bar);const meta=document.createElement('div');meta.className='meta';meta.innerHTML=`<span>Вопрос ${index+1} из ${questions.length}</span><span>Очки: ${score}</span>`;app.append(meta);const q=document.createElement('div');q.className='question';q.textContent=item.q;app.append(q);const opts=document.createElement('div');opts.className='options';item.options.forEach((opt,n)=>{const button=document.createElement('button');button.className='option';button.textContent=`${n+1}. ${opt.text}`;button.onclick=()=>answer(n);opts.append(button);});app.append(opts);const fb=document.createElement('div');fb.className='feedback';fb.id='feedback';fb.setAttribute('role','status');app.append(fb);const next=document.createElement('button');next.className='next';next.id='next';next.textContent=index===questions.length-1?'Показать итог':'Следующий вопрос';next.hidden=true;next.onclick=advance;app.append(next);const hint=document.createElement('p');hint.className='hint';hint.textContent='Клавиши 1–4 — выбрать ответ, Enter — следующий вопрос';app.append(hint);}
+function answer(n){if(locked||finished)return;locked=true;const item=questions[index],chosen=item.options[n];if(chosen.correct)score++;const buttons=app.querySelectorAll('.option');buttons.forEach((button,k)=>{button.disabled=true;if(item.options[k].correct)button.classList.add('ok');else if(k===n)button.classList.add('bad');});app.querySelector('.meta span:last-child').textContent=`Очки: ${score}`;const fb=app.querySelector('#feedback');fb.textContent=(chosen.correct?'Верно. ':'Неверно. ')+item.e;app.querySelector('#next').hidden=false;}
+function advance(){if(!locked||finished)return;index++;locked=false;render();}
+document.addEventListener('keydown',event=>{if(finished)return;if(event.key>='1'&&event.key<='4'&&!locked)answer(Number(event.key)-1);else if(event.key==='Enter'&&locked)advance();});start();
+</script>
+</body>
+</html>
