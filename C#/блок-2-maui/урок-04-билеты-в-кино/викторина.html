@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Викторина — Урок 4: билет в кино</title>
+<style>
+:root{--bg1:#6b3f58;--bg2:#c58c69;--card:#fff;--ink:#30283b;--accent:#704763;--soft:#f5e9ef;--ok:#15744e;--bad:#aa2f4d}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,var(--bg1),var(--bg2));font-family:Segoe UI,system-ui,sans-serif;color:var(--ink)}
+.app{width:min(760px,100%);background:var(--card);border-radius:22px;padding:28px;box-shadow:0 24px 70px #24172250}
+h1{font-size:26px;margin:0 0 6px}.sub{margin:0 0 18px;color:#686071}.bar{height:10px;border-radius:99px;background:var(--soft);overflow:hidden}.bar span{display:block;height:100%;background:var(--accent);transition:width .25s}
+.meta{display:flex;justify-content:space-between;margin:14px 0;color:#6b6070;font-size:14px}.question{font-size:21px;font-weight:700;line-height:1.4;margin:10px 0 18px}.options{display:grid;gap:10px}
+.option{width:100%;border:2px solid #e1d8df;background:#fff;border-radius:12px;padding:14px;text-align:left;font-size:17px;color:var(--ink);cursor:pointer}.option:hover:not(:disabled),.option:focus-visible{border-color:var(--accent);background:var(--soft)}.option:disabled{cursor:default}.option.ok{border-color:var(--ok);background:#dcf6e9}.option.bad{border-color:var(--bad);background:#ffe8ee}
+.feedback{min-height:48px;line-height:1.4;margin:14px 0;color:#514655}.next{border:0;border-radius:12px;padding:13px 20px;background:var(--accent);color:#fff;font-size:17px;font-weight:700;cursor:pointer}.next:focus-visible{outline:3px solid #222}.hint{color:#716877;font-size:13px;margin:18px 0 0}
+</style>
+</head>
+<body>
+<main class="app" id="app" aria-live="polite"></main>
+<script>
+const bank=[
+ {q:'Какое поле удобнее для многострочного пожелания?',a:['Editor','Entry','Picker','Button'],e:'Editor принимает текст в несколько строк.'},
+ {q:'Где находится введённое имя?',a:['В Text','В Placeholder','В MaxLength','В Keyboard'],e:'Text — введённый текст, Placeholder — подсказка.'},
+ {q:'Когда возникает Entry.Completed?',a:['После Enter','После каждой буквы','После выбора фильма','После нажатия кнопки'],e:'Completed сообщает о завершении ввода.'},
+ {q:'Откуда Completed берёт текст поля?',a:['Из Entry.Text','Из EventArgs','Из Picker.Items','Из Button.Text'],e:'EventArgs не содержит введённую строку.'},
+ {q:'Что хранит e.NewTextValue?',a:['Новый текст','Прежний текст','Название события','Имя редактора'],e:'NewTextValue — новый текст; OldTextValue — прежний.'},
+ {q:'Если Editor.Text меняет программа, TextChanged...',a:['Тоже может возникнуть','Никогда не возникнет','Станет Clicked','Очистит Editor'],e:'Событие реагирует на изменение текста, не только на клавиатуру.'},
+ {q:'Что делает MaxLength="80"?',a:['Лимит символов','Делает высоту 80','Проверяет число 80','Скрывает 80 строк'],e:'MaxLength ограничивает количество символов.'},
+ {q:'Зачем нужен HeightRequest у Editor?',a:['Запросить высоту поля','Выбрать цвет поля','Ограничить длину текста','Проверить текст'],e:'В уроке поле получает фиксированную запрашиваемую высоту.'},
+ {q:'Что вернёт int.TryParse для слова «два»?',a:['false','true','число 2','строку два'],e:'Слово нельзя прочитать как целое число.'},
+ {q:'Число 0 успешно прочитано. Можно создать билет?',a:['Нет, вне диапазона','Да, число целое','Да, это первый пункт','Нет, нужен Editor'],e:'Формат верен, но разрешено только от 1 до 5.'},
+ {q:'Что означает SelectedIndex = -1?',a:['Фильм не выбран','Выбран первый фильм','Выбран третий фильм','Список пустой'],e:'Пока выбора нет, индекс -1.'},
+ {q:'Когда можно читать FilmPicker.Items[index]?',a:['Когда индекс проверен','До выбора фильма','После ввода пожелания','После выбора любого поля'],e:'Сначала исключаем -1, затем читаем элемент.'},
+ {q:'Один билет 350 ₽. Сколько стоят два?',a:['700 ₽','350 ₽','175 ₽','1050 ₽'],e:'Стоимость одного билета умножаем на количество.'},
+ {q:'Почему старый билет скрывают перед проверками?',a:['Чтобы не показывать устаревший','Чтобы очистить имя зрителя','Чтобы закрыть приложение','Чтобы сменить фильм'],e:'После новой ошибки прежний успешный билет вводил бы в заблуждение.'},
+ {q:'Что делает return; после ошибки?',a:['Остановит метод','Повторяет проверку','Создаёт билет','Очищает все поля'],e:'Метод перестаёт выполнять следующие строки.'},
+ {q:'Где размещают метод OnCreateClicked?',a:['Внутри MainPage','Внутри XAML-тега','Внутри csproj','Внутри другого метода'],e:'Обработчик — метод класса страницы, вне конструктора.'},
+ {q:'Пожелание пусто. Что делать с его строкой в билете?',a:['Не добавлять её','Добавить пробел','Показать ошибку','Повторить имя'],e:'Пожелание необязательное, лишняя строка не нужна.'},
+ {q:'Что делает Keyboard="Numeric" у Entry?',a:['Помогает вводить цифры','Проверяет диапазон','Запрещает вставку букв','Считает стоимость'],e:'Клавиатура помогает вводу; данные всё равно проверяют в C#.'}
+];
+const app=document.getElementById('app');let questions=[],index=0,score=0,locked=false,finished=false;
+function shuffle(items){for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}return items;}
+function start(){questions=shuffle(bank.map(item=>({q:item.q,e:item.e,options:shuffle(item.a.map((text,i)=>({text,correct:i===0})))})));index=0;score=0;locked=false;finished=false;render();}
+function render(){if(index>=questions.length){finished=true;app.innerHTML='';const h=document.createElement('h1');h.textContent='Итог викторины';app.append(h);const p=document.createElement('p');p.textContent=`Верно: ${score} из ${questions.length}`;app.append(p);const b=document.createElement('button');b.className='next';b.textContent='Пройти ещё раз';b.onclick=start;app.append(b);return;}
+ const item=questions[index];app.innerHTML='';const h=document.createElement('h1');h.textContent='Билет в кино';app.append(h);const sub=document.createElement('p');sub.className='sub';sub.textContent='Урок 4 · C# + MAUI';app.append(sub);const bar=document.createElement('div');bar.className='bar';const fill=document.createElement('span');fill.style.width=`${index/questions.length*100}%`;bar.append(fill);app.append(bar);const meta=document.createElement('div');meta.className='meta';meta.innerHTML=`<span>Вопрос ${index+1} из ${questions.length}</span><span>Очки: ${score}</span>`;app.append(meta);const q=document.createElement('div');q.className='question';q.textContent=item.q;app.append(q);const opts=document.createElement('div');opts.className='options';item.options.forEach((opt,n)=>{const button=document.createElement('button');button.className='option';button.textContent=`${n+1}. ${opt.text}`;button.onclick=()=>answer(n);opts.append(button);});app.append(opts);const fb=document.createElement('div');fb.className='feedback';fb.id='feedback';fb.setAttribute('role','status');app.append(fb);const next=document.createElement('button');next.className='next';next.id='next';next.textContent=index===questions.length-1?'Показать итог':'Следующий вопрос';next.hidden=true;next.onclick=advance;app.append(next);const hint=document.createElement('p');hint.className='hint';hint.textContent='Клавиши 1–4 — выбрать ответ, Enter — следующий вопрос';app.append(hint);}
+function answer(n){if(locked||finished)return;locked=true;const item=questions[index],chosen=item.options[n];if(chosen.correct)score++;const buttons=app.querySelectorAll('.option');buttons.forEach((button,k)=>{button.disabled=true;if(item.options[k].correct)button.classList.add('ok');else if(k===n)button.classList.add('bad');});app.querySelector('.meta span:last-child').textContent=`Очки: ${score}`;const fb=app.querySelector('#feedback');fb.textContent=(chosen.correct?'Верно. ':'Неверно. ')+item.e;app.querySelector('#next').hidden=false;}
+function advance(){if(!locked||finished)return;index++;locked=false;render();}
+document.addEventListener('keydown',event=>{if(finished)return;if(event.key>='1'&&event.key<='4'&&!locked)answer(Number(event.key)-1);else if(event.key==='Enter'&&locked)advance();});start();
+</script>
+</body>
+</html>

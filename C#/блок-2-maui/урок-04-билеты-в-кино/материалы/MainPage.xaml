@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CinemaApp.MainPage"
+             BackgroundColor="#F7F1EB">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12"
+                             MaximumWidthRequest="500"
+                             HorizontalOptions="Center">
+            <Label Text="Билет в кино" FontSize="28"
+                   FontAttributes="Bold" TextColor="#3C2B3F" />
+            <Label Text="Заполни форму и нажми «Создать билет»"
+                   TextColor="#655869" />
+
+            <Label Text="Твоё имя" FontAttributes="Bold" />
+            <Entry x:Name="NameEntry" Placeholder="Например, Маша"
+                   MaxLength="30" Completed="OnNameCompleted" />
+            <Label x:Name="GreetingLabel" Text="Имя пока не введено"
+                   TextColor="#655869" />
+
+            <Label Text="Фильм" FontAttributes="Bold" />
+            <Picker x:Name="FilmPicker" Title="Выбери фильм">
+                <Picker.Items>
+                    <x:String>Секреты океана</x:String>
+                    <x:String>Полёт к звёздам</x:String>
+                    <x:String>Маленький робот</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <Label Text="Сколько билетов? (от 1 до 5)"
+                   FontAttributes="Bold" />
+            <Entry x:Name="CountEntry" Placeholder="Например, 2"
+                   Keyboard="Numeric" MaxLength="2" />
+
+            <Label Text="Пожелание (необязательно)"
+                   FontAttributes="Bold" />
+            <Editor x:Name="WishEditor"
+                    Placeholder="Например, места рядом"
+                    HeightRequest="100" MaxLength="80"
+                    TextChanged="OnWishChanged" />
+            <Label x:Name="LengthLabel" Text="Символов: 0 из 80"
+                   TextColor="#655869" />
+
+            <Button Text="Создать билет" Clicked="OnCreateClicked"
+                    BackgroundColor="#704763" TextColor="White" />
+            <Label x:Name="StatusLabel" Text="Проверь данные перед созданием"
+                   TextColor="#704763" />
+
+            <Border x:Name="TicketCard" IsVisible="False"
+                    Stroke="#704763" StrokeThickness="2"
+                    Padding="18" BackgroundColor="White">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="КИНОТЕАТР «ЛУНА»" FontSize="18"
+                           FontAttributes="Bold" TextColor="#704763" />
+                    <Label x:Name="TicketLabel" Text=""
+                           FontSize="17" TextColor="#3C2B3F" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
