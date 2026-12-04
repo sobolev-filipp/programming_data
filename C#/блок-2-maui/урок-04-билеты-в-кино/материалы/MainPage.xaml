@@ -19,13 +19,16 @@
                    TextColor="#655869" />
 
             <Label Text="Фильм" FontAttributes="Bold" />
-            <Picker x:Name="FilmPicker" Title="Выбери фильм">
+            <Picker x:Name="FilmPicker" Title="Выбери фильм"
+                    SelectedIndexChanged="OnFilmChanged">
                 <Picker.Items>
                     <x:String>Секреты океана</x:String>
                     <x:String>Полёт к звёздам</x:String>
                     <x:String>Маленький робот</x:String>
                 </Picker.Items>
             </Picker>
+            <Label x:Name="PriceLabel" Text="Выбери фильм, чтобы увидеть цену"
+                   TextColor="#704763" />
 
             <Label Text="Сколько билетов? (от 1 до 5)"
                    FontAttributes="Bold" />

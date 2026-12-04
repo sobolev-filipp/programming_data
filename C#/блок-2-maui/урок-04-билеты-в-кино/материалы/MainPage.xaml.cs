@@ -1,10 +1,13 @@
 using System;
+using System.Collections.Generic;
 using Microsoft.Maui.Controls;
 
 namespace CinemaApp;
 
 public partial class MainPage : ContentPage
 {
+    private List<int> filmPrices = new List<int> { 300, 350, 400 };
+
     public MainPage()
     {
         InitializeComponent();
@@ -27,6 +30,17 @@ public partial class MainPage : ContentPage
     {
         string newText = e.NewTextValue ?? "";
         LengthLabel.Text = "Символов: " + newText.Length + " из 80";
+    }
+
+    private void OnFilmChanged(object? sender, EventArgs e)
+    {
+        int index = FilmPicker.SelectedIndex;
+        if (index < 0)
+        {
+            PriceLabel.Text = "Выбери фильм, чтобы увидеть цену";
+            return;
+        }
+        PriceLabel.Text = "Цена одного билета: " + filmPrices[index] + " ₽";
     }
 
     private void OnCreateClicked(object? sender, EventArgs e)
@@ -59,15 +73,7 @@ public partial class MainPage : ContentPage
         }
 
         string film = FilmPicker.Items[filmIndex];
-        int price = 300;
-        if (filmIndex == 1)
-        {
-            price = 350;
-        }
-        else if (filmIndex == 2)
-        {
-            price = 400;
-        }
+        int price = filmPrices[filmIndex];
         int total = price * count;
 
         string wish = (WishEditor.Text ?? "").Trim();
