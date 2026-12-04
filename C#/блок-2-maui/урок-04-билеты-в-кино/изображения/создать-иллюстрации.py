@@ -59,12 +59,17 @@ def label(y,s,heavy=False,size=19,color=INK):d.text((42,y),s,font=f(size,heavy),
 def field(y,s,height=55):
     d.rounded_rectangle((40,y,600,y+height),radius=10,fill='white',outline=LINE,width=2)
     d.text((58,y+height/2),s,font=f(19),fill='#756D77',anchor='lm')
+def picker(y,s):
+    d.rounded_rectangle((40,y,600,y+55),radius=10,fill='white',outline=PURPLE,width=2)
+    d.text((58,y+27),s,font=f(19),fill=INK,anchor='lm')
+    # Стрелка показывает, что фильм выбирают из списка, а не вводят вручную.
+    d.line([(562,y+23),(572,y+33),(582,y+23)],fill=PURPLE,width=3,joint='curve')
 label(32,'Билет в кино',True,30)
 label(83,'Заполни форму и нажми «Создать билет»',size=17,color='#655869')
 label(125,'Твоё имя',True);field(155,'Маша')
 label(219,'Привет, Маша!',size=16,color='#655869')
-label(260,'Фильм',True);field(290,'Полёт к звёздам')
-label(352,'Цена одного билета: 350 ₽',size=16,color=PURPLE)
+label(260,'Фильм',True);picker(290,'Полёт к звёздам')
+label(352,'Цена одного билета: 350 ₽',size=19,color=PURPLE)
 label(392,'Сколько билетов? (от 1 до 5)',True);field(422,'2')
 label(492,'Пожелание (необязательно)',True);field(523,'Места рядом',100)
 label(631,'Символов: 11 из 80',size=16,color='#655869')
