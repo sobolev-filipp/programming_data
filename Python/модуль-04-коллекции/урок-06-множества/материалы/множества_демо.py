@@ -39,3 +39,6 @@ print("-" * 40)
 print("union:", post1.union(post2))
 print("intersection:", post1.intersection(post2))
 print("difference:", post1.difference(post2))
+
+print("Симметрическая разность:", post1 ^ post2)
+print("symmetric_difference:", post1.symmetric_difference(post2))
