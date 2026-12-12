@@ -10,7 +10,7 @@
 | 2 | [Конструктор космического корабля](урок-02-макеты-stack/урок.md) | VerticalStackLayout, HorizontalStackLayout, Border, Margin, Padding, Spacing, ScrollView | Посадочный талон, панель космической станции | Переработан |
 | 3 | [Калькулятор](урок-03-grid-калькулятор/урок.md) | Grid, Auto, *, RowSpan, ColumnSpan, sender, поля состояния | Лифт, игровое поле, табло | Переработан |
 | 4 | [Генератор билетов в кино](урок-04-билеты-в-кино/урок.md) | Editor, TextChanged, Completed, TryParse; повтор Entry и Picker | Заявка на экскурсию, школьный спектакль, приглашение | Переработан |
-| 5 | Конструктор пиццы | Picker, RadioButton, CheckBox | Комплектация велосипеда, выбор экскурсии | Запланирован |
+| 5 | [Конструктор пиццы](урок-05-конструктор-пиццы/урок.md) | RadioButton и группы, повтор Picker и CheckBox, общий пересчёт | Комплектация велосипеда, выбор экскурсии | Переработан |
 | 6 | Умный дом | Switch, Slider, Stepper, ProgressBar | Настройка звука, зарядная станция | Запланирован |
 | 7 | Планировщик путешествия | DatePicker, TimePicker, DateTime, TimeSpan | Таймер до события, бронь отеля | Запланирован |
 | 8 | Меню кафе | Style, Setter, StaticResource, AppThemeBinding | Каталог книг, экран музея | Запланирован |

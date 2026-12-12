@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PizzaApp.MainPage"
+             BackgroundColor="#FFF8F0">
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="12"
+                             MaximumWidthRequest="500"
+                             HorizontalOptions="Center">
+            <Label Text="Собери пиццу" FontSize="28"
+                   FontAttributes="Bold" TextColor="#653B27" />
+            <Label Text="Выбери размер, основу и добавки"
+                   TextColor="#725E50" />
+
+            <Label Text="Размер" FontAttributes="Bold" />
+            <RadioButton x:Name="SmallRadio" Content="Маленькая — 300 ₽"
+                         GroupName="PizzaSize" CheckedChanged="OnChoiceChanged" />
+            <RadioButton x:Name="MediumRadio" Content="Средняя — 400 ₽"
+                         GroupName="PizzaSize" CheckedChanged="OnChoiceChanged" />
+            <RadioButton x:Name="LargeRadio" Content="Большая — 500 ₽"
+                         GroupName="PizzaSize" CheckedChanged="OnChoiceChanged" />
+
+            <Label Text="Основа" FontAttributes="Bold" />
+            <Picker x:Name="BasePicker" Title="Выбери основу"
+                    SelectedIndexChanged="OnBaseChanged">
+                <Picker.Items>
+                    <x:String>Тонкая</x:String>
+                    <x:String>Пышная</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <Label Text="Добавки" FontAttributes="Bold" />
+            <HorizontalStackLayout Spacing="8">
+                <CheckBox x:Name="CheeseCheck" CheckedChanged="OnChoiceChanged" />
+                <Label Text="Сыр +50 ₽" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+            <HorizontalStackLayout Spacing="8">
+                <CheckBox x:Name="MushroomCheck" CheckedChanged="OnChoiceChanged" />
+                <Label Text="Грибы +40 ₽" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <Label x:Name="PriceLabel" Text="Сначала выбери размер"
+                   FontSize="20" FontAttributes="Bold" TextColor="#A34822" />
+            <Button Text="Оформить заказ" Clicked="OnOrderClicked"
+                    BackgroundColor="#A34822" TextColor="White" />
+            <Label x:Name="OrderLabel" Text="Заказ пока не оформлен"
+                   TextColor="#653B27" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Викторина — Урок 5: конструктор пиццы</title>
+<style>
+:root{--bg1:#864321;--bg2:#dfb46c;--card:#fff;--ink:#30283b;--accent:#a34822;--soft:#fff0df;--ok:#15744e;--bad:#aa2f4d}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,var(--bg1),var(--bg2));font-family:Segoe UI,system-ui,sans-serif;color:var(--ink)}
+.app{width:min(760px,100%);background:var(--card);border-radius:22px;padding:28px;box-shadow:0 24px 70px #24172250}
+h1{font-size:26px;margin:0 0 6px}.sub{margin:0 0 18px;color:#686071}.bar{height:10px;border-radius:99px;background:var(--soft);overflow:hidden}.bar span{display:block;height:100%;background:var(--accent);transition:width .25s}
+.meta{display:flex;justify-content:space-between;margin:14px 0;color:#6b6070;font-size:14px}.question{font-size:21px;font-weight:700;line-height:1.4;margin:10px 0 18px}.options{display:grid;gap:10px}
+.option{width:100%;border:2px solid #e1d8df;background:#fff;border-radius:12px;padding:14px;text-align:left;font-size:17px;color:var(--ink);cursor:pointer}.option:hover:not(:disabled),.option:focus-visible{border-color:var(--accent);background:var(--soft)}.option:disabled{cursor:default}.option.ok{border-color:var(--ok);background:#dcf6e9}.option.bad{border-color:var(--bad);background:#ffe8ee}
+.feedback{min-height:48px;line-height:1.4;margin:14px 0;color:#514655}.next{border:0;border-radius:12px;padding:13px 20px;background:var(--accent);color:#fff;font-size:17px;font-weight:700;cursor:pointer}.next:focus-visible{outline:3px solid #222}.hint{color:#716877;font-size:13px;margin:18px 0 0}
+</style>
+</head>
+<body>
+<main class="app" id="app" aria-live="polite"></main>
+<script>
+const bank=[
+ {q:'Что выбирают RadioButton одной группы?',a:['Один вариант','Несколько вариантов','Любой текст','Число из поля'],e:'Кнопки одной группы оставляют один выбранный вариант.'},
+ {q:'Что связывает три размера пиццы?',a:['Один GroupName','Один TextColor','Один MaxLength','Один Placeholder'],e:'Одинаковый GroupName объединяет размеры.'},
+ {q:'Каким элементом выбрать сыр и грибы вместе?',a:['CheckBox','RadioButton','Picker','Entry'],e:'Независимые флажки допускают оба выбора.'},
+ {q:'Где у RadioButton хранится выбор?',a:['IsChecked','IsVisible','IsEnabled','Content'],e:'IsChecked сообщает, отмечен ли элемент.'},
+ {q:'Что показывает e.Value у CheckedChanged?',a:['Новое состояние','Старую цену','Название группы','Индекс пункта'],e:'Аргумент передаёт новое логическое состояние.'},
+ {q:'Что может случиться при смене RadioButton?',a:['Два вызова события','Два размера в группе','Удаление Picker','Изменение XAML'],e:'Событие бывает у прежнего и нового варианта.'},
+ {q:'Что означает SelectedIndex = -1 у Picker?',a:['Выбора пока нет','Выбран первый пункт','Выбрана основа','Список удалён'],e:'Индекс -1 означает отсутствие выбора.'},
+ {q:'Где искать выбранную основу при событии Picker?',a:['В Items по индексу','В EventArgs события','В GroupName','В IsChecked'],e:'EventArgs не содержит выбранный текст.'},
+ {q:'Средняя 400 ₽ и сыр 50 ₽. Сколько всего?',a:['450 ₽','400 ₽','350 ₽','500 ₽'],e:'Складываем цену размера и выбранной добавки.'},
+ {q:'Большая 500 ₽, сыр 50 ₽, грибы 40 ₽. Итог?',a:['590 ₽','540 ₽','550 ₽','490 ₽'],e:'500 + 50 + 40 = 590.'},
+ {q:'Сняли сыр. Что делать с ценой?',a:['Пересчитать заново','Добавить 50 ₽','Оставить прежнюю цену','Очистить основу'],e:'Общий метод читает текущие состояния заново.'},
+ {q:'Для чего нужен UpdatePrice()?',a:['Общий пересчёт','Создание проекта','Выбор платформы','Открытие файла'],e:'Один метод считает цену для разных событий.'},
+ {q:'Почему два if для сыра и грибов?',a:['Оба могут войти','Один выключает другой','Индексы равны','Оба обязательны'],e:'Добавки независимы.'},
+ {q:'Что делать до Items[index]?',a:['Проверить индекс','Прибавить стоимость сыра','Создать кнопку','Сменить цвет'],e:'При -1 нельзя читать пункт списка.'},
+ {q:'Когда старый заказ становится неактуален?',a:['После изменения выбора','После повторной сборки','После открытия XAML','После запуска среды'],e:'Новый выбор меняет данные заказа.'},
+ {q:'Что определяет Content у RadioButton?',a:['Надпись варианта','Название всей группы','Цену в C#','Индекс основы'],e:'Content показывает текст рядом с кружком.'},
+ {q:'Какой тип у CheckedChangedEventArgs.Value?',a:['bool','int','string','double'],e:'Новое состояние бывает true или false.'},
+ {q:'Можно ли выбрать сыр без грибов?',a:['Да, флажки отдельны','Нет, одна группа','Нет, нужен Picker','Только через кнопку'],e:'Каждый CheckBox хранит свой выбор.'},
+];
+const app=document.getElementById('app');let questions=[],index=0,score=0,locked=false,finished=false;
+function shuffle(items){for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}return items;}
+function start(){questions=shuffle(bank.map(item=>({q:item.q,e:item.e,options:shuffle(item.a.map((text,i)=>({text,correct:i===0})))})));index=0;score=0;locked=false;finished=false;render();}
+function render(){if(index>=questions.length){finished=true;app.innerHTML='';const h=document.createElement('h1');h.textContent='Итог викторины';app.append(h);const p=document.createElement('p');p.textContent=`Верно: ${score} из ${questions.length}`;app.append(p);const b=document.createElement('button');b.className='next';b.textContent='Пройти ещё раз';b.onclick=start;app.append(b);return;}
+ const item=questions[index];app.innerHTML='';const h=document.createElement('h1');h.textContent='Конструктор пиццы';app.append(h);const sub=document.createElement('p');sub.className='sub';sub.textContent='Урок 5 · C# + MAUI';app.append(sub);const bar=document.createElement('div');bar.className='bar';const fill=document.createElement('span');fill.style.width=`${index/questions.length*100}%`;bar.append(fill);app.append(bar);const meta=document.createElement('div');meta.className='meta';meta.innerHTML=`<span>Вопрос ${index+1} из ${questions.length}</span><span>Очки: ${score}</span>`;app.append(meta);const q=document.createElement('div');q.className='question';q.textContent=item.q;app.append(q);const opts=document.createElement('div');opts.className='options';item.options.forEach((opt,n)=>{const button=document.createElement('button');button.className='option';button.textContent=`${n+1}. ${opt.text}`;button.onclick=()=>answer(n);opts.append(button);});app.append(opts);const fb=document.createElement('div');fb.className='feedback';fb.id='feedback';fb.setAttribute('role','status');app.append(fb);const next=document.createElement('button');next.className='next';next.id='next';next.textContent=index===questions.length-1?'Показать итог':'Следующий вопрос';next.hidden=true;next.onclick=advance;app.append(next);const hint=document.createElement('p');hint.className='hint';hint.textContent='Клавиши 1–4 — выбрать ответ, Enter — следующий вопрос';app.append(hint);}
+function answer(n){if(locked||finished)return;locked=true;const item=questions[index],chosen=item.options[n];if(chosen.correct)score++;const buttons=app.querySelectorAll('.option');buttons.forEach((button,k)=>{button.disabled=true;if(item.options[k].correct)button.classList.add('ok');else if(k===n)button.classList.add('bad');});app.querySelector('.meta span:last-child').textContent=`Очки: ${score}`;const fb=app.querySelector('#feedback');fb.textContent=(chosen.correct?'Верно. ':'Неверно. ')+item.e;app.querySelector('#next').hidden=false;}
+function advance(){if(!locked||finished)return;index++;locked=false;render();}
+document.addEventListener('keydown',event=>{if(finished)return;if(event.key>='1'&&event.key<='4'&&!locked)answer(Number(event.key)-1);else if(event.key==='Enter'&&locked)advance();});start();
+</script>
+</body>
+</html>
