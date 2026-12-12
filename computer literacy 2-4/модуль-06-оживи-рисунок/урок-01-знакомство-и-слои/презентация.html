@@ -1,125 +1,30 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Урок 25 — Знакомство с Krita и слои</title>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Урок 25 · Портал Бипа</title>
 <style>
-  :root{--ink:#2b2350;--yellow:#ffd23f;--blue:#43b7ff;--green:#37c871;--pink:#ff7ab6;--purple:#8a5cf6;--orange:#ff9e45;}
-  *{box-sizing:border-box;margin:0;padding:0;font-family:'Comic Sans MS','Segoe UI',system-ui,sans-serif;}
-  html,body{height:100%;}
-  body{background:#2a1a40;overflow:hidden;color:var(--ink);}
-  .slide{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5vh 6vw;}
-  .slide.active{display:flex;animation:pop .4s ease;}
-  @keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
-  .art{font-size:clamp(70px,16vh,150px);line-height:1;margin:10px 0 4px;}
-  h1{font-size:clamp(30px,6.5vh,64px);color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.15);}
-  h2{font-size:clamp(26px,5.2vh,50px);color:#fff;margin-bottom:8px;}
-  p{font-size:clamp(20px,3.6vh,34px);color:#fff;max-width:24ch;margin-top:10px;line-height:1.35;}
-  .card{background:#fff;border-radius:30px;padding:4vh 5vw;max-width:980px;box-shadow:0 16px 40px rgba(0,0,0,.3);}
-  .card h2,.card p,.card h1{color:var(--ink);text-shadow:none;}
-  .steps{list-style:none;text-align:left;font-size:clamp(19px,3.4vh,31px);color:var(--ink);margin-top:10px;}
-  .steps li{margin:11px 0;display:flex;gap:14px;align-items:center;}
-  .bignum{display:inline-flex;min-width:44px;height:44px;border-radius:14px;background:var(--purple);color:#fff;
-    align-items:center;justify-content:center;font-weight:bold;font-size:24px;}
-  .frames{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap;}
-  .frame{background:#fff;border-radius:16px;width:clamp(66px,11vh,96px);height:clamp(66px,11vh,96px);display:flex;align-items:center;justify-content:center;font-size:clamp(34px,6vh,54px);box-shadow:0 8px 18px rgba(0,0,0,.2);}
-  .nav{position:fixed;bottom:14px;right:18px;display:flex;gap:10px;align-items:center;z-index:10;}
-  .nav button{border:none;background:rgba(255,255,255,.9);border-radius:12px;font-size:24px;width:52px;height:46px;cursor:pointer;}
-  .nav button:active{transform:translateY(2px);}
-  .counter{position:fixed;bottom:20px;left:18px;color:#fff;font-size:18px;opacity:.7;z-index:10;}
-  .tag{position:fixed;top:16px;left:20px;color:#fff;opacity:.65;font-size:17px;z-index:10;}
-  .hintkey{position:fixed;top:16px;right:20px;color:#fff;opacity:.55;font-size:15px;z-index:10;}
-  @media(max-width:600px){.hintkey{display:none;}}
-</style>
-</head>
-<body>
-<div class="tag">🎨 Урок 25 · Модуль 6 «Оживи рисунок»</div>
-<div class="hintkey">← → или пробел листают слайды</div>
-<div id="deck"></div>
-<div class="counter" id="counter"></div>
-<div class="nav">
-  <button onclick="go(-1)">◀</button>
-  <button onclick="go(1)">▶</button>
-</div>
-
-<script>
-const BIP = `<svg viewBox="0 0 120 130" width="130" height="140" xmlns="http://www.w3.org/2000/svg">
-  <line x1="60" y1="18" x2="60" y2="8" stroke="#43b7ff" stroke-width="5"/><circle cx="60" cy="7" r="7" fill="#ffd23f"/>
-  <rect x="22" y="22" width="76" height="62" rx="20" fill="#ffd23f"/>
-  <rect x="33" y="34" width="54" height="32" rx="13" fill="#2b2350"/>
-  <circle cx="50" cy="50" r="8" fill="#43b7ff"/><circle cx="72" cy="50" r="8" fill="#43b7ff"/>
-  <circle cx="50" cy="50" r="3.5" fill="#fff"/><circle cx="72" cy="50" r="3.5" fill="#fff"/>
-  <path d="M49 73 q11 9 22 0" stroke="#2b2350" stroke-width="4" fill="none" stroke-linecap="round"/>
-  <rect x="34" y="88" width="52" height="30" rx="14" fill="#43b7ff"/>
-  <rect x="12" y="92" width="16" height="9" rx="4" fill="#ffd23f"/><rect x="92" y="92" width="16" height="9" rx="4" fill="#ffd23f"/>
-</svg>`;
-
-const SLIDES = [
-  {bg:['#8a5cf6','#ff7ab6'], html:`${BIP}<h1>Открываем Krita! 🎨</h1><p>Новая программа художников — в ней рисуют настоящие мультики!</p>`},
-  {bg:['#ff7ab6','#ff9e45'], html:`<div class="art">🌍✨</div><h2>Вау-проект: Телепорт героя</h2><p>Нарисуем героя <b>один раз</b> — и отправим его в лес, космос и под воду! Один щелчок — новый мир.</p>
-     <div class="frames"><div class="frame">🌳</div><div class="frame">🌌</div><div class="frame">🌊</div></div></div>`},
-  {bg:['#8a5cf6','#43b7ff'], html:`<div class="card"><h2>Что такое Krita?</h2><p>Бесплатная программа для рисования. Умеет две волшебные вещи: <b>слои</b> и <b>анимацию</b>. Сегодня — слои!</p></div>`},
-  {bg:['#43b7ff','#8a5cf6'], html:`<div class="card"><h2>🆕 Слои — прозрачные плёнки</h2><p>Рисунок как бутерброд: снизу фон, сверху герой. Каждую плёнку двигаешь и прячешь отдельно!</p>
-     <div class="frames"><div class="frame">🌳</div><div class="frame">➕</div><div class="frame">🐱</div></div></div>`},
-  {bg:['#ff9e45','#ff7ab6'], html:`<div class="art">🧑‍🎨🖌</div><h1>Физминутка «Художник»</h1><p>Рисуем в воздухе большие круги, макаем в краску (присели), стираем ладошками!</p>`},
-  {bg:['#8a5cf6','#37c871'], html:`<div class="card"><h2>Инструменты Krita</h2>
-     <ul class="steps">
-       <li><span class="bignum">B</span> 🖌 Кисть — рисует</li>
-       <li><span class="bignum">[ ]</span> ↔️ Размер кисти (тоньше/толще)</li>
-       <li><span class="bignum">E</span> 🩹 Ластик (нажми E ещё раз — кисть)</li>
-       <li><span class="bignum">1</span> 🔍 Вернуть вид (колёсико — зум)</li>
-     </ul></div>`},
-  {bg:['#37c871','#8a5cf6'], html:`<div class="card"><h2>🎨 Как выбрать цвет</h2>
-     <ul class="steps">
-       <li><span class="bignum">1</span> Внешнее <b>кольцо</b> — какой цвет</li>
-       <li><span class="bignum">2</span> Внутри — <b>светлее/темнее</b></li>
-       <li><span class="bignum">3</span> Клик — кисть рисует им!</li>
-     </ul>
-     <p style="font-size:22px">🤔 Экран мешает всего 3 цвета: красный, зелёный, синий!</p></div>`},
-  {bg:['#43b7ff','#ff7ab6'], html:`<div class="card"><h2>Рисуем героя из фигур</h2>
-     <ul class="steps">
-       <li><span class="bignum">1</span> 🟤 Круг — голова</li>
-       <li><span class="bignum">2</span> 🥚 Овал — тело, треугольники — ушки</li>
-       <li><span class="bignum">3</span> 👀 Глазки, носик, лапки, хвост</li>
-     </ul></div>`},
-  {bg:['#8a5cf6','#ff9e45'], html:`<div class="card"><h2>Делаем миры-слои</h2>
-     <ul class="steps">
-       <li><span class="bignum">1</span> ➕ Слой <b>ЛЕС</b> (под героя)</li>
-       <li><span class="bignum">2</span> ➕ Слой <b>КОСМОС</b> (под героя)</li>
-       <li><span class="bignum">3</span> ➕ Слой <b>ПОД ВОДОЙ</b> (под героя)</li>
-     </ul></div>`},
-  {bg:['#37c871','#43b7ff'], html:`<div class="art">👁✨🌍</div><h1>ТЕЛЕПОРТ!</h1><p>Щёлкай глазом 👁: включил ЛЕС — герой в лесу, включил КОСМОС — в космосе! Один герой — много миров 🎉</p>`},
-  {bg:['#ff7ab6','#8a5cf6'], html:`<div class="art">🖌✨</div><h1>Игра «Волшебная кисть»</h1><p>Успей закрасить светящиеся кляксы, пока они не погасли!</p>`},
-  {bg:['#8a5cf6','#43b7ff'], html:`<div class="art">💾</div><div class="card"><h2>Сохраняем</h2><p><b>.kra</b> — помнит слои (для работы). <b>.png</b> — картинка (показать и отправить). Сохрани оба!</p></div>`},
-  {bg:['#ff9e45','#43b7ff'], html:`<div class="art">⌨️🔤</div><h1>Тренажёр печати</h1><p>Три режима, уровень 25 — ты уже мастер!</p>`},
-  {bg:['#8a5cf6','#ff7ab6'], html:`${BIP}<div class="art">🎨🎉</div><h1>Ты — художник Krita!</h1><p>Викторина и звёзды ⭐</p>`},
-];
-
-const deck=document.getElementById('deck');
-SLIDES.forEach((s,i)=>{
-  const d=document.createElement('div');
-  d.className='slide'; d.id='s'+i;
-  d.style.background=`linear-gradient(135deg,${s.bg[0]},${s.bg[1]})`;
-  d.innerHTML=s.html;
-  deck.appendChild(d);
-});
-let cur=0;
-function show(n){
-  document.getElementById('s'+cur).classList.remove('active');
-  cur=Math.max(0,Math.min(SLIDES.length-1,n));
-  document.getElementById('s'+cur).classList.add('active');
-  document.getElementById('counter').textContent=(cur+1)+' / '+SLIDES.length;
-}
-function go(step){show(cur+step);}
-show(0);
-document.addEventListener('keydown',e=>{
-  if(e.key==='ArrowRight'||e.key===' '||e.key==='ArrowDown'){e.preventDefault();go(1);}
-  if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();go(-1);}
-  if(e.key==='Home')show(0);
-  if(e.key==='End')show(SLIDES.length-1);
-});
-document.addEventListener('click',e=>{if(!e.target.closest('.nav'))go(1);});
-</script>
-</body>
-</html>
+*{box-sizing:border-box}body{margin:0;background:#e7f2ff;color:#18324b;font:clamp(23px,2.1vw,31px) 'Comic Sans MS','Segoe UI',system-ui}.slide{display:none;min-height:100vh;padding:6vh 6vw 11vh;max-width:1390px;margin:auto;align-content:center;gap:15px}.slide.active{display:grid}.slide h1{font-size:clamp(39px,5vw,67px);line-height:1.08;margin:0;color:#145999}.slide h2{font-size:clamp(30px,3vw,45px);margin:0}.slide p{line-height:1.3;margin:0}.slide img{width:min(100%,1080px);max-height:62vh;object-fit:contain;background:white;border-radius:22px;box-shadow:0 12px 30px #245a8727}.slide .box{background:#fff;border-left:10px solid #ffc447;padding:19px 25px;border-radius:16px}.slide .code{font:700 clamp(25px,2.6vw,36px) 'Segoe UI',sans-serif;white-space:pre-line;background:#183c63;color:white;border-radius:15px;padding:20px}.small{font-size:.77em}.row{display:flex;gap:18px;flex-wrap:wrap}.row>*{flex:1;min-width:260px}nav{position:fixed;bottom:15px;right:22px;display:flex;align-items:center;gap:12px;background:white;border-radius:17px;padding:6px;box-shadow:0 3px 15px #2b578c44}button{font:inherit;background:#176b9c;color:white;border:0;border-radius:12px;padding:7px 15px;cursor:pointer}button:disabled{opacity:.4}@media(max-width:650px){.slide{padding:24px 18px 90px}.slide img{max-height:43vh}}
+</style></head><body><main>
+<section class="slide"><h1>Портал Бипа</h1><p>Первый рисунок в Krita. Один герой путешествует по двум мирам.</p><img src="изображения/инфо-результат-портал.png" alt="Дневной и ночной миры"></section>
+<section class="slide"><h2>Что должно оставаться?</h2><p>Если мир меняется, надо ли каждый раз рисовать Бипа заново?</p><p class="box">Покажите две прозрачные плёнки: фон и герой. Сдвиньте только героя.</p></section>
+<section class="slide"><h2>Найди шесть мест в Krita</h2><img src="изображения/инфо-интерфейс-krita.png" alt="Подлинный интерфейс Krita"></section>
+<section class="slide"><h2>Создай лист</h2><div class="code">File → New
+Width: 800 px
+Height: 600 px
+Create</div><p>Белый прямоугольник — холст. Серое вокруг в картинку не войдёт.</p></section>
+<section class="slide"><h2>Опыт 1: цвет и кисть</h2><p>Две волны разного цвета. Размер кисти — в поле Size. Потом Ctrl+Z два раза.</p><p class="box">Проверь: лист снова чистый.</p></section>
+<section class="slide"><h2>Опыт 2: ровная форма</h2><p>Rectangle Tool → Tool Options → Fill: Foreground Color; Outline: None.</p><p>Потяни мышью по диагонали. То же попробуй с Ellipse Tool. Затем отмени опыт.</p></section>
+<section class="slide"><h2>Опыт 3: слой</h2><img src="изображения/инфо-панель-слоёв.png" alt="Настоящая панель слоёв Krita"></section>
+<section class="slide"><h2>Глаз и корзина — разные вещи</h2><p>Новый слой ПРОБА → точка → глаз выключить и включить. Точка вернулась?</p><p class="box">Глаз прячет. Корзина удаляет. После опыта удаляем ПРОБУ.</p></section>
+<section class="slide"><h2>Наш маршрут</h2><img src="изображения/инфо-шаги-портал.png" alt="Порядок действий для проекта"></section>
+<section class="slide"><h2>Слой ДЕНЬ</h2><p>Выбери Background → плюс → имя ДЕНЬ.</p><div class="code">Голубой + ведёрко → небо
+Зелёный + прямоугольник → земля
+Жёлтый + эллипс → солнце</div></section>
+<section class="slide"><h2>Проверка</h2><p>Покажи строку ДЕНЬ в Layers. Куда попадёт новая линия?</p><p class="box">На подсвеченный слой. Перед следующим рисунком всегда проверяем строку.</p></section>
+<section class="slide"><h2>Слой НОЧЬ</h2><p>Выбери ДЕНЬ → плюс → имя НОЧЬ. Тёмная заливка, земля, луна, 5–8 звёзд.</p><p>День пропал или просто оказался под ночью?</p></section>
+<section class="slide"><h2>Проверка портала</h2><p>Щёлкни по глазу НОЧИ: день вернулся. Ещё щелчок: ночь вернулась.</p><p class="box">Если дня нет, проверь глаз ДНЯ.</p></section>
+<section class="slide"><h2>Слой БИП</h2><p>Выбери НОЧЬ → плюс → имя БИП. Корпус, экран, глаза, антенна.</p><p>Выключи глаз БИПА. Исчез только робот?</p></section>
+<section class="slide"><h2>Кто двигается?</h2><p>Выбери слой БИП → Move Tool → потяни робота.</p><p class="box">Фон остался на месте? Если нет — Ctrl+Z, проверь слой.</p></section>
+<section class="slide"><h2>Сохрани две вещи</h2><div class="row"><p class="box">KRA — рабочий рисунок со всеми слоями.</p><p class="box">PNG — картинка того мира, который сейчас виден.</p></div></section>
+<section class="slide"><h2>А теперь другой сюжет</h2><img src="изображения/инфо-практика-маяк.png" alt="Практика: маяк во время грозы"></section>
+<section class="slide"><h2>Две независимые кнопки</h2><p>Свет маяка и дождь можно прятать по отдельности. Море и маяк остаются.</p><p class="box">Сколько разных состояний получится? Попробуй все четыре.</p></section>
+<section class="slide"><h2>Расскажи, как это устроено</h2><p>Какой слой сверху? Где глаз? Что сохраняет KRA? Зачем нужен PNG?</p><p class="small">Звёзды за работающие переключатели, найденную ошибку, свою деталь и помощь.</p></section>
+</main><nav><button id="prev">←</button><span id="counter"></span><button id="next">→</button></nav>
+<script>const slides=[...document.querySelectorAll('.slide')];let index=0;function show(n){index=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>s.classList.toggle('active',i===index));document.getElementById('counter').textContent=(index+1)+' / '+slides.length;document.getElementById('prev').disabled=index===0;document.getElementById('next').textContent=index===slides.length-1?'↺':'→'}document.getElementById('prev').onclick=()=>show(index-1);document.getElementById('next').onclick=()=>show(index===slides.length-1?0:index+1);document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')show(index+1);if(e.key==='ArrowLeft')show(index-1)});show(0)</script></body></html>
