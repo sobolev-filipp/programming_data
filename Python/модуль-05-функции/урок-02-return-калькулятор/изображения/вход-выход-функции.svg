@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" font-family="Segoe UI,Arial,sans-serif">
+  <rect width="920" height="420" fill="#f7f9fc"/>
+  <text x="40" y="46" font-size="26" font-weight="700" fill="#1f2937">Куда попадает результат функции?</text>
+  <text x="40" y="77" font-size="16" fill="#64748b">price = total(3, 80)</text>
+  <rect x="40" y="135" width="205" height="150" rx="18" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="62" y="174" font-size="20" font-weight="700" fill="#1d4ed8">Аргументы</text>
+  <text x="62" y="210" font-size="19" fill="#1e293b">count = 3</text>
+  <text x="62" y="245" font-size="19" fill="#1e293b">unit_price = 80</text>
+  <path d="M250 210 H330" stroke="#64748b" stroke-width="4"/>
+  <path d="M330 210 l-13 -9 v18 z" fill="#64748b"/>
+  <rect x="335" y="135" width="255" height="150" rx="18" fill="#ffe4e6" stroke="#e11d48" stroke-width="3"/>
+  <text x="360" y="174" font-size="20" font-weight="700" fill="#be123c">Тело total()</text>
+  <text x="360" y="216" font-size="18" fill="#1e293b">cost = 3 * 80</text>
+  <text x="360" y="250" font-size="18" fill="#1e293b">return cost</text>
+  <path d="M595 210 H665" stroke="#64748b" stroke-width="4"/>
+  <path d="M665 210 l-13 -9 v18 z" fill="#64748b"/>
+  <rect x="670" y="135" width="210" height="150" rx="18" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="695" y="174" font-size="20" font-weight="700" fill="#15803d">Результат</text>
+  <text x="695" y="216" font-size="21" fill="#1e293b">price = 240</text>
+  <text x="40" y="370" font-size="18" font-style="italic" fill="#475569">Значение 240 занимает место вызова total(3, 80).</text>
+</svg>

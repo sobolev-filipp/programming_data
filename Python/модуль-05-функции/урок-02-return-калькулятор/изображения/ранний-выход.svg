@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" font-family="Segoe UI,Arial,sans-serif">
+  <rect width="920" height="440" fill="#f7f9fc"/>
+  <text x="40" y="46" font-size="26" font-weight="700" fill="#1f2937">Два пути в divide(a, b)</text>
+  <rect x="330" y="85" width="260" height="62" rx="15" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+  <text x="390" y="124" font-size="22" fill="#9f1239">b == 0 ?</text>
+  <path d="M395 150 L255 205" stroke="#64748b" stroke-width="3"/>
+  <path d="M525 150 L670 205" stroke="#64748b" stroke-width="3"/>
+  <text x="275" y="183" font-size="18" fill="#be123c">да</text>
+  <text x="630" y="183" font-size="18" fill="#15803d">нет</text>
+  <rect x="60" y="210" width="350" height="115" rx="16" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+  <rect x="510" y="210" width="350" height="115" rx="16" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="85" y="255" font-size="21" font-weight="700" fill="#be123c">return None</text>
+  <text x="85" y="289" font-size="18" fill="#334155">Деления не будет.</text>
+  <text x="535" y="255" font-size="21" font-weight="700" fill="#15803d">return a / b</text>
+  <text x="535" y="289" font-size="18" fill="#334155">Получаем число.</text>
+  <text x="40" y="385" font-size="18" fill="#475569">Вызывающий код проверяет result is None перед следующим вычислением.</text>
+</svg>

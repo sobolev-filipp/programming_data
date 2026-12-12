@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" font-family="Segoe UI,Arial,sans-serif">
+  <rect width="920" height="420" fill="#f7f9fc"/>
+  <text x="40" y="46" font-size="26" font-weight="700" fill="#1f2937">print() показывает, return отдаёт</text>
+  <text x="40" y="75" font-size="16" fill="#64748b">Один и тот же расчёт: 4 + 5 = 9</text>
+  <rect x="40" y="105" width="390" height="230" rx="18" fill="#fff" stroke="#e11d48" stroke-width="3"/>
+  <rect x="490" y="105" width="390" height="230" rx="18" fill="#fff" stroke="#2563eb" stroke-width="3"/>
+  <text x="65" y="143" font-size="21" font-weight="700" fill="#be123c">print(a + b)</text>
+  <text x="515" y="143" font-size="21" font-weight="700" fill="#1d4ed8">return a + b</text>
+  <text x="65" y="190" font-size="18" fill="#334155">На экране: 9</text>
+  <text x="65" y="230" font-size="18" fill="#334155">В переменной: None</text>
+  <text x="65" y="278" font-size="16" fill="#64748b">Дальше посчитать не получится.</text>
+  <text x="515" y="190" font-size="18" fill="#334155">На экране: ничего</text>
+  <text x="515" y="230" font-size="18" fill="#334155">В переменной: 9</text>
+  <text x="515" y="278" font-size="16" fill="#64748b">Можно сложить, сравнить, сохранить.</text>
+  <text x="40" y="382" font-size="18" font-style="italic" fill="#475569">Показать человеку и передать число программе — разные действия.</text>
+</svg>
