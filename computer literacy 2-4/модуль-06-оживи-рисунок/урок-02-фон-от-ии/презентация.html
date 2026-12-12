@@ -1,114 +1,25 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Урок 26 — Фон от ИИ + герой</title>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Урок 26 · Обсерватория Бипа</title>
 <style>
-  :root{--ink:#2b2350;--yellow:#ffd23f;--blue:#43b7ff;--green:#37c871;--pink:#ff7ab6;--purple:#8a5cf6;--orange:#ff9e45;--teal:#22d3ee;}
-  *{box-sizing:border-box;margin:0;padding:0;font-family:'Comic Sans MS','Segoe UI',system-ui,sans-serif;}
-  html,body{height:100%;}
-  body{background:#241a3f;overflow:hidden;color:var(--ink);}
-  .slide{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5vh 6vw;}
-  .slide.active{display:flex;animation:pop .4s ease;}
-  @keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
-  .art{font-size:clamp(70px,16vh,150px);line-height:1;margin:10px 0 4px;}
-  h1{font-size:clamp(30px,6.5vh,64px);color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.15);}
-  h2{font-size:clamp(26px,5.2vh,50px);color:#fff;margin-bottom:8px;}
-  p{font-size:clamp(20px,3.6vh,34px);color:#fff;max-width:24ch;margin-top:10px;line-height:1.35;}
-  .card{background:#fff;border-radius:30px;padding:4vh 5vw;max-width:980px;box-shadow:0 16px 40px rgba(0,0,0,.3);}
-  .card h2,.card p,.card h1{color:var(--ink);text-shadow:none;}
-  .steps{list-style:none;text-align:left;font-size:clamp(19px,3.4vh,31px);color:var(--ink);margin-top:10px;}
-  .steps li{margin:11px 0;display:flex;gap:14px;align-items:center;}
-  .bignum{display:inline-flex;min-width:44px;height:44px;border-radius:14px;background:var(--teal);color:#fff;
-    align-items:center;justify-content:center;font-weight:bold;font-size:24px;}
-  .frames{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap;}
-  .frame{background:#fff;border-radius:16px;width:clamp(66px,11vh,96px);height:clamp(66px,11vh,96px);display:flex;align-items:center;justify-content:center;font-size:clamp(34px,6vh,54px);box-shadow:0 8px 18px rgba(0,0,0,.2);}
-  .nav{position:fixed;bottom:14px;right:18px;display:flex;gap:10px;align-items:center;z-index:10;}
-  .nav button{border:none;background:rgba(255,255,255,.9);border-radius:12px;font-size:24px;width:52px;height:46px;cursor:pointer;}
-  .nav button:active{transform:translateY(2px);}
-  .counter{position:fixed;bottom:20px;left:18px;color:#fff;font-size:18px;opacity:.7;z-index:10;}
-  .tag{position:fixed;top:16px;left:20px;color:#fff;opacity:.65;font-size:17px;z-index:10;}
-  .hintkey{position:fixed;top:16px;right:20px;color:#fff;opacity:.55;font-size:15px;z-index:10;}
-  @media(max-width:600px){.hintkey{display:none;}}
-</style>
-</head>
-<body>
-<div class="tag">🤖 Урок 26 · Модуль 6 «Оживи рисунок»</div>
-<div class="hintkey">← → или пробел листают слайды</div>
-<div id="deck"></div>
-<div class="counter" id="counter"></div>
-<div class="nav">
-  <button onclick="go(-1)">◀</button>
-  <button onclick="go(1)">▶</button>
-</div>
+*{box-sizing:border-box}body{margin:0;background:#e7f2ff;color:#18324b;font:clamp(23px,2.1vw,31px) 'Comic Sans MS','Segoe UI',system-ui}.slide{display:none;min-height:100vh;padding:6vh 6vw 11vh;max-width:1390px;margin:auto;align-content:center;gap:15px}.slide.active{display:grid}.slide h1{font-size:clamp(39px,5vw,67px);line-height:1.08;margin:0;color:#145999}.slide h2{font-size:clamp(30px,3vw,45px);margin:0}.slide p{line-height:1.3;margin:0}.slide img{width:min(100%,1080px);max-height:62vh;object-fit:contain;background:white;border-radius:22px;box-shadow:0 12px 30px #245a8727}.slide .box{background:#fff;border-left:10px solid #ffc447;padding:19px 25px;border-radius:16px}.slide .code{font:700 clamp(25px,2.6vw,36px) 'Segoe UI',sans-serif;white-space:pre-line;background:#183c63;color:white;border-radius:15px;padding:20px}.small{font-size:.77em}.row{display:flex;gap:18px;flex-wrap:wrap}.row>*{flex:1;min-width:260px}nav{position:fixed;bottom:15px;right:22px;display:flex;align-items:center;gap:12px;background:white;border-radius:17px;padding:6px;box-shadow:0 3px 15px #2b578c44}button{font:inherit;background:#176b9c;color:white;border:0;border-radius:12px;padding:7px 15px;cursor:pointer}button:disabled{opacity:.4}@media(max-width:650px){.slide{padding:24px 18px 90px}.slide img{max-height:43vh}}
+</style></head><body><main><section class="slide"><h2>Обсерватория Бипа</h2><p>Где робот висит, а где стоит на земле?</p><img src="изображения/шаги-обсерватории.png" alt="Обсерватория Бипа"></section>
+<section class="slide"><h2>Что приготовить</h2><p>KRA с Бипом, PNG обсерватории, папку «Мои работы».</p></section>
+<section class="slide"><h2>Два запроса</h2><p>«Обсерватория в горах». А если добавить «справа вдали, пустая тропа на переднем плане»? Где встанет Бип?</p></section>
+<section class="slide"><h2>Открой копию</h2><p>File / Файл → Open / Открыть. Затем Save As / Сохранить как с новым именем. Спрячь ДЕНЬ, НОЧЬ и эффекты. Оставь БИПА.</p></section>
+<section class="slide"><h2>Добавь картинку в свой рисунок</h2><p>Layer / Слой → Import/Export / Импорт и экспорт → Import Layer / Импортировать слой. Выбери PNG. В Layers / Слои должны быть и БИП, и фон.</p><img src="../урок-01-знакомство-и-слои/изображения/инфо-панель-слоёв.png" alt="Добавь картинку в свой рисунок"></section>
+<section class="slide"><h2>Куда пропал Бип?</h2><p>Выключи глаз фона. Если Бип вернулся, опусти фон ниже героя.</p></section>
+<section class="slide"><h2>Проверь расстояние</h2><p>БИП → Transform Tool / Трансформация. Угол с Shift меняет размер пропорционально. Перетащи внутри рамки. Enter применяет.</p></section>
+<section class="slide"><h2>Робот на земле</h2><p>Добавь ТЕНЬ между фоном и БИПОМ. Нарисуй плоский тёмный овал. Попробуй 35–55% непрозрачности.</p></section>
+<section class="slide"><h2>Что появится спереди?</h2><p>Сделай слой над БИПОМ. Сравни рисунок с травой или указателем и без этой детали.</p></section>
+<section class="slide"><h2>Таинственный сигнал</h2><p>Выбери источник света. На слое СВЕЧЕНИЕ сделай широкое пятно с непрозрачностью 20–35%. На слое СИГНАЛ поставь яркую точку.</p><p class="box">Спрячь свечение. Если точка осталась, свет можно настраивать отдельно.</p></section>
+<section class="slide"><h2>Общий и крупный планы</h2><img src="изображения/общий-и-крупный-план.png" alt="Вся сцена с Бипом и увеличенный сигнал в обсерватории"></section>
+<section class="slide"><h2>Сделай крупный план</h2><p>Прямоугольное выделение → Edit / Правка → Copy Merged / Копировать со всех слоёв → Paste into New Image / Вставить как новое изображение.</p><p class="box">Захвати подсказку рядом с сигналом, например раму окна или край крыши.</p></section>
+<section class="slide"><h2>Покажи историю соседу</h2><p>01-общий-план.png показывает место. 02-крупный-план.png показывает, что случилось. Рабочий KRA хранит слои.</p></section>
+<section class="slide"><h2>Анимируем только вспышку</h2><img src="изображения/карта-анимация-сигнала.png" alt="Реальная шкала Krita и три состояния сигнала"></section>
+<section class="slide"><h2>Три ключевых кадра</h2><div class="code">0  →  пустой кадр
+8  →  широкая вспышка
+16 →  два коротких штриха</div><p>В каждой клетке создай пустой ключевой кадр. Выбери диапазон 0–23, частоту 12 и нажми Play / Воспроизвести.</p></section>
+<section class="slide"><h2>Как свет угасает</h2><img src="изображения/сигнал-плавность.gif" alt="Сравнение резкого и постепенного угасания одной вспышки"></section>
+<section class="slide"><h2>Добавь промежуточные стадии</h2><p>Создай ключевые кадры 9–15. В каждом поставь мазок над той же точкой. Уменьшай размер и непрозрачность кисти в верхней панели.</p><p class="box">В кадре 18 оставь пустой ключ. Проверь повтор в прежнем темпе.</p></section>
+<section class="slide"><h2>Марсоход и афиша</h2><p>Покажи следы колёс. Если успеешь, придумай название выставки.</p><img src="изображения/практика-и-доп.png" alt="Марсоход и афиша"></section></main><nav><button id="prev">←</button><span id="counter"></span><button id="next">→</button></nav>
+<script>const slides=[...document.querySelectorAll('.slide')];let index=0;function show(n){index=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>s.classList.toggle('active',i===index));document.getElementById('counter').textContent=(index+1)+' / '+slides.length;document.getElementById('prev').disabled=index===0;document.getElementById('next').textContent=index===slides.length-1?'↺':'→'}document.getElementById('prev').onclick=()=>show(index-1);document.getElementById('next').onclick=()=>show(index===slides.length-1?0:index+1);document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')show(index+1);if(e.key==='ArrowLeft')show(index-1)});show(0)</script></body></html>
 
-<script>
-const BIP = `<svg viewBox="0 0 120 130" width="130" height="140" xmlns="http://www.w3.org/2000/svg">
-  <line x1="60" y1="18" x2="60" y2="8" stroke="#43b7ff" stroke-width="5"/><circle cx="60" cy="7" r="7" fill="#ffd23f"/>
-  <rect x="22" y="22" width="76" height="62" rx="20" fill="#ffd23f"/>
-  <rect x="33" y="34" width="54" height="32" rx="13" fill="#2b2350"/>
-  <circle cx="50" cy="50" r="8" fill="#43b7ff"/><circle cx="72" cy="50" r="8" fill="#43b7ff"/>
-  <circle cx="50" cy="50" r="3.5" fill="#fff"/><circle cx="72" cy="50" r="3.5" fill="#fff"/>
-  <path d="M49 73 q11 9 22 0" stroke="#2b2350" stroke-width="4" fill="none" stroke-linecap="round"/>
-  <rect x="34" y="88" width="52" height="30" rx="14" fill="#43b7ff"/>
-  <rect x="12" y="92" width="16" height="9" rx="4" fill="#ffd23f"/><rect x="92" y="92" width="16" height="9" rx="4" fill="#ffd23f"/>
-</svg>`;
-
-const SLIDES = [
-  {bg:['#8a5cf6','#22d3ee'], html:`${BIP}<h1>Фон от ИИ! 🤖🎨</h1><p>Сегодня целый мир нарисует искусственный интеллект!</p>`},
-  {bg:['#22d3ee','#ff7ab6'], html:`<div class="art">🏰🦸🌋</div><h2>Вау-проект</h2><p>Поставим героя в <b>настоящий нарисованный мир</b> от ИИ — как кадр из игры!</p>`},
-  {bg:['#8a5cf6','#43b7ff'], html:`<div class="card"><h2>Кто такой ИИ?</h2><p>Искусственный интеллект — помощник, который рисует картинку по твоим <b>словам</b>. Но собирает картину и ставит героя — <b>человек!</b></p></div>`},
-  {bg:['#43b7ff','#8a5cf6'], html:`<div class="card"><h2>🗣 Три вопроса для ИИ</h2>
-     <ul class="steps">
-       <li><span class="bignum">1</span> 🌍 Что это за место? (замок)</li>
-       <li><span class="bignum">2</span> 🎨 Какое оно? (на закате, сказочное)</li>
-       <li><span class="bignum">3</span> ✨ Где? настроение? (на холме, волшебно)</li>
-     </ul></div>`},
-  {bg:['#ff9e45','#ff7ab6'], html:`<div class="art">🌌🌴🌊</div><h1>Физминутка «Опиши и покажи»</h1><p>Космос — парим, джунгли — качаемся лианой, море — волны руками!</p>`},
-  {bg:['#8a5cf6','#37c871'], html:`<div class="card"><h2>Вставляем фон слоем</h2>
-     <ul class="steps">
-       <li><span class="bignum">1</span> 🖼 Перетащи файл на холст (или File → Open as Layer)</li>
-       <li><span class="bignum">2</span> 🥪 Слой-фон — в самый <b>низ</b> (под героя)</li>
-     </ul></div>`},
-  {bg:['#37c871','#8a5cf6'], html:`<div class="card"><h2>📐 Подгоняем фон</h2><p><b>Ctrl+T</b> → тяни за <b>уголок</b> → закрой весь холст → <b>Enter</b>. Тяни за уголок, а не за бочок!</p></div>`},
-  {bg:['#43b7ff','#ff7ab6'], html:`<div class="card"><h2>Герой и тень</h2>
-     <ul class="steps">
-       <li><span class="bignum">1</span> 🦸 Слой ГЕРОЙ сверху (Move T, размер Ctrl+T)</li>
-       <li><span class="bignum">2</span> 🌑 Слой ТЕНЬ — серый овал под ногами</li>
-       <li><span class="bignum">3</span> ✨ Тень «приклеивает» героя к земле</li>
-     </ul></div>`},
-  {bg:['#37c871','#22d3ee'], html:`<div class="card"><h2>🤔 А вы знали?</h2><p>В кино актёров снимают перед <b>зелёной стеной</b>, а потом подставляют любой фон — космос, замок! Это как наши слои: герой отдельно, фон отдельно.</p></div>`},
-  {bg:['#ff7ab6','#8a5cf6'], html:`<div class="art">🧩🌍</div><h1>Игра «Угадай мир»</h1><p>Бип говорит словами — выбери подходящую картинку-мир!</p>`},
-  {bg:['#8a5cf6','#43b7ff'], html:`<div class="art">💾</div><div class="card"><h2>Сохраняем</h2><p><b>.kra</b> — помнит слои. <b>.png</b> — готовый «кадр из игры». Сохрани оба!</p></div>`},
-  {bg:['#ff9e45','#43b7ff'], html:`<div class="art">⌨️🔤</div><h1>Тренажёр печати</h1><p>Три режима, уровень 26!</p>`},
-  {bg:['#8a5cf6','#ff7ab6'], html:`${BIP}<div class="art">🎬✨</div><h1>Герой в своём мире!</h1><p>Викторина и звёзды ⭐</p>`},
-];
-
-const deck=document.getElementById('deck');
-SLIDES.forEach((s,i)=>{
-  const d=document.createElement('div');
-  d.className='slide'; d.id='s'+i;
-  d.style.background=`linear-gradient(135deg,${s.bg[0]},${s.bg[1]})`;
-  d.innerHTML=s.html;
-  deck.appendChild(d);
-});
-let cur=0;
-function show(n){
-  document.getElementById('s'+cur).classList.remove('active');
-  cur=Math.max(0,Math.min(SLIDES.length-1,n));
-  document.getElementById('s'+cur).classList.add('active');
-  document.getElementById('counter').textContent=(cur+1)+' / '+SLIDES.length;
-}
-function go(step){show(cur+step);}
-show(0);
-document.addEventListener('keydown',e=>{
-  if(e.key==='ArrowRight'||e.key===' '||e.key==='ArrowDown'){e.preventDefault();go(1);}
-  if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();go(-1);}
-  if(e.key==='Home')show(0);
-  if(e.key==='End')show(SLIDES.length-1);
-});
-document.addEventListener('click',e=>{if(!e.target.closest('.nav'))go(1);});
-</script>
-</body>
-</html>

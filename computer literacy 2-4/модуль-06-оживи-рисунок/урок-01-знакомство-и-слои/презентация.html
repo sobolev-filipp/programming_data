@@ -3,27 +3,38 @@
 *{box-sizing:border-box}body{margin:0;background:#e7f2ff;color:#18324b;font:clamp(23px,2.1vw,31px) 'Comic Sans MS','Segoe UI',system-ui}.slide{display:none;min-height:100vh;padding:6vh 6vw 11vh;max-width:1390px;margin:auto;align-content:center;gap:15px}.slide.active{display:grid}.slide h1{font-size:clamp(39px,5vw,67px);line-height:1.08;margin:0;color:#145999}.slide h2{font-size:clamp(30px,3vw,45px);margin:0}.slide p{line-height:1.3;margin:0}.slide img{width:min(100%,1080px);max-height:62vh;object-fit:contain;background:white;border-radius:22px;box-shadow:0 12px 30px #245a8727}.slide .box{background:#fff;border-left:10px solid #ffc447;padding:19px 25px;border-radius:16px}.slide .code{font:700 clamp(25px,2.6vw,36px) 'Segoe UI',sans-serif;white-space:pre-line;background:#183c63;color:white;border-radius:15px;padding:20px}.small{font-size:.77em}.row{display:flex;gap:18px;flex-wrap:wrap}.row>*{flex:1;min-width:260px}nav{position:fixed;bottom:15px;right:22px;display:flex;align-items:center;gap:12px;background:white;border-radius:17px;padding:6px;box-shadow:0 3px 15px #2b578c44}button{font:inherit;background:#176b9c;color:white;border:0;border-radius:12px;padding:7px 15px;cursor:pointer}button:disabled{opacity:.4}@media(max-width:650px){.slide{padding:24px 18px 90px}.slide img{max-height:43vh}}
 </style></head><body><main>
 <section class="slide"><h1>Портал Бипа</h1><p>Первый рисунок в Krita. Один герой путешествует по двум мирам.</p><img src="изображения/инфо-результат-портал.png" alt="Дневной и ночной миры"></section>
+<section class="slide"><h2>Что приготовить</h2><p>Открой Krita и найди папку «Мои работы». Если хочешь набросать своё лицо Бипа, возьми листок и карандаш.</p></section>
 <section class="slide"><h2>Что должно оставаться?</h2><p>Если мир меняется, надо ли каждый раз рисовать Бипа заново?</p><p class="box">Покажите две прозрачные плёнки: фон и герой. Сдвиньте только героя.</p></section>
 <section class="slide"><h2>Найди шесть мест в Krita</h2><img src="изображения/инфо-интерфейс-krita.png" alt="Подлинный интерфейс Krita"></section>
-<section class="slide"><h2>Создай лист</h2><div class="code">File → New
-Width: 800 px
-Height: 600 px
-Create</div><p>Белый прямоугольник — холст. Серое вокруг в картинку не войдёт.</p></section>
-<section class="slide"><h2>Опыт 1: цвет и кисть</h2><p>Две волны разного цвета. Размер кисти — в поле Size. Потом Ctrl+Z два раза.</p><p class="box">Проверь: лист снова чистый.</p></section>
-<section class="slide"><h2>Опыт 2: ровная форма</h2><p>Rectangle Tool → Tool Options → Fill: Foreground Color; Outline: None.</p><p>Потяни мышью по диагонали. То же попробуй с Ellipse Tool. Затем отмени опыт.</p></section>
+<section class="slide"><h2>Создай лист</h2><div class="code">File / Файл → New / Создать
+Width / Ширина: 800 px
+Height / Высота: 600 px
+Create / Создать</div><p>Белый прямоугольник — холст. Серое вокруг в картинку не войдёт.</p></section>
+<section class="slide"><h2>Два следа и дырка в краске</h2><img src="изображения/опыт-а-кисть.png" alt="Размер, непрозрачность и результат опыта с кистью"></section>
+<section class="slide"><h2>Ровная форма</h2><img src="изображения/опыт-б-фигуры.png" alt="Настройки заливки, контура и готовая кнопка"></section>
+<section class="slide"><h2>Почему осталась только рамка?</h2><p>Слева выбери квадрат «Прямоугольник». Справа открой «Параметры инструмента» рядом с цветом.</p><div class="row"><p class="box">Новая фигура. Заливка — «Цвет переднего плана». Контур — «Без контура» или «Кисть».</p><p class="box">Готовая замкнутая рамка. Возьми ведёрко «Заливка» и щёлкни внутри.</p></div></section>
+<section class="slide"><h2>Где нажать в Krita</h2><img src="изображения/карта-заливка-обводка-krita.png" alt="Реальный интерфейс и два способа заливки"></section>
+<section class="slide"><h2>Передвинь только красную кнопку</h2><img src="изображения/опыт-б-выделение.png" alt="Как выделить кнопку, переместить её и удалить соседнюю фигуру"></section>
 <section class="slide"><h2>Опыт 3: слой</h2><img src="изображения/инфо-панель-слоёв.png" alt="Настоящая панель слоёв Krita"></section>
+<section class="slide"><h2>Три состояния холста</h2><img src="изображения/опыт-в-видимость.png" alt="Точка на белом, белый лист и точка на шахматке"></section>
 <section class="slide"><h2>Глаз и корзина — разные вещи</h2><p>Новый слой ПРОБА → точка → глаз выключить и включить. Точка вернулась?</p><p class="box">Глаз прячет. Корзина удаляет. После опыта удаляем ПРОБУ.</p></section>
 <section class="slide"><h2>Наш маршрут</h2><img src="изображения/инфо-шаги-портал.png" alt="Порядок действий для проекта"></section>
-<section class="slide"><h2>Слой ДЕНЬ</h2><p>Выбери Background → плюс → имя ДЕНЬ.</p><div class="code">Голубой + ведёрко → небо
+<section class="slide"><h2>Слой ДЕНЬ</h2><p>Назови пустой слой рисования ДЕНЬ. Если его нет, нажми плюс над Background / Фон.</p><div class="code">Голубой + Edit / Правка → Fill with Foreground Color / Залить цветом переднего плана
 Зелёный + прямоугольник → земля
 Жёлтый + эллипс → солнце</div></section>
-<section class="slide"><h2>Проверка</h2><p>Покажи строку ДЕНЬ в Layers. Куда попадёт новая линия?</p><p class="box">На подсвеченный слой. Перед следующим рисунком всегда проверяем строку.</p></section>
+<section class="slide"><h2>Проверка</h2><p>Покажи строку ДЕНЬ в Layers / Слои. Куда попадёт новая линия?</p><p class="box">На подсвеченный слой. Перед следующим рисунком всегда проверяем строку.</p></section>
 <section class="slide"><h2>Слой НОЧЬ</h2><p>Выбери ДЕНЬ → плюс → имя НОЧЬ. Тёмная заливка, земля, луна, 5–8 звёзд.</p><p>День пропал или просто оказался под ночью?</p></section>
 <section class="slide"><h2>Проверка портала</h2><p>Щёлкни по глазу НОЧИ: день вернулся. Ещё щелчок: ночь вернулась.</p><p class="box">Если дня нет, проверь глаз ДНЯ.</p></section>
 <section class="slide"><h2>Слой БИП</h2><p>Выбери НОЧЬ → плюс → имя БИП. Корпус, экран, глаза, антенна.</p><p>Выключи глаз БИПА. Исчез только робот?</p></section>
-<section class="slide"><h2>Кто двигается?</h2><p>Выбери слой БИП → Move Tool → потяни робота.</p><p class="box">Фон остался на месте? Если нет — Ctrl+Z, проверь слой.</p></section>
+<section class="slide"><h2>Кто двигается?</h2><p>Выбери слой БИП. Возьми Move Tool / Перемещение, открой Tool Options / Параметры инструмента и выбери Move current layer / Перемещать текущий слой. Потяни робота.</p><p class="box">Фон на месте? Если он сдвинулся, нажми Ctrl+Z и проверь слой и режим Move.</p></section>
 <section class="slide"><h2>Сохрани две вещи</h2><div class="row"><p class="box">KRA — рабочий рисунок со всеми слоями.</p><p class="box">PNG — картинка того мира, который сейчас виден.</p></div></section>
 <section class="slide"><h2>А теперь другой сюжет</h2><img src="изображения/инфо-практика-маяк.png" alt="Практика: маяк во время грозы"></section>
+<section class="slide"><h2>Задания для мастерской</h2><img src="изображения/мини-проекты.png" alt="Пропуск, две рожицы и туман"></section>
+<section class="slide"><h2>Портал переключается сам</h2><img src="изображения/анимация-день-ночь.png" alt="Дневные кадры 0–11, ночные кадры 12–23 и повтор"></section>
+<section class="slide"><h2>Куда нажать для анимации</h2><img src="изображения/карта-анимация-день-ночь-krita.png" alt="Настоящие окна импорта кадров и шкалы анимации"></section>
+<section class="slide"><h2>Как спутник летит плавнее</h2><img src="изображения/спутник-плавность.gif" alt="Спутник делает круг за секунду, сравниваются четыре и двенадцать положений"></section>
+<section class="slide"><h2>Дорисуй места между прыжками</h2><p>На слое СПУТНИК создай пустые кадры 0, 3, 6 и 9. Поставь по точке на четырёх сторонах круга. Запусти 0–11 при 12 кадрах в секунду.</p><p class="box">Добавь точки между ними в оставшиеся клетки. Запусти снова и сравни.</p></section>
+<section class="slide"><h2>Собери два кадра</h2><p>File / Файл → Import Animation Frames / Импорт кадров анимации. Start at / Начать с: 0. Step / Шаг: 12.</p><p>Animation Timeline / Временная шкала анимации. Диапазон 0–23. Frame Rate / Частота кадров: 12. Нажми ▶.</p></section>
 <section class="slide"><h2>Две независимые кнопки</h2><p>Свет маяка и дождь можно прятать по отдельности. Море и маяк остаются.</p><p class="box">Сколько разных состояний получится? Попробуй все четыре.</p></section>
 <section class="slide"><h2>Расскажи, как это устроено</h2><p>Какой слой сверху? Где глаз? Что сохраняет KRA? Зачем нужен PNG?</p><p class="small">Звёзды за работающие переключатели, найденную ошибку, свою деталь и помощь.</p></section>
 </main><nav><button id="prev">←</button><span id="counter"></span><button id="next">→</button></nav>
