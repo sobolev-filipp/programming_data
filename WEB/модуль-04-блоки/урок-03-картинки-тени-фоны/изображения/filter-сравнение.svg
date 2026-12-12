@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="340" viewBox="0 0 1080 340" role="img" aria-labelledby="t d">
+ <title id="t">Как CSS filter меняет вид одного изображения</title>
+ <desc id="d">Показаны исходный цветной кадр, чёрно-белый, затемнённый и размытый варианты.</desc>
+ <defs>
+  <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+  <g id="scene"><rect width="225" height="140" rx="8" fill="#86cbe1"/><circle cx="174" cy="39" r="21" fill="#ffe17b"/><path d="M0 123 L66 56 L110 106 L160 66 L225 128 V140 H0Z" fill="#48916f"/><path d="M0 135 L70 94 L108 119 L156 88 L225 132 V140 H0Z" fill="#25665d"/></g>
+  <g id="gray"><rect width="225" height="140" rx="8" fill="#b9c3c6"/><circle cx="174" cy="39" r="21" fill="#e1e1dc"/><path d="M0 123 L66 56 L110 106 L160 66 L225 128 V140 H0Z" fill="#778487"/><path d="M0 135 L70 94 L108 119 L156 88 L225 132 V140 H0Z" fill="#526268"/></g>
+ </defs>
+ <rect width="1080" height="340" rx="18" fill="#f8fafc"/>
+ <g font-family="Arial,sans-serif" fill="#0f172a">
+  <text x="30" y="46" font-size="24" font-weight="700">Один кадр — четыре состояния</text>
+  <g transform="translate(30 107)"><use href="#scene"/></g>
+  <g transform="translate(295 107)"><use href="#gray"/></g>
+  <g transform="translate(560 107)"><use href="#scene"/><rect width="225" height="140" rx="8" fill="#000" opacity=".3"/></g>
+  <g transform="translate(825 107)" filter="url(#soft)"><use href="#scene"/></g>
+  <text x="30" y="91" font-size="18" font-weight="700">filter: none</text>
+  <text x="295" y="91" font-size="18" font-weight="700">grayscale(1)</text>
+  <text x="560" y="91" font-size="18" font-weight="700">brightness(0.7)</text>
+  <text x="825" y="91" font-size="18" font-weight="700">blur(4px)</text>
+  <text x="30" y="288" font-size="16">Файл не меняется: браузер рисует эффекты поверх него.</text>
+ </g>
+</svg>

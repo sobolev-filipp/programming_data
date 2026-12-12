@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="340" viewBox="0 0 1000 340" role="img" aria-labelledby="t d">
+ <title id="t">Как clip-path превращает квадрат в круг и ромб</title>
+ <desc id="d">Видимая форма меняется, но прямоугольное место элемента остаётся прежним.</desc>
+ <rect width="1000" height="340" rx="18" fill="#f8fafc"/>
+ <g font-family="Arial,sans-serif" fill="#0f172a">
+  <text x="30" y="46" font-size="24" font-weight="700">Один блок 140×140 — разные видимые формы</text>
+  <text x="55" y="90" font-size="19" font-weight="700">Без обрезки</text>
+  <text x="385" y="90" font-size="19" font-weight="700">circle(45%)</text>
+  <text x="710" y="90" font-size="19" font-weight="700">polygon(...)</text>
+  <rect x="55" y="113" width="140" height="140" fill="#60a5fa"/>
+  <rect x="385" y="113" width="140" height="140" fill="none" stroke="#94a3b8" stroke-dasharray="6 5"/>
+  <circle cx="455" cy="183" r="63" fill="#60a5fa"/>
+  <rect x="710" y="113" width="140" height="140" fill="none" stroke="#94a3b8" stroke-dasharray="6 5"/>
+  <path d="M780 113 L850 183 L780 253 L710 183 Z" fill="#60a5fa"/>
+  <circle cx="780" cy="113" r="5" fill="#b91c1c"/><circle cx="850" cy="183" r="5" fill="#b91c1c"/><circle cx="780" cy="253" r="5" fill="#b91c1c"/><circle cx="710" cy="183" r="5" fill="#b91c1c"/>
+  <text x="55" y="298" font-size="17">Видна вся область.</text>
+  <text x="385" y="298" font-size="17">Пунктир — место блока.</text>
+  <text x="710" y="298" font-size="17">Точки — координаты контура.</text>
+ </g>
+</svg>

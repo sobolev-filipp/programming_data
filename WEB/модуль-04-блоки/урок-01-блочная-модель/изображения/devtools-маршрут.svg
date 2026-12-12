@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="440" viewBox="0 0 1160 440" role="img" aria-labelledby="t d">
+  <title id="t">Как проверить размеры блока в DevTools</title>
+  <desc id="d">Три шага: выбрать элемент, посмотреть действующие стили, сверить вычисленные размеры по схеме блочной модели.</desc>
+  <rect width="1160" height="440" rx="22" fill="#f8fafc"/>
+  <text x="36" y="52" fill="#0f172a" font-family="Arial,sans-serif" font-size="26" font-weight="700">Как проверить блок в DevTools</text>
+  <g font-family="Arial,sans-serif">
+    <rect x="34" y="80" width="330" height="325" rx="15" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+    <rect x="414" y="80" width="330" height="325" rx="15" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+    <rect x="794" y="80" width="330" height="325" rx="15" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+    <circle cx="70" cy="117" r="20" fill="#1d4ed8"/><text x="70" y="125" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">1</text>
+    <circle cx="450" cy="117" r="20" fill="#1d4ed8"/><text x="450" y="125" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">2</text>
+    <circle cx="830" cy="117" r="20" fill="#1d4ed8"/><text x="830" y="125" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">3</text>
+    <text x="100" y="124" fill="#0f172a" font-size="19" font-weight="700">Выбери элемент</text>
+    <text x="480" y="124" fill="#0f172a" font-size="19" font-weight="700">Найди правило в Styles</text>
+    <text x="860" y="124" fill="#0f172a" font-size="19" font-weight="700">Проверь Box Model</text>
+    <rect x="56" y="151" width="286" height="176" rx="8" fill="#e2e8f0"/>
+    <text x="70" y="182" fill="#334155" font-size="18">Elements</text>
+    <rect x="66" y="198" width="266" height="40" rx="5" fill="#bfdbfe"/>
+    <text x="76" y="224" fill="#1e3a8a" font-size="17">&lt;article class="exhibit"&gt;</text>
+    <text x="76" y="264" fill="#475569" font-size="17">  &lt;h2&gt;Название&lt;/h2&gt;</text>
+    <text x="76" y="294" fill="#475569" font-size="17">&lt;/article&gt;</text>
+    <text x="56" y="365" fill="#334155" font-size="16">Нужна строка самой карточки.</text>
+    <rect x="436" y="151" width="286" height="176" rx="8" fill="#e2e8f0"/>
+    <text x="450" y="182" fill="#334155" font-size="18">Styles</text>
+    <text x="450" y="218" fill="#0f172a" font-size="17">.exhibit {</text>
+    <text x="470" y="248" fill="#1d4ed8" font-size="17">width: 200px;</text>
+    <text x="470" y="278" fill="#1d4ed8" font-size="17">padding: 20px;</text>
+    <text x="470" y="308" fill="#1d4ed8" font-size="17">border: 5px solid;</text>
+    <text x="436" y="365" fill="#334155" font-size="16">Меняй число для эксперимента.</text>
+    <rect x="816" y="151" width="286" height="176" rx="8" fill="#e2e8f0"/>
+    <text x="830" y="182" fill="#334155" font-size="18">Computed → Box Model</text>
+    <rect x="837" y="201" width="244" height="105" fill="#fbbf24"/>
+    <rect x="849" y="212" width="220" height="83" fill="#334155"/>
+    <rect x="861" y="224" width="196" height="59" fill="#86efac"/>
+    <rect x="883" y="236" width="152" height="35" fill="#93c5fd"/>
+    <text x="959" y="259" text-anchor="middle" fill="#0f172a" font-size="16">content</text>
+    <text x="816" y="365" fill="#334155" font-size="16">Синий → зелёный → рамка → снаружи.</text>
+    <text x="378" y="251" fill="#1d4ed8" font-size="38">→</text>
+    <text x="758" y="251" fill="#1d4ed8" font-size="38">→</text>
+  </g>
+</svg>

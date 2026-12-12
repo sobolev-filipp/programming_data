@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="350" viewBox="0 0 1040 350" role="img" aria-labelledby="t d">
+ <title id="t">Повторяющийся градиент и смешивание фоновых слоёв</title>
+ <desc id="d">Слева повторяются синие полосы, справа фон-фотография затемняется цветным слоем при режиме multiply.</desc>
+ <defs>
+  <pattern id="stripes" width="64" height="64" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+   <rect width="64" height="64" fill="#93c5fd"/><rect width="32" height="64" fill="#1e3a8a"/>
+  </pattern>
+ </defs>
+ <rect width="1040" height="350" rx="18" fill="#f8fafc"/>
+ <g font-family="Arial,sans-serif" fill="#0f172a">
+  <text x="30" y="46" font-size="24" font-weight="700">Новые способы оформить фон</text>
+  <text x="42" y="91" font-size="19" font-weight="700">repeating-linear-gradient()</text>
+  <text x="540" y="91" font-size="19" font-weight="700">background-blend-mode: multiply</text>
+  <rect x="42" y="111" width="445" height="150" rx="10" fill="url(#stripes)"/>
+  <rect x="540" y="111" width="445" height="150" rx="10" fill="#93c5fd"/>
+  <circle cx="866" cy="147" r="22" fill="#facc15"/>
+  <path d="M540 240 L685 137 L789 225 L863 168 L985 236 V261 H540Z" fill="#3ba77c"/>
+  <path d="M540 251 L649 192 L734 235 L827 185 L985 250 V261 H540Z" fill="#16735e"/>
+  <rect x="540" y="111" width="445" height="150" rx="10" fill="#1e3a8a" opacity=".45"/>
+  <text x="42" y="304" font-size="17">Полосы повторяются без файла-картинки.</text>
+  <text x="540" y="304" font-size="17">Цвет и фоновое фото дают новый оттенок.</text>
+ </g>
+</svg>

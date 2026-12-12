@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="670" viewBox="0 0 1160 670" role="img" aria-labelledby="t d">
+ <title id="t">Четыре способа записать margin и padding</title>
+ <desc id="d">Одно значение назначается всем сторонам, два — вертикали и горизонтали, три — верху, бокам и низу, четыре — по часовой стрелке.</desc>
+ <rect width="1160" height="670" rx="20" fill="#f8fafc"/>
+ <g font-family="Arial,sans-serif" fill="#0f172a">
+  <text x="34" y="46" font-size="27" font-weight="700">Как читать короткую запись отступов</text>
+  <text x="34" y="76" font-size="17">Порядок чисел одинаков для padding и margin. Различается место отступа: внутри или снаружи.</text>
+  <g fill="#fff" stroke="#cbd5e1" stroke-width="2">
+   <rect x="30" y="104" width="530" height="250" rx="14"/>
+   <rect x="600" y="104" width="530" height="250" rx="14"/>
+   <rect x="30" y="382" width="530" height="250" rx="14"/>
+   <rect x="600" y="382" width="530" height="250" rx="14"/>
+  </g>
+  <g font-size="21" font-weight="700">
+   <text x="52" y="138">1 значение — всем сторонам</text>
+   <text x="622" y="138">2 значения — вертикаль / горизонталь</text>
+   <text x="52" y="416">3 значения — верх / бока / низ</text>
+   <text x="622" y="416">4 значения — по часовой стрелке</text>
+  </g>
+  <g fill="#e0f2fe" stroke="#0284c7" stroke-width="3">
+   <rect x="163" y="177" width="170" height="93" rx="6"/>
+   <rect x="733" y="177" width="170" height="93" rx="6"/>
+   <rect x="163" y="455" width="170" height="93" rx="6"/>
+   <rect x="733" y="455" width="170" height="93" rx="6"/>
+  </g>
+  <g font-size="18" fill="#334155">
+   <text x="248" y="229" text-anchor="middle">блок</text>
+   <text x="818" y="229" text-anchor="middle">блок</text>
+   <text x="248" y="507" text-anchor="middle">блок</text>
+   <text x="818" y="507" text-anchor="middle">блок</text>
+  </g>
+  <g font-size="19" font-weight="700" fill="#b45309">
+   <text x="248" y="167" text-anchor="middle">20</text><text x="248" y="295" text-anchor="middle">20</text>
+   <text x="143" y="228" text-anchor="middle">20</text><text x="353" y="228" text-anchor="middle">20</text>
+   <text x="818" y="167" text-anchor="middle">10</text><text x="818" y="295" text-anchor="middle">10</text>
+   <text x="713" y="228" text-anchor="middle">20</text><text x="923" y="228" text-anchor="middle">20</text>
+   <text x="248" y="445" text-anchor="middle">10</text><text x="248" y="573" text-anchor="middle">30</text>
+   <text x="143" y="506" text-anchor="middle">20</text><text x="353" y="506" text-anchor="middle">20</text>
+   <text x="818" y="445" text-anchor="middle">10</text><text x="818" y="573" text-anchor="middle">30</text>
+   <text x="713" y="506" text-anchor="middle">40</text><text x="923" y="506" text-anchor="middle">20</text>
+  </g>
+  <g font-size="17" fill="#1e3a8a">
+   <text x="52" y="329">padding: 20px;  или  margin: 20px;</text>
+   <text x="622" y="329">padding: 10px 20px;  или  margin: 10px 20px;</text>
+   <text x="52" y="607">padding: 10px 20px 30px;</text>
+   <text x="622" y="607">padding: 10px 20px 30px 40px;</text>
+  </g>
+ </g>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="330" viewBox="0 0 1080 330" role="img" aria-labelledby="t d">
+ <title id="t">Три способа показать содержимое за пределами блока</title>
+ <desc id="d">Visible выпускает текст наружу, hidden обрезает его, auto даёт прокрутку при необходимости.</desc>
+ <rect width="1080" height="330" rx="18" fill="#f8fafc"/>
+ <g font-family="Arial,sans-serif" fill="#0f172a">
+  <text x="30" y="46" font-size="24" font-weight="700">Один текст — три результата</text>
+  <text x="55" y="91" font-size="20" font-weight="700">overflow: visible</text>
+  <text x="410" y="91" font-size="20" font-weight="700">overflow: hidden</text>
+  <text x="765" y="91" font-size="20" font-weight="700">overflow: auto</text>
+  <rect x="45" y="113" width="280" height="108" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="62" y="145" font-size="18">Архивная запись</text><text x="62" y="175" font-size="17">Длинный текст</text><text x="62" y="205" font-size="17">продолжается...</text>
+  <text x="62" y="240" font-size="17" fill="#b91c1c">вышел за рамку!</text>
+  <rect x="400" y="113" width="280" height="108" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="417" y="145" font-size="18">Архивная запись</text><text x="417" y="175" font-size="17">Длинный текст</text><text x="417" y="205" font-size="17">обрывается...</text>
+  <rect x="755" y="113" width="280" height="108" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="772" y="145" font-size="18">Архивная запись</text><text x="772" y="175" font-size="17">Длинный текст</text><text x="772" y="205" font-size="17">можно прокрутить</text>
+  <rect x="1015" y="122" width="9" height="87" rx="4" fill="#bfdbfe"/><rect x="1015" y="124" width="9" height="36" rx="4" fill="#1d4ed8"/>
+  <text x="45" y="292" font-size="17">Текст может закрыть соседей.</text>
+  <text x="400" y="292" font-size="17">Часть текста недоступна.</text>
+  <text x="755" y="292" font-size="17">Весь текст остаётся доступен.</text>
+ </g>
+</svg>

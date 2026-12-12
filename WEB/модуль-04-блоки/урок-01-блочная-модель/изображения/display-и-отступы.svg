@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1110" height="390" viewBox="0 0 1110 390" role="img" aria-labelledby="t d">
+ <title id="t">Отступы у блочного, строчного и строчно-блочного элемента</title>
+ <desc id="d">У блока работают все стороны. У строчного элемента верхний и нижний margin не раздвигают строки. Inline-block остаётся в строке и учитывает отступы по высоте.</desc>
+ <rect width="1110" height="390" rx="18" fill="#f8fafc"/>
+ <g font-family="Arial,sans-serif" fill="#0f172a">
+  <text x="30" y="46" font-size="25" font-weight="700">Свойства работают, но результат зависит от display</text>
+  <rect x="30" y="75" width="330" height="265" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="390" y="75" width="330" height="265" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="750" y="75" width="330" height="265" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="50" y="109" font-size="21" font-weight="700">block</text>
+  <text x="410" y="109" font-size="21" font-weight="700">inline</text>
+  <text x="770" y="109" font-size="21" font-weight="700">inline-block</text>
+  <rect x="55" y="136" width="276" height="158" fill="#fde68a"/>
+  <rect x="73" y="154" width="240" height="122" fill="#86efac"/>
+  <rect x="94" y="174" width="198" height="82" fill="#93c5fd"/>
+  <text x="193" y="223" text-anchor="middle" font-size="18">блок</text>
+  <text x="50" y="321" font-size="16">Все стороны дают место.</text>
+  <text x="410" y="154" font-size="18">Строка текста до метки</text>
+  <rect x="460" y="164" width="170" height="85" fill="#86efac" opacity=".8"/>
+  <text x="478" y="211" font-size="18">inline метка</text>
+  <text x="410" y="278" font-size="18">Следующая строка текста</text>
+  <text x="410" y="321" font-size="16">Верхний margin не раздвинул.</text>
+  <text x="770" y="154" font-size="18">Текст рядом</text>
+  <rect x="803" y="175" width="196" height="92" fill="#86efac"/>
+  <text x="901" y="229" text-anchor="middle" font-size="18">кнопка</text>
+  <text x="770" y="321" font-size="16">Элемент в строке, место учтено.</text>
+ </g>
+</svg>
