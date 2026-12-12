@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" font-family="Segoe UI,Arial,sans-serif">
+  <rect width="920" height="420" fill="#f7f9fc"/>
+  <text x="38" y="46" font-size="25" font-weight="700" fill="#1f2937">Как черепашка проверяет рисунок</text>
+  <text x="38" y="76" font-size="16" fill="#64748b">Сравниваем координаты нужных и закрашенных клеток</text>
+  <rect x="38" y="110" width="264" height="202" rx="17" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="328" y="110" width="264" height="202" rx="17" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="618" y="110" width="264" height="202" rx="17" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="58" y="144" font-size="19" font-weight="700" fill="#334155">Нужно закрасить</text>
+  <text x="348" y="144" font-size="19" font-weight="700" fill="#334155">Закрасили</text>
+  <text x="638" y="144" font-size="19" font-weight="700" fill="#334155">Проверка</text>
+  <rect x="60" y="174" width="54" height="54" rx="8" fill="#e11d48"/>
+  <rect x="126" y="174" width="54" height="54" rx="8" fill="#e11d48"/>
+  <rect x="192" y="174" width="54" height="54" rx="8" fill="#e11d48"/>
+  <text x="70" y="255" font-size="15" fill="#475569">(2,1)</text><text x="136" y="255" font-size="15" fill="#475569">(3,1)</text><text x="202" y="255" font-size="15" fill="#475569">(4,1)</text>
+  <rect x="350" y="174" width="54" height="54" rx="8" fill="#e11d48"/>
+  <rect x="416" y="174" width="54" height="54" rx="8" fill="#e11d48"/>
+  <rect x="482" y="174" width="54" height="54" rx="8" fill="#fca5a5" stroke="#dc2626" stroke-width="2"/>
+  <text x="360" y="255" font-size="15" fill="#475569">(2,1)</text><text x="426" y="255" font-size="15" fill="#475569">(3,1)</text><text x="492" y="255" font-size="15" fill="#475569">(6,1)</text>
+  <text x="638" y="191" font-size="18" fill="#b45309">Не хватает: (4,1)</text>
+  <text x="638" y="227" font-size="18" fill="#dc2626">Лишняя: (6,1)</text>
+  <text x="638" y="267" font-size="18" font-weight="700" fill="#334155">Рисунок не совпал</text>
+  <text x="38" y="370" font-size="17" font-style="italic" fill="#475569">Успех только когда нет пропусков, лишних клеток и выходов за поле.</text>
+</svg>
