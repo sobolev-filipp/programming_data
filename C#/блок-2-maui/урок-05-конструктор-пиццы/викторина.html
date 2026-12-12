@@ -36,6 +36,8 @@ const bank=[
  {q:'Что определяет Content у RadioButton?',a:['Надпись варианта','Название всей группы','Цену в C#','Индекс основы'],e:'Content показывает текст рядом с кружком.'},
  {q:'Какой тип у CheckedChangedEventArgs.Value?',a:['bool','int','string','double'],e:'Новое состояние бывает true или false.'},
  {q:'Можно ли выбрать сыр без грибов?',a:['Да, флажки отдельны','Нет, одна группа','Нет, нужен Picker','Только через кнопку'],e:'Каждый CheckBox хранит свой выбор.'},
+ {q:'Как добавить все основы из массива в Picker?',a:['Перебрать и вызвать Items.Add','Изменить GroupName у Picker','Записать числа в Content','Прочитать PriceLabel.Text'],e:'Цикл foreach проходит по массиву и добавляет каждый пункт.'},
+ {q:'Где цена средней пиццы в массиве {300, 400, 500}?',a:['По индексу 1','По индексу 0','По индексу 2','По индексу 3'],e:'Индексы начинаются с нуля: второй элемент — sizePrices[1].'},
 ];
 const app=document.getElementById('app');let questions=[],index=0,score=0,locked=false,finished=false;
 function shuffle(items){for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}return items;}

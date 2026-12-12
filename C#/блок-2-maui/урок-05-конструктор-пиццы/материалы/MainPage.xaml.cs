@@ -5,9 +5,19 @@ namespace PizzaApp;
 
 public partial class MainPage : ContentPage
 {
+    private string[] baseNames = { "Тонкая", "Пышная" };
+    private int[] sizePrices = { 300, 400, 500 };
+
     public MainPage()
     {
         InitializeComponent();
+
+        foreach (string baseName in baseNames)
+            BasePicker.Items.Add(baseName);
+
+        SmallRadio.Content = "Маленькая — " + sizePrices[0] + " ₽";
+        MediumRadio.Content = "Средняя — " + sizePrices[1] + " ₽";
+        LargeRadio.Content = "Большая — " + sizePrices[2] + " ₽";
     }
 
     private void OnChoiceChanged(object? sender, CheckedChangedEventArgs e)
@@ -24,20 +34,21 @@ public partial class MainPage : ContentPage
 
     private void UpdatePrice()
     {
-        int price = 0;
+        int sizeIndex = -1;
         if (SmallRadio.IsChecked)
-            price = 300;
+            sizeIndex = 0;
         else if (MediumRadio.IsChecked)
-            price = 400;
+            sizeIndex = 1;
         else if (LargeRadio.IsChecked)
-            price = 500;
+            sizeIndex = 2;
 
-        if (price == 0)
+        if (sizeIndex == -1)
         {
             PriceLabel.Text = "Сначала выбери размер";
             return;
         }
 
+        int price = sizePrices[sizeIndex];
         if (CheeseCheck.IsChecked)
             price += 50;
         if (MushroomCheck.IsChecked)
@@ -71,7 +82,7 @@ public partial class MainPage : ContentPage
             return;
         }
 
-        string crust = BasePicker.Items[index];
+        string crust = baseNames[index];
         string extras = "без добавок";
         if (CheeseCheck.IsChecked)
             extras = "сыр";

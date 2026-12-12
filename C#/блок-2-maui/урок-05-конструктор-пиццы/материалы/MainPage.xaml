@@ -13,21 +13,16 @@
                    TextColor="#725E50" />
 
             <Label Text="Размер" FontAttributes="Bold" />
-            <RadioButton x:Name="SmallRadio" Content="Маленькая — 300 ₽"
+            <RadioButton x:Name="SmallRadio" Content="Маленькая"
                          GroupName="PizzaSize" CheckedChanged="OnChoiceChanged" />
-            <RadioButton x:Name="MediumRadio" Content="Средняя — 400 ₽"
+            <RadioButton x:Name="MediumRadio" Content="Средняя"
                          GroupName="PizzaSize" CheckedChanged="OnChoiceChanged" />
-            <RadioButton x:Name="LargeRadio" Content="Большая — 500 ₽"
+            <RadioButton x:Name="LargeRadio" Content="Большая"
                          GroupName="PizzaSize" CheckedChanged="OnChoiceChanged" />
 
             <Label Text="Основа" FontAttributes="Bold" />
             <Picker x:Name="BasePicker" Title="Выбери основу"
-                    SelectedIndexChanged="OnBaseChanged">
-                <Picker.Items>
-                    <x:String>Тонкая</x:String>
-                    <x:String>Пышная</x:String>
-                </Picker.Items>
-            </Picker>
+                    SelectedIndexChanged="OnBaseChanged" />
 
             <Label Text="Добавки" FontAttributes="Bold" />
             <HorizontalStackLayout Spacing="8">
