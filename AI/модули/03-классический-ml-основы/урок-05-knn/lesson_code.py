@@ -1,4 +1,4 @@
-# Урок 3.5. Новый ноутбук; trips.csv лежит в той же папке.
+# Урок 3.5. Новый ноутбук; routes.csv лежит в той же папке.
 # %% 1
 import numpy as np  # Массивы координат и постоянный ответ для ориентира.
 import pandas as pd  # Данные и отчёты.
@@ -9,12 +9,12 @@ from sklearn.neighbors import KNeighborsClassifier
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
 from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay
 
-trips = pd.read_csv("trips.csv")  # Все 150 искусственных исторических поездок.
-print(trips.head().to_string(index=False))
-print("Строк и столбцов:", trips.shape)
+routes = pd.read_csv("routes.csv")  # Все 150 искусственных карточек с учебными советами.
+print(routes.head().to_string(index=False))
+print("Строк и столбцов:", routes.shape)
 # %% 2
-y = (trips["duration_min"] > 30).astype(int)  # 1 — дольше 30 минут.
-X = trips[["distance_km", "weather", "rush_hour"]].copy()
+y = routes["choose_bus"].copy()  # 1 — автобус, 0 — велосипед; метки уже заданы в карточках.
+X = routes[["distance_km", "weather", "heavy_bag"]].copy()
 # Список возможной погоды задан заранее; статистики по test не изучаем.
 X["weather"] = pd.Categorical(X["weather"], categories=["rain", "snow", "sun"])
 encoded = pd.get_dummies(X, columns=["weather"], dtype=int)
@@ -84,7 +84,7 @@ plt.plot(k_results["k"], k_results["F1 val"], marker="o", label="Val: выбор
 plt.xticks(k_values)
 plt.ylim(0, 1.05)
 plt.xlabel("Число соседей k")
-plt.ylabel("F1 класса долгих поездок")
+plt.ylabel("F1 класса класса «автобус»")
 plt.title("Одна подготовка и разные k")
 plt.legend()
 plt.grid(alpha=0.3)
@@ -137,7 +137,7 @@ cm = confusion_matrix(y_test, test_pred, labels=[0, 1])
 print("Матрица test:")
 print(cm)
 fig, ax = plt.subplots(figsize=(6, 5))
-ConfusionMatrixDisplay(cm, display_labels=["Не дольше", "Дольше"]).plot(
+ConfusionMatrixDisplay(cm, display_labels=["Велосипед", "Автобус"]).plot(
     ax=ax, cmap="Blues", colorbar=False)
 ax.set_xlabel("Ответ KNN")
 ax.set_ylabel("Истинный класс")
