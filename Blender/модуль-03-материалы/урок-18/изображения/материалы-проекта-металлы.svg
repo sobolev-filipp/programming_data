@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1205" viewBox="0 0 1400 1205"><rect width="1400" height="100%" fill="#071827"/><g font-family="Segoe UI,Arial,sans-serif">
+<text x="35" y="47" fill="white" font-size="32">Проигрыватель: три металла</text>
+<text x="35" y="83" fill="#9ad9e8" font-size="20">Учебные схемы: Object → нужный материал → Shader Editor. Входы слева, выходы справа.</text>
+<text x="35" y="116" fill="#9ad9e8" font-size="20">Если не указано иначе: Alpha 1 · Transmission Weight 0 · Emission Strength 0.</text>
+<rect x="20" y="140" width="1360" height="315" rx="12" fill="#0c2436" stroke="#35cee6" stroke-width="2"/>
+<text x="42" y="172" fill="#ffb251" font-size="24">Metal_Gold — ручки и центральная ось</text>
+<rect x="550" y="192" width="420" height="175" rx="12" fill="#17354b" stroke="#35cee6" stroke-width="2"/>
+<text x="570" y="223" fill="white" font-size="22">Principled BSDF</text>
+<circle cx="550" cy="265" r="7" fill="#e1cc57" stroke="white"/>
+<text x="573" y="272" fill="white" font-size="21">Base Color: #E6B34A</text>
+<circle cx="550" cy="300" r="7" fill="#b6bec9" stroke="white"/>
+<text x="573" y="307" fill="white" font-size="21">Metallic: 1</text>
+<circle cx="550" cy="335" r="7" fill="#b6bec9" stroke="white"/>
+<text x="573" y="342" fill="white" font-size="21">Roughness: 0.22</text>
+<circle cx="970" cy="245" r="7" fill="#65ce78" stroke="white"/>
+<text x="877" y="239" fill="#a2efb1" font-size="18">BSDF</text>
+<rect x="1110" y="192" width="245" height="170" rx="12" fill="#17354b" stroke="#35cee6" stroke-width="2"/>
+<text x="1126" y="224" fill="white" font-size="21">Material Output</text>
+<circle cx="1110" cy="285" r="7" fill="#65ce78" stroke="white"/>
+<text x="1130" y="292" fill="white" font-size="22">Surface</text>
+<path d="M970,245C1045,245 1035,285 1110,285" stroke="#65ce78" stroke-width="4" fill="none"/>
+<text x="45" y="273" fill="white" font-size="21">Значения вводим прямо</text>
+<text x="45" y="307" fill="white" font-size="21">в поля Principled.</text>
+<rect x="20" y="470" width="1360" height="315" rx="12" fill="#0c2436" stroke="#35cee6" stroke-width="2"/>
+<text x="42" y="502" fill="#ffb251" font-size="24">Metal_Copper — опора тонарма и вставки</text>
+<rect x="550" y="522" width="420" height="175" rx="12" fill="#17354b" stroke="#35cee6" stroke-width="2"/>
+<text x="570" y="553" fill="white" font-size="22">Principled BSDF</text>
+<circle cx="550" cy="595" r="7" fill="#e1cc57" stroke="white"/>
+<text x="573" y="602" fill="white" font-size="21">Base Color: #B87345</text>
+<circle cx="550" cy="630" r="7" fill="#b6bec9" stroke="white"/>
+<text x="573" y="637" fill="white" font-size="21">Metallic: 1</text>
+<circle cx="550" cy="665" r="7" fill="#b6bec9" stroke="white"/>
+<text x="573" y="672" fill="white" font-size="21">Roughness: 0.22</text>
+<circle cx="970" cy="575" r="7" fill="#65ce78" stroke="white"/>
+<text x="877" y="569" fill="#a2efb1" font-size="18">BSDF</text>
+<rect x="1110" y="522" width="245" height="170" rx="12" fill="#17354b" stroke="#35cee6" stroke-width="2"/>
+<text x="1126" y="554" fill="white" font-size="21">Material Output</text>
+<circle cx="1110" cy="615" r="7" fill="#65ce78" stroke="white"/>
+<text x="1130" y="622" fill="white" font-size="22">Surface</text>
+<path d="M970,575C1045,575 1035,615 1110,615" stroke="#65ce78" stroke-width="4" fill="none"/>
+<text x="45" y="603" fill="white" font-size="21">Значения вводим прямо</text>
+<text x="45" y="637" fill="white" font-size="21">в поля Principled.</text>
+<rect x="20" y="800" width="1360" height="315" rx="12" fill="#0c2436" stroke="#35cee6" stroke-width="2"/>
+<text x="42" y="832" fill="#ffb251" font-size="24">Metal_Silver — опорный диск и трубка</text>
+<rect x="550" y="852" width="420" height="175" rx="12" fill="#17354b" stroke="#35cee6" stroke-width="2"/>
+<text x="570" y="883" fill="white" font-size="22">Principled BSDF</text>
+<circle cx="550" cy="925" r="7" fill="#e1cc57" stroke="white"/>
+<text x="573" y="932" fill="white" font-size="21">Base Color: #D9DEE5</text>
+<circle cx="550" cy="960" r="7" fill="#b6bec9" stroke="white"/>
+<text x="573" y="967" fill="white" font-size="21">Metallic: 1</text>
+<circle cx="550" cy="995" r="7" fill="#b6bec9" stroke="white"/>
+<text x="573" y="1002" fill="white" font-size="21">Roughness: 0.22</text>
+<circle cx="970" cy="905" r="7" fill="#65ce78" stroke="white"/>
+<text x="877" y="899" fill="#a2efb1" font-size="18">BSDF</text>
+<rect x="1110" y="852" width="245" height="170" rx="12" fill="#17354b" stroke="#35cee6" stroke-width="2"/>
+<text x="1126" y="884" fill="white" font-size="21">Material Output</text>
+<circle cx="1110" cy="945" r="7" fill="#65ce78" stroke="white"/>
+<text x="1130" y="952" fill="white" font-size="22">Surface</text>
+<path d="M970,905C1045,905 1035,945 1110,945" stroke="#65ce78" stroke-width="4" fill="none"/>
+<text x="45" y="933" fill="white" font-size="21">Значения вводим прямо</text>
+<text x="45" y="967" fill="white" font-size="21">в поля Principled.</text>
+<text x="35" y="1167" fill="#9ad9e8" font-size="20">Это учебные цвета отражения. Одинаковая Roughness помогает сравнить цвет; нужен свет и окружение.</text>
+</g></svg>
