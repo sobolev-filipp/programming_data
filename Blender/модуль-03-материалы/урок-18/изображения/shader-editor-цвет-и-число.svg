@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="800" viewBox="0 0 1400 800"><rect width="1400" height="100%" fill="#071827"/><g font-family="Segoe UI,Arial,sans-serif">
+<text x="36" y="52" fill="white" font-size="34" font-weight="700">Цвет и число: разные провода — разные задачи</text>
+<text x="36" y="90" fill="#9fd8e9" font-size="21">Одна и та же цепочка BSDF → Surface сохраняется в обоих опытах</text>
+<rect x="45" y="165" width="280" height="130" rx="12" fill="#18354b" stroke="#30cce8" stroke-width="2"/>
+<text x="65" y="200" fill="white" font-size="23">RGB</text>
+<circle cx="325" cy="245" r="8" fill="#e1cc57" stroke="#eef7ff"/>
+<text x="65" y="247" fill="#ffadd7" font-size="23">Color: розовый</text>
+<rect x="45" y="385" width="280" height="130" rx="12" fill="#18354b" stroke="#30cce8" stroke-width="2"/>
+<text x="65" y="420" fill="white" font-size="23">Value</text>
+<circle cx="325" cy="465" r="8" fill="#b8bec7" stroke="#eef7ff"/>
+<text x="65" y="468" fill="white" font-size="23">Value: 0.2</text>
+<rect x="550" y="165" width="430" height="420" rx="12" fill="#18354b" stroke="#30cce8" stroke-width="2"/>
+<text x="570" y="200" fill="white" font-size="23">Principled BSDF</text>
+<circle cx="980" cy="225" r="8" fill="#65ce78" stroke="#eef7ff"/>
+<text x="876" y="210" fill="white" font-size="20">BSDF</text>
+<circle cx="550" cy="280" r="8" fill="#e1cc57" stroke="#eef7ff"/>
+<text x="575" y="288" fill="white" font-size="23">Base Color</text>
+<circle cx="550" cy="360" r="8" fill="#b8bec7" stroke="#eef7ff"/>
+<text x="575" y="368" fill="white" font-size="23">Metallic = 0</text>
+<circle cx="550" cy="440" r="8" fill="#b8bec7" stroke="#eef7ff"/>
+<text x="575" y="448" fill="white" font-size="23">Roughness</text>
+<path d="M325,245 C415,245 460,280 550,280" stroke="#e1cc57" fill="none" stroke-width="5"/>
+<path d="M325,465 C415,465 460,440 550,440" stroke="#b8bec7" fill="none" stroke-width="5"/>
+<rect x="1120" y="165" width="245" height="220" rx="12" fill="#18354b" stroke="#30cce8" stroke-width="2"/>
+<text x="1140" y="200" fill="white" font-size="23">Material Output</text>
+<circle cx="1120" cy="280" r="8" fill="#65ce78" stroke="#eef7ff"/>
+<text x="1145" y="287" fill="white" font-size="23">Surface</text>
+<path d="M980,225 C1070,225 1030,280 1120,280" stroke="#65ce78" fill="none" stroke-width="5"/>
+<text x="45" y="635" fill="white" font-size="23">RGB: Color → Principled: Base Color. Меняем цвет в RGB, а не в закрытом поле входа.</text>
+<text x="45" y="685" fill="white" font-size="23">Value: Value → Principled: Roughness. Сравни 0.2 и 0.8 при том же освещении.</text>
+<text x="45" y="735" fill="#9fd8e9" font-size="22">Это учебная схема. Для простого материала провода RGB и Value можно заменить полями.</text>
+</g></svg>

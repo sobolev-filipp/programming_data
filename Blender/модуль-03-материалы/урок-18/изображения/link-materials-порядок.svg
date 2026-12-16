@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="720" viewBox="0 0 1400 720"><rect width="1400" height="100%" fill="#071827"/><g font-family="Segoe UI,Arial,sans-serif">
+<text x="36" y="52" fill="white" font-size="34" font-weight="700">Ctrl+L: один материал для нескольких объектов</text>
+<text x="36" y="90" fill="#9fd8e9" font-size="21">Object Mode · курсор над 3D Viewport · пример с одним слотом на каждом объекте</text>
+<rect x="35" y="140" width="650" height="195" rx="12" fill="#18354b" stroke="#30cce8" stroke-width="2"/>
+<text x="55" y="175" fill="white" font-size="23">1  Выбери получателей</text>
+<text x="57" y="220" fill="white" font-size="22">Выдели объекты, которым</text>
+<text x="57" y="252" fill="white" font-size="22">нужен готовый материал.</text>
+<circle cx="475" cy="275" r="22" fill="#a5b3c2" stroke="#ff951b" stroke-width="1"/>
+<circle cx="540" cy="275" r="22" fill="#a5b3c2" stroke="#ff951b" stroke-width="1"/>
+<circle cx="605" cy="275" r="22" fill="#a5b3c2" stroke="#ff951b" stroke-width="1"/>
+<rect x="715" y="140" width="650" height="195" rx="12" fill="#18354b" stroke="#30cce8" stroke-width="2"/>
+<text x="735" y="175" fill="white" font-size="23">2  Донор — последним</text>
+<text x="737" y="220" fill="white" font-size="22">Shift+ЛКМ по объекту</text>
+<text x="737" y="252" fill="white" font-size="22">с нужным материалом.</text>
+<circle cx="1155" cy="275" r="22" fill="#a5b3c2" stroke="#ff951b" stroke-width="1"/>
+<circle cx="1220" cy="275" r="22" fill="#a5b3c2" stroke="#ff951b" stroke-width="1"/>
+<circle cx="1285" cy="275" r="22" fill="#e879ba" stroke="#ff951b" stroke-width="5"/>
+<rect x="35" y="360" width="650" height="195" rx="12" fill="#18354b" stroke="#30cce8" stroke-width="2"/>
+<text x="55" y="395" fill="white" font-size="23">3  Свяжи материалы</text>
+<text x="57" y="440" fill="white" font-size="22">Ctrl+L → Link Materials</text>
+<text x="57" y="472" fill="white" font-size="22">Геометрия не объединяется.</text>
+<circle cx="475" cy="495" r="22" fill="#e879ba" stroke="#ff951b" stroke-width="1"/>
+<circle cx="540" cy="495" r="22" fill="#e879ba" stroke="#ff951b" stroke-width="1"/>
+<circle cx="605" cy="495" r="22" fill="#e879ba" stroke="#ff951b" stroke-width="1"/>
+<rect x="715" y="360" width="650" height="195" rx="12" fill="#18354b" stroke="#30cce8" stroke-width="2"/>
+<text x="735" y="395" fill="white" font-size="23">4  Проверь общий материал</text>
+<text x="737" y="440" fill="white" font-size="22">Измени цвет у донора:</text>
+<text x="737" y="472" fill="white" font-size="22">он изменится у получателей.</text>
+<circle cx="1155" cy="495" r="22" fill="#e879ba" stroke="#ff951b" stroke-width="1"/>
+<circle cx="1220" cy="495" r="22" fill="#e879ba" stroke="#ff951b" stroke-width="1"/>
+<circle cx="1285" cy="495" r="22" fill="#e879ba" stroke="#ff951b" stroke-width="1"/>
+<text x="35" y="630" fill="white" font-size="23">Отдельный цвет для одной копии: выбери её → нажми число пользователей рядом с именем материала.</text>
+<text x="35" y="678" fill="#9fd8e9" font-size="21">Ctrl+L в Edit Mode выделяет связанную геометрию. Для Link Materials нужен Object Mode.</text>
+</g></svg>

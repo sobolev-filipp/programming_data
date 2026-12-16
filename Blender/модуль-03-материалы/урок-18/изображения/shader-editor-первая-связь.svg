@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="720" viewBox="0 0 1400 720"><rect width="1400" height="100%" fill="#071827"/><g font-family="Segoe UI,Arial,sans-serif">
+<text x="36" y="52" fill="white" font-size="34" font-weight="700">Shader Editor: первая рабочая связь</text>
+<text x="36" y="90" fill="#9fd8e9" font-size="21">Схематическое устройство редактора, а не снимок интерфейса Blender</text>
+<rect x="35" y="120" width="1330" height="75" rx="12" fill="#18354b" stroke="#30cce8" stroke-width="2"/>
+<text x="55" y="155" fill="white" font-size="23">1  Выбран объект → Shader Editor: Object → материал Demo_Plastic → Use Nodes</text>
+<rect x="180" y="245" width="440" height="280" rx="12" fill="#18354b" stroke="#30cce8" stroke-width="2"/>
+<text x="200" y="280" fill="white" font-size="23">Principled BSDF</text>
+<circle cx="620" cy="305" r="8" fill="#65ce78" stroke="#eef7ff"/>
+<text x="512" y="292" fill="#a2efb1" font-size="20">BSDF</text>
+<circle cx="180" cy="355" r="8" fill="#e1cc57" stroke="#eef7ff"/>
+<text x="205" y="363" fill="white" font-size="21">Base Color — цвет</text>
+<circle cx="180" cy="410" r="8" fill="#b8bec7" stroke="#eef7ff"/>
+<text x="205" y="418" fill="white" font-size="21">Metallic — металл</text>
+<circle cx="180" cy="465" r="8" fill="#b8bec7" stroke="#eef7ff"/>
+<text x="205" y="473" fill="white" font-size="21">Roughness — шероховатость</text>
+<rect x="910" y="245" width="330" height="280" rx="12" fill="#18354b" stroke="#30cce8" stroke-width="2"/>
+<text x="930" y="280" fill="white" font-size="23">Material Output</text>
+<circle cx="910" cy="355" r="8" fill="#65ce78" stroke="#eef7ff"/>
+<text x="935" y="363" fill="white" font-size="23">Surface</text>
+<circle cx="910" cy="410" r="8" fill="#65ce78" stroke="#eef7ff"/>
+<text x="935" y="418" fill="white" font-size="23">Volume</text>
+<circle cx="910" cy="465" r="8" fill="#8d79e6" stroke="#eef7ff"/>
+<text x="935" y="473" fill="white" font-size="23">Displacement</text>
+<path d="M620,305 C710,305 820,355 910,355" stroke="#65ce78" fill="none" stroke-width="5"/>
+<text x="664" y="280" fill="white" font-size="20">ЛКМ: тащи провод</text>
+<text x="42" y="590" fill="white" font-size="23">2  Выход справа BSDF → вход слева Surface. Не Volume и не Displacement.</text>
+<text x="42" y="636" fill="white" font-size="23">3  Material Preview показывает материал. Home — найти все ноды в окне.</text>
+<text x="42" y="678" fill="#9fd8e9" font-size="22">Geometry Nodes меняет геометрию; Shader Editor описывает её поверхность.</text>
+</g></svg>
