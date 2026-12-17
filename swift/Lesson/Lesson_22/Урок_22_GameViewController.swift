@@ -10,19 +10,32 @@ private enum IslandState {
 
 // Один экран: 3D-мир RealityKit и знакомые надписи/кнопка UIKit поверх него.
 final class GameViewController: UIViewController {
+    // Шаг 1: экран. UIKit заполнит свойство через loadView().
     private var gameView: ARView!  // 3D-экран; создадим в loadView до viewDidLoad
+
+    // Шаг 2: начало виртуального мира.
     private let world = AnchorEntity(world: SIMD3<Float>(0, 0, 0)) // точка отсчёта
+
+    // Шаг 4: группа маяков и ссылки на их нажимаемые шары.
     private let beaconGroup = Entity() // общий невидимый родитель маяков
-    private let chestGroup = Entity()  // родитель корпуса, крышки и сокровища
     private var beaconLights: [ModelEntity] = [] // огни в порядке слева направо
+
+    // Шаг 5: детали сундука должны сохраниться до обработки касания.
+    private let chestGroup = Entity()  // родитель корпуса, крышки и сокровища
     private var chestBody: ModelEntity! // получит объект в setupChest
     private var chestLid: ModelEntity!  // подвижная часть сундука
-    private var treasure: ModelEntity? // nil, пока сундук не открыт
-    private var lidAnimation: AnimationPlaybackController? // остановим при повторе
+
+    // Шаг 6: подсказка остаётся той же UILabel, меняется только её текст.
     private let statusLabel = UILabel() // меняющаяся подсказка поверх 3D
+
+    // Шаги 7–8: текущий этап и порядок нажатий.
     private var state: IslandState = .solving // текущий этап игры
     private var step = 0 // число верных цветов подряд
     private let secretOrder = [2, 0, 1]  // справа (красный) → слева (синий) → центр (зелёный)
+
+    // Шаг 9: появляются только после открытия сундука.
+    private var treasure: ModelEntity? // nil, пока сундук не открыт
+    private var lidAnimation: AnimationPlaybackController? // остановим при повторе
 
     // Создаёт 3D-экран. .nonAR показывает виртуальный мир без камеры телефона.
     override func loadView() {
