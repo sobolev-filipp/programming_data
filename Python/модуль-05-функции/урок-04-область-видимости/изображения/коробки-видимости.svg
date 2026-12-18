@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" font-family="Segoe UI,Arial,sans-serif">
+  <rect width="920" height="420" fill="#fff7f8"/>
+  <text x="36" y="46" font-size="25" font-weight="700" fill="#881337">Где доступно имя переменной?</text>
+  <rect x="36" y="82" width="848" height="286" rx="20" fill="#fff" stroke="#fda4af" stroke-width="2"/>
+  <text x="58" y="117" font-size="20" font-weight="700" fill="#9f1239">Внешний код файла</text>
+  <rect x="62" y="145" width="272" height="179" rx="14" fill="#fff7f8" stroke="#e11d48" stroke-width="2"/>
+  <text x="82" y="182" font-size="19" font-weight="700" fill="#334155">show_hero() — вызов</text>
+  <text x="82" y="221" font-size="18" fill="#334155">hero = "Лея"</text>
+  <text x="82" y="255" font-size="17" fill="#64748b">Локальное имя</text>
+  <text x="82" y="287" font-size="16" fill="#64748b">видно только здесь</text>
+  <path d="M344 231 H480" stroke="#e11d48" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="500" y="153" width="346" height="163" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="521" y="194" font-size="19" font-weight="700" fill="#334155">После вызова</text>
+  <text x="521" y="231" font-size="17" fill="#334155">print(hero) → NameError</text>
+  <text x="521" y="269" font-size="16" fill="#64748b">return может передать значение</text>
+  <text x="36" y="399" font-size="16" fill="#475569">Параметры функции тоже локальны: каждый вызов получает собственные значения.</text>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#e11d48"/></marker></defs>
+</svg>

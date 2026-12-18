@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" font-family="Segoe UI,Arial,sans-serif">
+  <rect width="920" height="430" fill="#fff7f8"/>
+  <text x="36" y="44" font-size="25" font-weight="700" fill="#881337">Одинаковое имя — разные переменные</text>
+  <rect x="36" y="83" width="402" height="270" rx="17" fill="#fff" stroke="#fda4af" stroke-width="2"/>
+  <rect x="482" y="83" width="402" height="270" rx="17" fill="#fff" stroke="#fda4af" stroke-width="2"/>
+  <text x="58" y="123" font-size="20" font-weight="700" fill="#9f1239">Присваивание внутри</text>
+  <text x="504" y="123" font-size="20" font-weight="700" fill="#9f1239">Чтение до присваивания</text>
+  <text x="58" y="170" font-size="18" fill="#334155">Снаружи: score = 100</text>
+  <text x="58" y="212" font-size="18" fill="#334155">Внутри: score = 7</text>
+  <text x="58" y="267" font-size="17" fill="#334155">После вызова снаружи:</text>
+  <text x="58" y="298" font-size="21" font-weight="700" fill="#15803d">score всё ещё 100</text>
+  <text x="504" y="170" font-size="18" fill="#334155">Снаружи: score = 100</text>
+  <text x="504" y="212" font-size="18" fill="#334155">Внутри: score += 1</text>
+  <text x="504" y="267" font-size="17" fill="#334155">Нужно прочитать локальный score,</text>
+  <text x="504" y="298" font-size="17" font-weight="700" fill="#dc2626">но значения ещё нет → ошибка</text>
+  <text x="36" y="398" font-size="16" fill="#475569">Если функция присваивает score, Python считает это имя локальным во всём теле функции.</text>
+</svg>

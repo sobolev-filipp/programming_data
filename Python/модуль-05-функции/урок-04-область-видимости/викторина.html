@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Викторина — Урок 4 «Область видимости» (Python)</title>
+<style>
+  :root{
+    --bg1:#fda4af; --bg2:#e11d48; --card:#ffffff; --ink:#1f2937;
+    --accent:#e11d48; --ok:#16a34a; --bad:#dc2626; --soft:#ffe4e6;
+  }
+  *{box-sizing:border-box;font-family:"Segoe UI",system-ui,sans-serif}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,var(--bg1),var(--bg2));padding:20px;color:var(--ink)}
+  .app{background:var(--card);width:min(760px,100%);border-radius:24px;
+    box-shadow:0 25px 60px rgba(0,0,0,.35);padding:34px 34px 28px;position:relative;overflow:hidden}
+  h1{margin:0 0 6px;font-size:26px;text-align:center}
+  .sub{text-align:center;color:#64748b;margin-bottom:22px;font-size:15px}
+  .bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;margin-bottom:18px}
+  .bar>i{display:block;height:100%;width:0;background:var(--accent);transition:.4s}
+  .meta{display:flex;justify-content:space-between;font-size:14px;color:#64748b;margin-bottom:14px}
+  .q{font-size:22px;font-weight:700;margin:6px 0 20px;line-height:1.3}
+  .q code{background:#0f172a;color:#e2e8f0;padding:2px 8px;border-radius:6px;font-size:18px}
+  .opts{display:grid;gap:12px}
+  .opt{border:2px solid #e2e8f0;background:#fff;border-radius:14px;padding:15px 18px;font-size:18px;
+    text-align:left;cursor:pointer;transition:.15s;display:flex;align-items:center;gap:12px}
+  .opt:hover{border-color:var(--accent);background:var(--soft);transform:translateY(-2px)}
+  .opt b{background:var(--soft);color:var(--accent);width:30px;height:30px;border-radius:8px;
+    display:flex;align-items:center;justify-content:center;font-size:15px;flex:0 0 auto}
+  .opt span code{background:#0f172a;color:#e2e8f0;padding:1px 6px;border-radius:5px;font-size:16px}
+  .opt.ok{border-color:var(--ok);background:#dcfce7}
+  .opt.ok b{background:var(--ok);color:#fff}
+  .opt.bad{border-color:var(--bad);background:#fee2e2}
+  .opt.bad b{background:var(--bad);color:#fff}
+  .opt:disabled{cursor:default;transform:none}
+  .fb{margin-top:16px;padding:14px 16px;border-radius:12px;font-size:16px;display:none;line-height:1.4}
+  .fb.show{display:block}
+  .fb.good{background:#dcfce7;color:#166534}
+  .fb.no{background:#fee2e2;color:#991b1b}
+  .fb code{background:#0f172a;color:#e2e8f0;padding:1px 6px;border-radius:5px}
+  .btn{margin-top:18px;width:100%;padding:15px;border:0;border-radius:14px;background:var(--accent);
+    color:#fff;font-size:18px;font-weight:700;cursor:pointer;display:none}
+  .btn.show{display:block}
+  .btn:hover{filter:brightness(1.08)}
+  .center{text-align:center}
+  .score{font-size:64px;font-weight:800;margin:10px 0}
+  .emoji{font-size:70px}
+  .hint{color:#94a3b8;font-size:13px;text-align:center;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script>
+const QUESTIONS = [
+  {q:"Где доступна переменная hero, созданная внутри функции?",a:["только в этой функции","в любом файле проекта","только после вызова","в любой другой функции"],c:0,e:"Присваивание внутри функции создаёт локальное имя."},
+  {q:"Что будет при print(hero) после вызова функции, где создан hero?",a:["вывод последнего героя","NameError","пустая строка","значение None"],c:1,e:"Локальное имя снаружи функции не найдено."},
+  {q:"Как передать значение локальной переменной наружу?",a:["написать ещё один def","поменять отступ","использовать return","добавить print внутри"],c:2,e:"return передаёт значение, которое можно сохранить снаружи."},
+  {q:"Параметр name в def card(name) относится к какой области?",a:["только к области файла","к функции random","ко всем функциям сразу","к вызову функции card"],c:3,e:"Параметры функции локальны для её вызова."},
+  {q:"Можно ли читать внешнее STATION в функции без global?",a:["да, если нет локального STATION","нет, нужен global всегда","да, только после return","нет, нужна пустая строка"],c:0,e:"Внешнее имя можно читать без global, если функция не присваивает ему значение."},
+  {q:"Снаружи score=100, внутри функции score=7. Что снаружи после вызова?",a:["7","100","107","ошибка всегда"],c:1,e:"Внутреннее присваивание создало отдельный локальный score."},
+  {q:"Почему score += 1 внутри функции может дать UnboundLocalError?",a:["потому что 1 слишком мало","потому что += запрещён","локальный score ещё не создан","потому что нужен список"],c:2,e:"+= сначала читает локальное имя, а значения до присваивания нет."},
+  {q:"Как разрешить функции менять внешнее число visits?",a:["написать local visits","написать visits()","написать print(visits)","написать global visits"],c:3,e:"global связывает присваивание с внешним именем файла."},
+  {q:"Что делает строка global visits сама по себе?",a:["указывает область имени","увеличивает счётчик","создаёт новый список","печатает число"],c:0,e:"Число меняет следующая операция, например visits += 1."},
+  {q:"Есть ли команда local для объявления локального имени в Python?",a:["да, после def","нет, присваивания достаточно","да, перед return","да, только для списка"],c:1,e:"Обычное присваивание внутри функции создаёт локальное имя."},
+  {q:"Достанет ли global score локальный score из вызывающей run()?",a:["да, всегда","да, после print","нет, ищет область файла","только если score=0"],c:2,e:"global обращается к области файла, не к локальным переменным вызывающей функции."},
+  {q:"Внешний bag — список. Что делает bag.append('ключ') внутри функции?",a:["создаёт локальный bag","удаляет внешний список","меняет только имя bag","меняет внешний список"],c:3,e:"Метод изменяет содержимое найденного списка без присваивания имени."},
+  {q:"Нужен ли global bag для bag.append('ключ')?",a:["нет, имя не переприсваивается","да, для любого метода","да, только для списка","нет, потому что bag пуст"],c:0,e:"Имя bag остаётся прежним; меняется содержимое списка."},
+  {q:"Внешний bag=['карта']. Что даст внутри bag=['ключ'] без global?",a:["заменит внешний список","создаст локальный bag","добавит ключ к карте","сразу даст NameError"],c:1,e:"Присваивание имени bag внутри создаёт локальную переменную."},
+  {q:"Зачем писать score = next_score(score)?",a:["чтобы создать global","чтобы напечатать score","чтобы сохранить return","чтобы удалить параметр"],c:2,e:"Возвращённое число нужно присвоить переменной снаружи."},
+  {q:"Если вызвать next_score(score) без присваивания, что с внешним score?",a:["увеличится на один","станет None","сотрётся","останется прежним"],c:3,e:"Функция посчитает ответ, но внешний score не получит новое значение."},
+  {q:"Почему play_mission читает MISSIONS без global?",a:["список только читается","MISSIONS — особая команда","список пустой","функция не вызывается"],c:0,e:"Для чтения внешнего списка без локального присваивания global не требуется."},
+  {q:"Что сохраняет score, completed = play_mission(score, completed)?",a:["только число миссий","два возвращённых значения","только внешние константы","случайный список миссий"],c:1,e:"Функция возвращает пару, которая распаковывается в два имени."}
+];
+
+let i=0, score=0, locked=false;
+const app=document.getElementById('app');
+
+function shuffle(){for(let k=QUESTIONS.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[QUESTIONS[k],QUESTIONS[j]]=[QUESTIONS[j],QUESTIONS[k]];}for(const Q of QUESTIONS){const cc=Q.a[Q.c];for(let k=Q.a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[Q.a[k],Q.a[j]]=[Q.a[j],Q.a[k]];}Q.c=Q.a.indexOf(cc);}}
+shuffle();
+
+function render(){
+  const Q=QUESTIONS[i];
+  app.innerHTML=`
+    <h1>Викторина: область видимости</h1>
+    <div class="sub">Урок 4 · Модуль 5 «Функции» · Python</div>
+    <div class="bar"><i style="width:${(i/QUESTIONS.length)*100}%"></i></div>
+    <div class="meta"><span>Вопрос ${i+1} из ${QUESTIONS.length}</span><span>⭐ Очки: ${score}</span></div>
+    <div class="q">${Q.q}</div>
+    <div class="opts" id="opts">
+      ${Q.a.map((t,n)=>`<button class="opt" data-n="${n}"><b>${n+1}</b><span>${t}</span></button>`).join('')}
+    </div>
+    <div class="fb" id="fb"></div>
+    <button class="btn" id="next">${i===QUESTIONS.length-1?'Показать результат →':'Следующий вопрос →'}</button>
+    <div class="hint">Можно отвечать клавишами 1–4</div>`;
+  locked=false;
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(+b.dataset.n));
+  document.getElementById('next').onclick=next;
+}
+
+function choose(n){
+  if(locked) return; locked=true;
+  const Q=QUESTIONS[i];
+  const opts=[...document.querySelectorAll('.opt')];
+  opts.forEach(b=>b.disabled=true);
+  opts[Q.c].classList.add('ok');
+  const fb=document.getElementById('fb');
+  if(n===Q.c){ score++; fb.className='fb show good'; fb.innerHTML='✅ Верно! '+Q.e; }
+  else { opts[n].classList.add('bad'); fb.className='fb show no'; fb.innerHTML='❌ Не совсем. '+Q.e; }
+  document.querySelector('.meta').children[1].textContent='⭐ Очки: '+score;
+  document.getElementById('next').classList.add('show');
+}
+
+function next(){ i++; if(i<QUESTIONS.length) render(); else result(); }
+
+function result(){
+  const pct=Math.round(score/QUESTIONS.length*100);
+  let em,msg;
+  if(pct===100){em='🏆';msg='Отлично! Ты умеешь получать результат функции.';}
+  else if(pct>=70){em='🎉';msg='Хорошо! Проверь, где нужна печать, а где возврат.';}
+  else if(pct>=40){em='👍';msg='Загляни в шпаргалку: print, return и None.';}
+  else {em='💪';msg='Открой итого.md и повтори разницу print и return.';}
+  app.innerHTML=`
+    <div class="center">
+      <div class="emoji">${em}</div>
+      <h1>Готово!</h1>
+      <div class="score">${score} / ${QUESTIONS.length}</div>
+      <div class="sub">${msg}</div>
+      <button class="btn show" id="again">🔁 Пройти заново</button>
+    </div>`;
+  document.getElementById('again').onclick=()=>{i=0;score=0;shuffle();render();};
+}
+
+document.addEventListener('keydown',e=>{
+  if(['1','2','3','4'].includes(e.key)){ const b=document.querySelector(`.opt[data-n="${+e.key-1}"]`); if(b&&!b.disabled) choose(+e.key-1); }
+  if(e.key==='Enter'){ const nb=document.getElementById('next'); if(nb&&nb.classList.contains('show')) next(); }
+});
+
+render();
+</script>
+</body>
+</html>

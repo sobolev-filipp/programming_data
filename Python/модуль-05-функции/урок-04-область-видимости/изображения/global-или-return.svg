@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" font-family="Segoe UI,Arial,sans-serif">
+  <rect width="920" height="430" fill="#fff7f8"/>
+  <text x="36" y="44" font-size="25" font-weight="700" fill="#881337">Два способа обновить счёт</text>
+  <rect x="36" y="82" width="402" height="286" rx="17" fill="#fff" stroke="#fda4af" stroke-width="2"/>
+  <rect x="482" y="82" width="402" height="286" rx="17" fill="#fff" stroke="#fda4af" stroke-width="2"/>
+  <text x="58" y="120" font-size="21" font-weight="700" fill="#9f1239">Через global</text>
+  <text x="504" y="120" font-size="21" font-weight="700" fill="#9f1239">Через параметры и return</text>
+  <text x="58" y="169" font-size="17" fill="#334155">visits = 0</text>
+  <text x="58" y="205" font-size="17" fill="#334155">global visits</text>
+  <text x="58" y="238" font-size="17" fill="#334155">visits += 1</text>
+  <text x="58" y="294" font-size="17" fill="#334155">register_visit()</text>
+  <text x="58" y="330" font-size="16" fill="#64748b">Из вызова не видно, что меняется.</text>
+  <text x="504" y="169" font-size="17" fill="#334155">visits = 0</text>
+  <text x="504" y="205" font-size="17" fill="#334155">def next_visit(current):</text>
+  <text x="525" y="238" font-size="17" fill="#334155">return current + 1</text>
+  <text x="504" y="294" font-size="17" fill="#334155">visits = next_visit(visits)</text>
+  <text x="504" y="330" font-size="16" fill="#64748b">Запись нового значения видна снаружи.</text>
+  <text x="36" y="402" font-size="16" fill="#475569">Оба варианта дают visits = 1. В проекте счёт передаётся явно, чтобы легче следить за изменениями.</text>
+</svg>
