@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 350" font-family="Segoe UI,Arial,sans-serif">
+  <rect width="920" height="350" fill="#fff7f8"/>
+  <text x="36" y="46" font-size="25" font-weight="700" fill="#881337">Если аргумент не передали</text>
+  <text x="36" y="77" font-size="17" fill="#475569">def ticket(name, price=100, count=1)</text>
+  <rect x="36" y="106" width="254" height="175" rx="16" fill="#fff" stroke="#fda4af" stroke-width="2"/>
+  <text x="56" y="145" font-size="20" font-weight="700" fill="#9f1239">Вызов</text>
+  <text x="56" y="187" font-size="18" fill="#334155">ticket("Лея")</text>
+  <text x="56" y="226" font-size="16" fill="#64748b">Передано только имя</text>
+  <path d="M300 190 H366" stroke="#e11d48" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="378" y="106" width="248" height="175" rx="16" fill="#fff" stroke="#fda4af" stroke-width="2"/>
+  <text x="398" y="145" font-size="20" font-weight="700" fill="#9f1239">Внутри функции</text>
+  <text x="398" y="183" font-size="17" fill="#334155">name = "Лея"</text>
+  <text x="398" y="214" font-size="17" fill="#334155">price = 100</text>
+  <text x="398" y="245" font-size="17" fill="#334155">count = 1</text>
+  <path d="M636 190 H690" stroke="#e11d48" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="700" y="106" width="184" height="175" rx="16" fill="#fff" stroke="#fda4af" stroke-width="2"/>
+  <text x="719" y="145" font-size="20" font-weight="700" fill="#9f1239">Результат</text>
+  <text x="719" y="195" font-size="18" fill="#334155">Лея: 100 руб</text>
+  <text x="36" y="320" font-size="16" fill="#475569">Если передать price=80, для этого вызова функция возьмёт 80; умолчание 100 сохранится.</text>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#e11d48"/></marker></defs>
+</svg>

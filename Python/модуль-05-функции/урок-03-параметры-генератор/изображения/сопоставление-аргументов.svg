@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 405" font-family="Segoe UI,Arial,sans-serif">
+  <rect width="920" height="405" fill="#fff7f8"/>
+  <text x="36" y="45" font-size="25" font-weight="700" fill="#881337">Именованные аргументы находят свой параметр</text>
+  <text x="36" y="78" font-size="17" fill="#475569">ticket("Олег", count=2, price=150)</text>
+  <rect x="36" y="105" width="394" height="247" rx="16" fill="#fff" stroke="#fda4af" stroke-width="2"/>
+  <rect x="490" y="105" width="394" height="247" rx="16" fill="#fff" stroke="#fda4af" stroke-width="2"/>
+  <text x="58" y="140" font-size="20" font-weight="700" fill="#9f1239">При вызове</text>
+  <text x="512" y="140" font-size="20" font-weight="700" fill="#9f1239">В заголовке функции</text>
+  <text x="58" y="187" font-size="18" fill="#334155">"Олег" (первый по порядку)</text>
+  <text x="58" y="247" font-size="18" fill="#334155">count=2 (по имени)</text>
+  <text x="58" y="307" font-size="18" fill="#334155">price=150 (по имени)</text>
+  <text x="530" y="187" font-size="18" fill="#334155">name = "Олег"</text>
+  <text x="530" y="247" font-size="18" fill="#334155">count = 2 вместо 1</text>
+  <text x="530" y="307" font-size="18" fill="#334155">price = 150 вместо 100</text>
+  <path d="M378 183 H480" stroke="#e11d48" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M378 243 H480" stroke="#e11d48" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M378 303 H480" stroke="#e11d48" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="36" y="387" font-size="16" fill="#475569">Число 2 попадёт в count, хотя в заголовке price стоит раньше.</text>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#e11d48"/></marker></defs>
+</svg>
