@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="470" viewBox="0 0 1060 470" role="img" aria-labelledby="title desc">
+  <title id="title">Координаты форм clip-path</title>
+  <desc id="desc">Четыре прямоугольные области показывают смещённый круг, овал, треугольник из трёх координат и inset с закруглением.</desc>
+  <rect width="1060" height="470" rx="24" fill="#f8fafc"/>
+  <text x="28" y="42" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#0f172a">Из одного блока — четыре формы</text>
+  <text x="28" y="70" font-family="Arial,sans-serif" font-size="16" fill="#475569">Пунктир — исходный прямоугольник; цвет — видимая часть после обрезки.</text>
+  <g font-family="Arial,sans-serif" font-size="16" fill="#0f172a">
+    <rect x="25" y="100" width="245" height="325" rx="16" fill="#fff" stroke="#cbd5e1"/>
+    <rect x="280" y="100" width="245" height="325" rx="16" fill="#fff" stroke="#cbd5e1"/>
+    <rect x="535" y="100" width="245" height="325" rx="16" fill="#fff" stroke="#cbd5e1"/>
+    <rect x="790" y="100" width="245" height="325" rx="16" fill="#fff" stroke="#cbd5e1"/>
+    <text x="45" y="133" font-weight="700">circle() + at</text>
+    <text x="300" y="133" font-weight="700">ellipse()</text>
+    <text x="555" y="133" font-weight="700">polygon()</text>
+    <text x="810" y="133" font-weight="700">inset() + round</text>
+    <rect x="55" y="162" width="180" height="160" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+    <rect x="310" y="162" width="180" height="160" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+    <rect x="565" y="162" width="180" height="160" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+    <rect x="820" y="162" width="180" height="160" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+    <circle cx="109" cy="242" r="60" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+    <circle cx="109" cy="242" r="4" fill="#1d4ed8"/>
+    <ellipse cx="400" cy="242" rx="78" ry="48" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+    <polygon points="655,162 745,322 565,322" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+    <circle cx="655" cy="162" r="5" fill="#92400e"/>
+    <circle cx="745" cy="322" r="5" fill="#92400e"/>
+    <circle cx="565" cy="322" r="5" fill="#92400e"/>
+    <rect x="856" y="178" width="108" height="128" rx="12" fill="#fce7f3" stroke="#be185d" stroke-width="3"/>
+    <text x="45" y="356" font-size="14">центр: 30% 50%</text>
+    <text x="45" y="380" font-size="14">радиус: 40%</text>
+    <text x="300" y="356" font-size="14">радиусы: 45% 30%</text>
+    <text x="300" y="380" font-size="14">центр: 50% 50%</text>
+    <text x="555" y="356" font-size="14">50% 0, 100% 100%,</text>
+    <text x="555" y="380" font-size="14">0 100%: три вершины</text>
+    <text x="810" y="356" font-size="14">10% сверху и снизу,</text>
+    <text x="810" y="380" font-size="14">20% с боков, round 12px</text>
+  </g>
+  <text x="28" y="454" font-family="Arial,sans-serif" font-size="14" fill="#475569">Контур меняет видимую часть, но исходное место элемента в раскладке остаётся прямоугольным.</text>
+</svg>

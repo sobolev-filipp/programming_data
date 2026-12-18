@@ -5,7 +5,7 @@
 <rect x="120" y="86" width="160" height="110" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="10"/>
 <text x="200" y="146" text-anchor="middle" font-size="13" fill="#1e40af">блок</text>
 <text x="120" y="228" font-size="13" fill="#334155">• занимает место (в размере блока)</text>
-<text x="120" y="250" font-size="13" fill="#334155">• двигает соседние блоки</text>
+<text x="120" y="250" font-size="13" fill="#334155">• при content-box увеличивает ширину</text>
 <text x="120" y="272" font-size="13" fill="#334155">• скругляется border-radius</text>
 <text x="120" y="294" font-size="13" fill="#334155">• можно по сторонам (border-top…)</text>
 <line x1="380" y1="70" x2="380" y2="330" stroke="#e2e8f0" stroke-width="2"/>
@@ -15,8 +15,8 @@
 <rect x="477" y="84" width="176" height="114" rx="14" fill="none" stroke="#f59e0b" stroke-width="4"/>
 <text x="662" y="86" font-size="11" fill="#b45309">outline-offset</text>
 <text x="485" y="228" font-size="13" fill="#334155">• НЕ занимает место</text>
-<text x="485" y="250" font-size="13" fill="#334155">• НЕ двигает соседей (рисуется поверх)</text>
+<text x="485" y="250" font-size="13" fill="#334155">• НЕ меняет размеры блока</text>
 <text x="485" y="272" font-size="13" fill="#334155">• для :focus (обводка при Tab)</text>
 <text x="485" y="294" font-size="13" fill="#334155">• outline-offset — отступ обводки</text>
-<text x="380" y="350" text-anchor="middle" font-size="13" font-family="'Consolas','Courier New',monospace" fill="#7c3aed">outline: 3px solid #6366f1;  outline-offset: 4px;</text>
+<text x="380" y="350" text-anchor="middle" font-size="13" font-family="'Consolas','Courier New',monospace" fill="#7c3aed">При border-box рамка занимает часть заданной ширины, контур — нет.</text>
 </svg>

@@ -1,0 +1,100 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Викторина · Прыжок Бипа</title><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(130deg,#a4d8ff,#f7e7b5);color:#203750;font:clamp(20px,2.1vw,30px) 'Comic Sans MS','Segoe UI',system-ui}.card{width:min(830px,96vw);background:white;padding:35px;border-radius:28px;box-shadow:0 16px 38px #204a7133;text-align:center}h1{font-size:clamp(31px,4vw,47px);color:#1469ad;margin:0 0 15px}.answers{display:grid;gap:12px;margin:22px 0}.answers button,.main{border:0;border-radius:14px;padding:14px 20px;font:inherit;cursor:pointer;background:#e8f4ff;color:#203750}.answers button:hover{background:#d7eaff}.answers button.correct{background:#b6efc3}.answers button.wrong{background:#ffd4d4}.main{background:#176eb6;color:white}#feedback{min-height:1.5em;font-weight:700}#progress{color:#60748a;font-size:.75em}.hidden{display:none!important}</style></head><body><main class="card"><h1>Прыжок Бипа. Проверь себя</h1><p id="progress"></p><h2 id="question"></h2><div id="answers" class="answers"></div><p id="feedback"></p><button id="next" class="main hidden">Дальше →</button><div id="result" class="hidden"><p id="score"></p><p>Звёзды начисляют за участие и старание. Ошибся? Попробуй снова.</p><button id="again" class="main">Повторить</button></div></main><script>
+const QUESTIONS=[
+  {
+    "q": "Где лежат кадры?",
+    "a": [
+      "В палитре",
+      "Под холстом",
+      "В меню браузера"
+    ],
+    "c": 1
+  },
+  {
+    "q": "Что показывает один кадр?",
+    "a": [
+      "Весь фильм",
+      "Один рисунок",
+      "Только цвет фона"
+    ],
+    "c": 1
+  },
+  {
+    "q": "Какая кнопка вставляет копию кадра?",
+    "a": [
+      "Два листка под кадром",
+      "Жёлтая Add +",
+      "Ведёрко у палитры"
+    ],
+    "c": 0
+  },
+  {
+    "q": "Где окажется копия при дублировании?",
+    "a": [
+      "В самом начале",
+      "В «Загрузках»",
+      "Справа от выбранного кадра"
+    ],
+    "c": 2
+  },
+  {
+    "q": "Как поменять положение только Бипа?",
+    "a": [
+      "Взять стрелку",
+      "Взять кальку",
+      "Открыть палитру"
+    ],
+    "c": 0
+  },
+  {
+    "q": "Что добавить между стартом и вершиной?",
+    "a": [
+      "Пустой лист",
+      "Подъём",
+      "Приземление робота"
+    ],
+    "c": 1
+  },
+  {
+    "q": "Что показывает калька?",
+    "a": [
+      "Бледные позы",
+      "Всю палитру",
+      "Сохранённое имя"
+    ],
+    "c": 0
+  },
+  {
+    "q": "Как уменьшить большой рывок?",
+    "a": [
+      "Увеличить робота",
+      "Добавить среднюю позу",
+      "Сдвинуть лужу"
+    ],
+    "c": 1
+  },
+  {
+    "q": "Как задержать только посадку?",
+    "a": [
+      "Сдвинуть ползунок скорости",
+      "Перерисовать фон",
+      "Нажать плюс над кадром"
+    ],
+    "c": 2
+  },
+  {
+    "q": "Что выбрать для редактирования завтра?",
+    "a": [
+      "Сохранить проект",
+      "Сделать только GIF",
+      "Скопировать снимок экрана"
+    ],
+    "c": 0
+  }
+];
+let questions=[],pos=0,correct=0,busy=false;
+function shuffle(x){return x.sort(()=>Math.random()-.5)}
+function start(){questions=shuffle(QUESTIONS.map(item=>{const opts=item.a.map((t,i)=>({t,ok:i===item.c}));return {q:item.q,opts:shuffle(opts)}}));pos=0;correct=0;document.getElementById('result').classList.add('hidden');document.getElementById('next').classList.add('hidden');show()}
+function show(){busy=false;document.getElementById('feedback').textContent='';document.getElementById('progress').textContent='Вопрос '+(pos+1)+' из '+questions.length;document.getElementById('question').textContent=questions[pos].q;const box=document.getElementById('answers');box.innerHTML='';questions[pos].opts.forEach((v,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+v.t;b.onclick=()=>answer(i);box.appendChild(b)})}
+function answer(i){if(busy)return;busy=true;const item=questions[pos],buttons=[...document.querySelectorAll('#answers button')];buttons.forEach((b,j)=>{if(item.opts[j].ok)b.classList.add('correct');else if(j===i)b.classList.add('wrong')});if(item.opts[i].ok){correct++;document.getElementById('feedback').textContent='Верно!'}else document.getElementById('feedback').textContent='Посмотри на зелёный ответ и запомни.';document.getElementById('next').classList.remove('hidden')}
+document.getElementById('next').onclick=()=>{pos++;document.getElementById('next').classList.add('hidden');if(pos>=questions.length){document.getElementById('answers').innerHTML='';document.getElementById('question').textContent='Готово!';document.getElementById('progress').textContent='';document.getElementById('feedback').textContent='';document.getElementById('score').textContent='Верных ответов: '+correct+' из '+questions.length;document.getElementById('result').classList.remove('hidden')}else show()};document.getElementById('again').onclick=start;document.addEventListener('keydown',e=>{if(/^[1-3]$/.test(e.key)&&!document.getElementById('result').classList.contains('hidden'))return;if(/^[1-3]$/.test(e.key))answer(Number(e.key)-1);if(e.key==='Enter'&&!document.getElementById('next').classList.contains('hidden'))document.getElementById('next').click()});start();
+</script></body></html>

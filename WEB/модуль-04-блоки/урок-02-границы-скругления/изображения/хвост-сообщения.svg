@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="670" viewBox="0 0 1080 670" role="img" aria-labelledby="title desc">
+  <title id="title">Мессенджер: обычная и фигурная реплики</title>
+  <desc id="desc">Экран чата с Облачным Котом. Слева обычная скруглённая реплика. Справа цельная рамка сообщения с хвостом, вырезанная через clip-path polygon из одного блока. Подписи объясняют разницу.</desc>
+  <rect width="1080" height="670" rx="24" fill="#f1f3f8"/>
+  <text x="34" y="46" fill="#16213b" font-family="Arial,sans-serif" font-size="29" font-weight="700">Мессенджер: зачем здесь clip-path?</text>
+  <text x="35" y="76" fill="#52617a" font-family="Arial,sans-serif" font-size="16">Сравни две реплики: мягкое облачко и цельная рамка с хвостом.</text>
+  <rect x="34" y="103" width="620" height="502" rx="25" fill="#fff" stroke="#cfd7e5" stroke-width="2"/>
+  <path d="M59 104 H629 Q653 104 653 128 V178 H35 V128 Q35 104 59 104" fill="#253657"/>
+  <circle cx="78" cy="140" r="23" fill="#ffd889"/>
+  <path d="M61 126 L63 111 L75 121 M82 121 L94 111 L96 128" fill="#ffd889" stroke="#a97130" stroke-width="2"/>
+  <circle cx="71" cy="138" r="2" fill="#253657"/><circle cx="85" cy="138" r="2" fill="#253657"/>
+  <path d="M73 147 Q79 151 85 147" fill="none" stroke="#253657" stroke-width="2" stroke-linecap="round"/>
+  <text x="114" y="136" fill="#fff" font-family="Arial,sans-serif" font-size="19" font-weight="700">Облачный Кот</text>
+  <circle cx="119" cy="154" r="4" fill="#70dcab"/>
+  <text x="131" y="158" fill="#b9c9e6" font-family="Arial,sans-serif" font-size="12">в сети · на летающем острове</text>
+  <text x="540" y="146" fill="#c7d7f0" font-family="Arial,sans-serif" font-size="26">⋯</text>
+  <rect x="294" y="190" width="102" height="22" rx="11" fill="#e9edf4"/>
+  <text x="319" y="206" fill="#62718c" font-family="Arial,sans-serif" font-size="12">СЕГОДНЯ</text>
+  <rect x="80" y="234" width="356" height="74" rx="18" fill="#e8edfb"/>
+  <text x="98" y="263" fill="#243b6b" font-family="Arial,sans-serif" font-size="17">Привет! Ты видел мой</text>
+  <text x="98" y="287" fill="#243b6b" font-family="Arial,sans-serif" font-size="17">летающий остров?</text>
+  <text x="384" y="326" fill="#77849c" font-family="Arial,sans-serif" font-size="12">10:42</text>
+  <polygon points="296,345 582,345 582,433 505,405 296,405" fill="#d5f3e8"/>
+  <text x="314" y="383" fill="#17674d" font-family="Arial,sans-serif" font-size="17">Пока нет. Покажешь дорогу?</text>
+  <text x="533" y="450" fill="#77849c" font-family="Arial,sans-serif" font-size="12">10:43 ✓</text>
+  <line x1="55" y1="511" x2="633" y2="511" stroke="#e3e8f1" stroke-width="2"/>
+  <rect x="58" y="528" width="493" height="46" rx="15" fill="#f2f5fa"/>
+  <text x="78" y="556" fill="#8391aa" font-family="Arial,sans-serif" font-size="15">Написать сообщение…</text>
+  <circle cx="591" cy="551" r="22" fill="#405fc0"/>
+  <text x="579" y="560" fill="#fff" font-family="Arial,sans-serif" font-size="24">➤</text>
+  <text x="697" y="131" fill="#172744" font-family="Arial,sans-serif" font-size="19" font-weight="700">Два способа оформить реплику</text>
+  <rect x="694" y="151" width="345" height="113" rx="18" fill="#fff" stroke="#d7dfed"/>
+  <circle cx="723" cy="181" r="15" fill="#dbe5ff"/>
+  <text x="718" y="187" fill="#3153a9" font-family="Arial,sans-serif" font-size="17" font-weight="700">1</text>
+  <text x="749" y="181" fill="#233962" font-family="Arial,sans-serif" font-size="18" font-weight="700">Мягкое облачко</text>
+  <text x="715" y="211" fill="#50617d" font-family="Arial,sans-serif" font-size="15">Один блок со скруглёнными углами.</text>
+  <text x="715" y="235" fill="#3153a9" font-family="Arial,sans-serif" font-size="15">border-radius: 18px</text>
+  <rect x="694" y="278" width="345" height="129" rx="18" fill="#fff" stroke="#d7dfed"/>
+  <circle cx="723" cy="308" r="15" fill="#d7f2e7"/>
+  <text x="718" y="314" fill="#1c805a" font-family="Arial,sans-serif" font-size="17" font-weight="700">2</text>
+  <text x="749" y="308" fill="#1b664f" font-family="Arial,sans-serif" font-size="18" font-weight="700">Рамка с хвостом</text>
+  <text x="715" y="339" fill="#50617d" font-family="Arial,sans-serif" font-size="15">Текст и хвост в одном блоке.</text>
+  <text x="715" y="363" fill="#50617d" font-family="Arial,sans-serif" font-size="15">Нижние точки создают выступ:</text>
+  <text x="715" y="389" fill="#1c805a" font-family="Arial,sans-serif" font-size="15">clip-path: polygon(...)</text>
+  <rect x="694" y="423" width="345" height="153" rx="18" fill="#e5eafa"/>
+  <text x="716" y="455" fill="#233962" font-family="Arial,sans-serif" font-size="17" font-weight="700">Прямоугольник → сообщение</text>
+  <rect x="725" y="478" width="47" height="47" fill="#7597ed"/>
+  <text x="782" y="507" fill="#536584" font-family="Arial,sans-serif" font-size="24">→</text>
+  <polygon points="851,478 929,478 929,528 908,510 851,510" fill="#7597ed"/>
+  <text x="715" y="568" fill="#536584" font-family="Arial,sans-serif" font-size="13">Место блока остаётся прямоугольным.</text>
+  <text x="35" y="642" fill="#5c6b83" font-family="Arial,sans-serif" font-size="15">Макет чата пока без отправки: JavaScript изучим позже. Фокус ссылки не обрезаем фигурой.</text>
+</svg>

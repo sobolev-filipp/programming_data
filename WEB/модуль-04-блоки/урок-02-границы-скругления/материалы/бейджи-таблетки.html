@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🏷 Бейджи, таблетки и outline</title>
+    <title>Значки клуба настольных игр</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
@@ -69,18 +69,19 @@
 
         /* демонстрация outline vs border */
         .row { margin-top: 8px; }
-        .demo { display: inline-block; width: 70px; height: 50px; background: #e2e8f0; margin: 4px; vertical-align: middle; }
+        .demo { display: inline-block; box-sizing: content-box; width: 70px; height: 50px; background: #e2e8f0; margin: 4px; vertical-align: middle; }
         .demo.b { border: 8px solid #ef4444; }        /* занимает место — двигает соседей */
         .demo.o { outline: 8px solid #22c55e; }        /* НЕ занимает место */
     </style>
 </head>
 <body>
-    <h2>«Таблетки» и статусы (border-radius: 999px)</h2>
-    <span class="pill">#вёрстка</span>
-    <span class="pill">#дизайн</span>
-    <span class="pill green">✓ онлайн</span>
-    <span class="pill red">● занят</span>
-    <span class="pill amber">🏆 Pro</span>
+    <h1>Значки клуба настольных игр</h1>
+    <h2>Статусы участников (border-radius: 999px)</h2>
+    <span class="pill">Новичок</span>
+    <span class="pill">Сыграно 5 партий</span>
+    <span class="pill green">Готов к турниру</span>
+    <span class="pill red">Нужен напарник</span>
+    <span class="pill amber">Победитель недели</span>
 
     <h2>Формы (border-radius)</h2>
     <div class="shape soft"></div>
@@ -90,9 +91,8 @@
     <h2>Вложенное скругление (внешний 24 − padding 8 = внутренний 16)</h2>
     <div class="card"><div class="cover"></div></div>
 
-    <h2>Кнопки — жми Tab, чтобы увидеть :focus</h2>
-    <a href="#" class="btn">Подписаться</a>
-    <button class="btn">Сообщение</button>
+    <h2>Ссылка — жми Tab, чтобы увидеть :focus</h2>
+    <a href="#rules" class="btn">Правила клуба</a>
 
     <h2>border (двигает соседей) vs outline (нет)</h2>
     <div class="row">
@@ -100,5 +100,7 @@
         &nbsp;&nbsp;border ↑ · outline ↓&nbsp;&nbsp;
         <span class="demo"></span><span class="demo o"></span><span class="demo"></span>
     </div>
+    <p>В этом опыте у серых блоков <code>box-sizing: content-box</code>. При <code>border-box</code> рамка занимает место внутри заданной ширины.</p>
+    <p id="rules">В клубе играют честно и помогают новичкам.</p>
 </body>
 </html>
