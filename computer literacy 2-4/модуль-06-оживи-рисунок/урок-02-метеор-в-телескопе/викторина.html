@@ -1,0 +1,82 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Викторина · Обсерватория Бипа</title><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(130deg,#a4d8ff,#f7e7b5);color:#203750;font:clamp(20px,2.1vw,30px) 'Comic Sans MS','Segoe UI',system-ui}.card{width:min(830px,96vw);background:white;padding:35px;border-radius:28px;box-shadow:0 16px 38px #204a7133;text-align:center}h1{font-size:clamp(31px,4vw,47px);color:#1469ad;margin:0 0 15px}.answers{display:grid;gap:12px;margin:22px 0}.answers button,.main{border:0;border-radius:14px;padding:14px 20px;font:inherit;cursor:pointer;background:#e8f4ff;color:#203750}.answers button:hover{background:#d7eaff}.answers button.correct{background:#b6efc3}.answers button.wrong{background:#ffd4d4}.main{background:#176eb6;color:white}#feedback{min-height:1.5em;font-weight:700}#progress{color:#60748a;font-size:.75em}.hidden{display:none!important}</style></head><body><main class="card"><h1>Обсерватория Бипа. Проверь себя</h1><p id="progress"></p><h2 id="question"></h2><div id="answers" class="answers"></div><p id="feedback"></p><button id="next" class="main hidden">Дальше →</button><div id="result" class="hidden"><p id="score"></p><p>Звёзды начисляют за участие и старание. Ошибся? Попробуй снова.</p><button id="again" class="main">Повторить</button></div></main><script>
+const QUESTIONS=[
+  {
+    "q": "Зачем показывать обсерваторию издали?",
+    "a": [
+      "Увидеть место",
+      "Ускорить GIF",
+      "Выбрать кисть"
+    ],
+    "c": 0
+  },
+  {
+    "q": "Что даёт кнопка Add + в конце ленты?",
+    "a": [
+      "Копию",
+      "Цвет фона",
+      "Пустой кадр"
+    ],
+    "c": 2
+  },
+  {
+    "q": "Чем задержать общий план?",
+    "a": [
+      "Плюсом над миниатюрой",
+      "Спидометром под холстом",
+      "Жёлтой карточкой в конце"
+    ],
+    "c": 0
+  },
+  {
+    "q": "Что должно оставаться неподвижным во время пролёта?",
+    "a": [
+      "Метеор",
+      "Круг телескопа",
+      "Точка блика метеора"
+    ],
+    "c": 1
+  },
+  {
+    "q": "Как добавить среднюю позу метеора?",
+    "a": [
+      "Убрать круг",
+      "Дублировать левую позу",
+      "Сдвинуть первый общий план"
+    ],
+    "c": 1
+  },
+  {
+    "q": "Какая кнопка помогает взять звезду отдельно?",
+    "a": [
+      "Стрелка",
+      "Калька",
+      "Ведёрко"
+    ],
+    "c": 0
+  },
+  {
+    "q": "Что значит ×6 над кадром?",
+    "a": [
+      "Шесть звёзд на холсте",
+      "Весь ролик показывается быстрее",
+      "Кадр держится дольше"
+    ],
+    "c": 2
+  },
+  {
+    "q": "Какой файл можно снова открыть для правки кадров?",
+    "a": [
+      "PNG",
+      "Проект Brush Ninja",
+      "Снимок экрана"
+    ],
+    "c": 1
+  }
+];
+let questions=[],pos=0,correct=0,busy=false;
+function shuffle(x){return x.sort(()=>Math.random()-.5)}
+function start(){questions=shuffle(QUESTIONS.map(item=>{const opts=item.a.map((t,i)=>({t,ok:i===item.c}));return {q:item.q,opts:shuffle(opts)}}));pos=0;correct=0;document.getElementById('result').classList.add('hidden');document.getElementById('next').classList.add('hidden');show()}
+function show(){busy=false;document.getElementById('feedback').textContent='';document.getElementById('progress').textContent='Вопрос '+(pos+1)+' из '+questions.length;document.getElementById('question').textContent=questions[pos].q;const box=document.getElementById('answers');box.innerHTML='';questions[pos].opts.forEach((v,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+v.t;b.onclick=()=>answer(i);box.appendChild(b)})}
+function answer(i){if(busy)return;busy=true;const item=questions[pos],buttons=[...document.querySelectorAll('#answers button')];buttons.forEach((b,j)=>{if(item.opts[j].ok)b.classList.add('correct');else if(j===i)b.classList.add('wrong')});if(item.opts[i].ok){correct++;document.getElementById('feedback').textContent='Верно!'}else document.getElementById('feedback').textContent='Посмотри на зелёный ответ и запомни.';document.getElementById('next').classList.remove('hidden')}
+document.getElementById('next').onclick=()=>{pos++;document.getElementById('next').classList.add('hidden');if(pos>=questions.length){document.getElementById('answers').innerHTML='';document.getElementById('question').textContent='Готово!';document.getElementById('progress').textContent='';document.getElementById('feedback').textContent='';document.getElementById('score').textContent='Верных ответов: '+correct+' из '+questions.length;document.getElementById('result').classList.remove('hidden')}else show()};document.getElementById('again').onclick=start;document.addEventListener('keydown',e=>{if(/^[1-3]$/.test(e.key)&&!document.getElementById('result').classList.contains('hidden'))return;if(/^[1-3]$/.test(e.key))answer(Number(e.key)-1);if(e.key==='Enter'&&!document.getElementById('next').classList.contains('hidden'))document.getElementById('next').click()});start();
+</script></body></html>
