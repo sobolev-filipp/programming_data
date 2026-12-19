@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="'Segoe UI',system-ui,sans-serif" role="img" aria-labelledby="title">
+  <title id="title">Стек вызовов матрёшки</title>
+  <rect width="760" height="360" rx="18" fill="#f7f9fc"/>
+  <text x="30" y="45" font-size="24" font-weight="700" fill="#1f2937">Матрёшка в момент остановки</text>
+  <text x="30" y="73" font-size="15" fill="#475569">Слева — стек при выполнении doll(0). Справа — дальнейший порядок действий.</text>
+  <g fill="#ffe4e6" stroke="#e11d48">
+    <rect x="41" y="140" width="306" height="39" rx="8"/>
+    <rect x="41" y="187" width="306" height="39" rx="8"/>
+    <rect x="41" y="234" width="306" height="39" rx="8"/>
+  </g>
+  <rect x="41" y="93" width="306" height="39" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+  <g fill="#1f2937" font-size="16">
+    <text x="56" y="118">doll(0) · печатает «Середина»</text>
+    <text x="56" y="165">doll(1) · ждёт</text>
+    <text x="56" y="212">doll(2) · ждёт</text>
+    <text x="56" y="259">doll(3) · ждёт</text>
+  </g>
+  <path d="M385 114v140m-7-8 7 8 7-8" stroke="#be123c" stroke-width="2" fill="none"/>
+  <g fill="#1f2937" font-size="16">
+    <text x="410" y="118">doll(0) завершается</text>
+    <text x="410" y="165">«Закрыли 1», выход из doll(1)</text>
+    <text x="410" y="212">«Закрыли 2», выход из doll(2)</text>
+    <text x="410" y="259">«Закрыли 3», выход из doll(3)</text>
+  </g>
+  <text x="30" y="323" font-size="15" font-style="italic" fill="#475569">Каждый вызов продолжает со строки после своего вложенного вызова.</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 315" font-family="'Segoe UI',system-ui,sans-serif" role="img" aria-labelledby="title">
+  <title id="title">Как рекурсия собирает путь к рубину</title>
+  <rect width="760" height="315" rx="18" fill="#f7f9fc"/>
+  <text x="30" y="46" font-size="24" font-weight="700" fill="#1f2937">Куда спрятали рубин</text>
+  <text x="30" y="73" font-size="15" fill="#475569">При поиске открываем коробки сверху вниз. Ответ собирается снизу вверх.</text>
+  <g stroke="#e11d48" fill="#ffe4e6">
+    <rect x="30" y="100" width="160" height="45" rx="8"/>
+    <rect x="30" y="158" width="160" height="45" rx="8"/>
+    <rect x="30" y="216" width="160" height="45" rx="8"/>
+  </g>
+  <g font-size="16" fill="#1f2937">
+    <text x="47" y="128">Сундук</text><text x="47" y="186">Шкатулка</text><text x="47" y="244">Футляр</text>
+    <text x="251" y="128">[сундук, шкатулка, футляр, рубин]</text>
+    <text x="251" y="186">[шкатулка, футляр, рубин]</text>
+    <text x="251" y="244">[футляр, рубин]</text>
+  </g>
+  <path d="M216 240v-118m-7 8 7-8 7 8" fill="none" stroke="#be123c" stroke-width="2"/>
+  <text x="30" y="292" font-size="15" font-style="italic" fill="#475569">Рубин найден в футляре. Каждый ожидающий вызов дописывает своё место слева.</text>
+</svg>

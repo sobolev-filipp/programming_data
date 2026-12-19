@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 254" font-family="'Segoe UI',system-ui,sans-serif" role="img" aria-labelledby="title">
+  <title id="title">База и шаг обратного отсчёта</title>
+  <rect width="760" height="254" rx="18" fill="#f7f9fc"/>
+  <text x="30" y="46" font-size="24" font-weight="700" fill="#1f2937">Как отсчёт добирается до базы</text>
+  <text x="30" y="73" font-size="15" fill="#475569">Каждый вызов получает своё значение seconds.</text>
+  <g stroke="#e11d48" fill="#ffe4e6" stroke-width="2">
+    <rect x="30" y="111" width="145" height="63" rx="12"/>
+    <rect x="215" y="111" width="145" height="63" rx="12"/>
+    <rect x="400" y="111" width="145" height="63" rx="12"/>
+  </g>
+  <rect x="585" y="111" width="145" height="63" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <g fill="#881337" font-size="16" font-family="monospace" text-anchor="middle">
+    <text x="102" y="148">launch(3)</text><text x="287" y="148">launch(2)</text>
+    <text x="472" y="148">launch(1)</text><text x="657" y="139" fill="#14532d">launch(0)</text>
+  </g>
+  <text x="657" y="159" fill="#14532d" font-size="13" text-anchor="middle">«Старт!» и выход</text>
+  <path d="M181 143h25m-7-6 7 6-7 6 M366 143h25m-7-6 7 6-7 6 M551 143h25m-7-6 7 6-7 6" fill="none" stroke="#be123c" stroke-width="2"/>
+  <text x="30" y="222" font-size="15" font-style="italic" fill="#475569">Шаг уменьшает число. База выполняется без нового вызова.</text>
+</svg>
