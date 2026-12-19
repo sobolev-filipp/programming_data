@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="620" viewBox="0 0 1900 620"><rect width="100%" height="100%" fill="#071827"/><g font-family="Segoe UI,Arial,sans-serif">
+<text x="35" y="48" fill="white" font-size="32">Не только цвет: три характера металла</text>
+<text x="35" y="90" fill="#a0dae9" font-size="21">Независимые материалы · одинаковое освещение · один параметр за раз</text>
+<rect x="25" y="130" width="610" height="390" rx="12" fill="#102c40" stroke="#2ccde5"/>
+<text x="40" y="166" fill="#ffb568" font-size="25">Gold_Coated</text>
+<rect x="45" y="195" width="330" height="285" rx="10" fill="#17354b" stroke="#2ccde5"/>
+<text x="60" y="230" fill="white" font-size="23">Principled BSDF</text>
+<text x="60" y="285" fill="white" font-size="22">Metallic: 1</text>
+<text x="60" y="327" fill="white" font-size="22">Roughness: 0.16</text>
+<text x="60" y="369" fill="white" font-size="22">Coat Weight: 0.3</text>
+<text x="60" y="411" fill="white" font-size="22">Coat Roughness: 0.1</text>
+<rect x="455" y="195" width="160" height="150" rx="10" fill="#17354b" stroke="#2ccde5"/>
+<text x="465" y="230" fill="white" font-size="19">Material Output</text>
+<text x="465" y="290" fill="white" font-size="21">Surface</text>
+<circle cx="375" cy="270" r="7" fill="#69d383"/>
+<circle cx="455" cy="280" r="7" fill="#69d383"/>
+<path d="M375,270C405,270 425,280 455,280" stroke="#69d383" stroke-width="4" fill="none"/>
+<text x="385" y="255" fill="#a2efb1" font-size="17">BSDF</text>
+<rect x="655" y="130" width="610" height="390" rx="12" fill="#102c40" stroke="#2ccde5"/>
+<text x="670" y="166" fill="#ffb568" font-size="25">Copper_Satin</text>
+<rect x="675" y="195" width="330" height="285" rx="10" fill="#17354b" stroke="#2ccde5"/>
+<text x="690" y="230" fill="white" font-size="23">Principled BSDF</text>
+<text x="690" y="285" fill="white" font-size="22">Metallic: 1</text>
+<text x="690" y="327" fill="white" font-size="22">Roughness: 0.45</text>
+<text x="690" y="369" fill="white" font-size="22">Coat Weight: 0</text>
+<rect x="1085" y="195" width="160" height="150" rx="10" fill="#17354b" stroke="#2ccde5"/>
+<text x="1095" y="230" fill="white" font-size="19">Material Output</text>
+<text x="1095" y="290" fill="white" font-size="21">Surface</text>
+<circle cx="1005" cy="270" r="7" fill="#69d383"/>
+<circle cx="1085" cy="280" r="7" fill="#69d383"/>
+<path d="M1005,270C1035,270 1055,280 1085,280" stroke="#69d383" stroke-width="4" fill="none"/>
+<text x="1015" y="255" fill="#a2efb1" font-size="17">BSDF</text>
+<rect x="1285" y="130" width="610" height="390" rx="12" fill="#102c40" stroke="#2ccde5"/>
+<text x="1300" y="166" fill="#ffb568" font-size="25">Silver_Polished</text>
+<rect x="1305" y="195" width="330" height="285" rx="10" fill="#17354b" stroke="#2ccde5"/>
+<text x="1320" y="230" fill="white" font-size="23">Principled BSDF</text>
+<text x="1320" y="285" fill="white" font-size="22">Metallic: 1</text>
+<text x="1320" y="327" fill="white" font-size="22">Roughness: 0.08</text>
+<text x="1320" y="369" fill="white" font-size="22">Coat Weight: 0</text>
+<rect x="1715" y="195" width="160" height="150" rx="10" fill="#17354b" stroke="#2ccde5"/>
+<text x="1725" y="230" fill="white" font-size="19">Material Output</text>
+<text x="1725" y="290" fill="white" font-size="21">Surface</text>
+<circle cx="1635" cy="270" r="7" fill="#69d383"/>
+<circle cx="1715" cy="280" r="7" fill="#69d383"/>
+<path d="M1635,270C1665,270 1685,280 1715,280" stroke="#69d383" stroke-width="4" fill="none"/>
+<text x="1645" y="255" fill="#a2efb1" font-size="17">BSDF</text>
+<text x="35" y="565" fill="#a0dae9" font-size="22">Coat — прозрачный поверхностный слой. Roughness — характер отражения, а не царапины на геометрии.</text>
+<text x="35" y="602" fill="#a0dae9" font-size="21">Для пятнистой Roughness меди используй отдельную цепочку Noise → ColorRamp → Roughness из урока19.</text>
+</g></svg>

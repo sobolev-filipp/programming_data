@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="530" viewBox="0 0 1900 530"><rect width="100%" height="100%" fill="#071827"/><g font-family="Segoe UI,Arial,sans-serif">
+<text x="35" y="47" fill="white" font-size="31">Неоднородная медь: числовая карта → Roughness</text>
+<text x="35" y="87" fill="#9fdaec" font-size="21">Точные связи: выход справа → вход слева. Названия сокетов проверяем на обоих концах.</text>
+<rect x="35" y="150" width="260" height="260" rx="12" fill="#17354b" stroke="#2dcae4" stroke-width="2"/>
+<text x="47" y="185" fill="white" font-size="20">Texture Coordinate</text>
+<circle cx="295" cy="250" r="7" fill="#9b84ed"/>
+<text x="47" y="282" fill="#9b84ed" font-size="19">→ Generated</text>
+<rect x="345" y="150" width="260" height="260" rx="12" fill="#17354b" stroke="#2dcae4" stroke-width="2"/>
+<text x="357" y="185" fill="white" font-size="20">Noise Texture</text>
+<circle cx="345" cy="250" r="7" fill="#9b84ed"/>
+<text x="357" y="242" fill="white" font-size="19">Vector</text>
+<circle cx="605" cy="250" r="7" fill="#bec5cf"/>
+<text x="357" y="282" fill="#bec5cf" font-size="19">→ Fac</text>
+<text x="357" y="329" fill="white" font-size="18">3D · Scale: 25</text>
+<text x="357" y="358" fill="white" font-size="18">Detail: 2</text>
+<rect x="655" y="150" width="260" height="260" rx="12" fill="#17354b" stroke="#2dcae4" stroke-width="2"/>
+<text x="667" y="185" fill="white" font-size="20">ColorRamp</text>
+<circle cx="655" cy="250" r="7" fill="#bec5cf"/>
+<text x="667" y="242" fill="white" font-size="19">Fac</text>
+<circle cx="915" cy="250" r="7" fill="#e9cf58"/>
+<text x="667" y="282" fill="#e9cf58" font-size="19">→ Color</text>
+<text x="667" y="329" fill="white" font-size="18">Чёрный край → Gray0.2</text>
+<text x="667" y="358" fill="white" font-size="18">Белый край → Gray0.65</text>
+<rect x="965" y="150" width="260" height="260" rx="12" fill="#17354b" stroke="#2dcae4" stroke-width="2"/>
+<text x="977" y="185" fill="white" font-size="20">Principled BSDF</text>
+<circle cx="965" cy="250" r="7" fill="#bec5cf"/>
+<text x="977" y="242" fill="white" font-size="19">Roughness</text>
+<circle cx="1225" cy="250" r="7" fill="#69d383"/>
+<text x="977" y="282" fill="#69d383" font-size="19">→ BSDF</text>
+<text x="977" y="329" fill="white" font-size="18">Metallic: 1</text>
+<text x="977" y="358" fill="white" font-size="18">Base Color: #B87345</text>
+<rect x="1275" y="150" width="260" height="260" rx="12" fill="#17354b" stroke="#2dcae4" stroke-width="2"/>
+<text x="1287" y="185" fill="white" font-size="20">Material Output</text>
+<circle cx="1275" cy="250" r="7" fill="#69d383"/>
+<text x="1287" y="242" fill="white" font-size="19">Surface</text>
+<path d="M295,250 C320,250 320,250 345,250" fill="none" stroke="#9b84ed" stroke-width="4"/>
+<path d="M605,250 C630,250 630,250 655,250" fill="none" stroke="#bec5cf" stroke-width="4"/>
+<path d="M915,250 C940,250 940,250 965,250" fill="none" stroke="#bec5cf" stroke-width="4"/>
+<path d="M1225,250 C1250,250 1250,250 1275,250" fill="none" stroke="#69d383" stroke-width="4"/>
+<text x="35" y="465" fill="#b2ddec" font-size="21">Цвета ColorRamp здесь оттенки серого: Blender переводит их яркость в число Roughness.</text>
+<text x="35" y="504" fill="#9fdaec" font-size="20">Поля без провода задаются на ноде. Эта схема не является полным снимком интерфейса Blender.</text>
+</g></svg>
