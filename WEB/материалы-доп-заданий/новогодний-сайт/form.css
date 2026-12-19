@@ -1,0 +1,131 @@
+.santa-form {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 640px;
+  padding: 22px;
+  border: 2px solid #183652;
+  border-top: 8px solid #a2223c;
+  border-radius: 12px;
+  background-color: #fff6e2;
+  color: #172f49;
+}
+
+.santa-form__letterhead,
+.santa-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.santa-form__letterhead {
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px dashed #c5a677;
+}
+
+.santa-form__letterhead h2 {
+  margin: 0 0 4px;
+  font: bold 29px Georgia, serif;
+}
+
+.santa-form__letterhead p,
+.santa-form__actions p {
+  margin: 0;
+  color: #574938;
+  font-size: 14px;
+}
+
+.santa-form__stamp {
+  padding: 3px 12px;
+  border: 3px dotted #a2223c;
+  background-color: #f9ded8;
+  color: #8b1931;
+  font-size: 27px;
+}
+
+.santa-form__field {
+  margin-bottom: 13px;
+}
+
+.santa-form label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 700;
+}
+
+.santa-form input,
+.santa-form select,
+.santa-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid #8e9ba8;
+  border-radius: 7px;
+  background-color: #fffdfa;
+  color: #172f49;
+  font: inherit;
+}
+
+.santa-form__choice {
+  position: relative;
+}
+
+.santa-form__choice span {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  color: #8b1931;
+  pointer-events: none;
+}
+
+.santa-form select {
+  appearance: none;
+  padding-right: 36px;
+  min-height: 42px;
+  border-color: #9c6171;
+  background-color: #fff3e7;
+}
+
+.santa-form textarea {
+  resize: vertical;
+}
+
+.santa-form__actions {
+  padding-top: 12px;
+  border-top: 2px dashed #c5a677;
+}
+
+.santa-form button {
+  padding: 11px 16px;
+  border: 1px solid #8b1931;
+  border-radius: 7px;
+  background-color: #a2223c;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.santa-form button:hover {
+  background-color: #78162c;
+}
+
+.santa-form input:focus,
+.santa-form select:focus,
+.santa-form textarea:focus,
+.santa-form button:focus {
+  outline: 2px solid #254b73;
+  outline-offset: 3px;
+}
+
+.santa-form__status {
+  margin: 10px 0 0;
+  color: #183652;
+  font-weight: 700;
+}
+
+.santa-form__status:empty {
+  margin: 0;
+}

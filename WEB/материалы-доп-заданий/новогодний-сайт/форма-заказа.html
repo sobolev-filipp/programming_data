@@ -1,0 +1,68 @@
+<!-- Скопируй этот блок внутрь <main> страницы letter.html.
+     В <head> подключи form.css. Рабочий адрес может указать преподаватель
+     в data-recipient. Пустое значение включает учебный режим. -->
+<form class="santa-form" data-recipient="" aria-labelledby="santa-form-title">
+  <div class="santa-form__letterhead">
+    <div>
+      <h2 id="santa-form-title">Бланк письма</h2>
+      <p>Кому: Деду Морозу</p>
+    </div>
+    <div class="santa-form__stamp" aria-hidden="true">❄</div>
+  </div>
+  <div class="santa-form__field">
+    <label for="sender">Как к тебе обращаться?</label>
+    <input id="sender" name="sender" type="text" placeholder="Например, Саша" required maxlength="50">
+  </div>
+  <div class="santa-form__field">
+    <label for="gift">Какой подарок ты выбираешь?</label>
+    <div class="santa-form__choice">
+      <select id="gift" name="gift" required>
+        <option value="">Выбери подарок</option>
+        <option>Набор ёлочных игрушек</option>
+        <option>Книга зимних историй</option>
+        <option>Мой вариант — напишу в письме</option>
+      </select>
+      <span aria-hidden="true">▾</span>
+    </div>
+  </div>
+  <div class="santa-form__field">
+    <label for="message">Твоё письмо</label>
+    <textarea id="message" name="message" rows="4" required maxlength="500"
+      placeholder="Поздоровайся и расскажи о своём пожелании"></textarea>
+  </div>
+  <div class="santa-form__actions">
+    <button type="submit">Подготовить письмо <span aria-hidden="true">→</span></button>
+    <p>Проверь письмо перед отправкой.</p>
+  </div>
+  <p class="santa-form__status" role="status"></p>
+</form>
+<script>
+  const orderForm = document.querySelector('.santa-form');
+  const orderStatus = orderForm.querySelector('.santa-form__status');
+
+  orderForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    const fields = new FormData(orderForm);
+    const sender = fields.get('sender').trim();
+    const gift = fields.get('gift');
+    const message = fields.get('message').trim();
+
+    if (!sender || !message) {
+      orderStatus.textContent = 'Напиши, как к тебе обращаться, и добавь текст письма.';
+      orderForm.elements.namedItem(sender ? 'message' : 'sender').focus();
+      return;
+    }
+
+    const recipient = orderForm.dataset.recipient.trim();
+    if (!recipient) {
+      orderStatus.textContent = 'Письмо заполнено. В учебном режиме оно остаётся на странице.';
+      return;
+    }
+
+    const subject = encodeURIComponent('Письмо Деду Морозу');
+    const body = encodeURIComponent(`Как ко мне обращаться: ${sender}\r\nПодарок: ${gift}\r\n\r\n${message}`);
+    orderStatus.textContent = 'Если почтовое приложение открылось, проверь черновик и отправь его там.';
+    window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+  });
+</script>
