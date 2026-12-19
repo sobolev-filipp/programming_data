@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="600" viewBox="0 0 1800 600"><rect width="100%" height="100%" fill="#071827"/><g font-family="Segoe UI,Arial,sans-serif">
+<text x="35" y="48" fill="white" font-size="32">Image Texture: изображение становится цветом материала</text>
+<text x="35" y="92" fill="#a2dcec" font-size="22">Два отдельных материала по одной схеме: Concrete_Outer и Concrete_Damage</text>
+<rect x="35" y="160" width="280" height="300" rx="12" fill="#17354b" stroke="#2ccde5"/>
+<text x="50" y="200" fill="white" font-size="22">Texture Coordinate</text>
+<text x="50" y="320" fill="white" font-size="20">Источник координат</text>
+<circle cx="315" cy="250" r="7" fill="#9c84e8"/><text x="50" y="270" fill="#9c84e8" font-size="21">→ Generated</text><path d="M315,250H385" stroke="#9c84e8" stroke-width="4"/>
+<rect x="385" y="160" width="280" height="300" rx="12" fill="#17354b" stroke="#2ccde5"/>
+<text x="400" y="200" fill="white" font-size="22">Mapping</text>
+<text x="400" y="320" fill="white" font-size="20">Point · Scale 1 / 1 / 1</text>
+<circle cx="665" cy="250" r="7" fill="#9c84e8"/><text x="400" y="270" fill="#9c84e8" font-size="21">→ Vector</text><path d="M665,250H735" stroke="#9c84e8" stroke-width="4"/>
+<circle cx="385" cy="250" r="7" fill="#9c84e8"/>
+<rect x="735" y="160" width="280" height="300" rx="12" fill="#17354b" stroke="#2ccde5"/>
+<text x="750" y="200" fill="white" font-size="22">Image Texture</text>
+<text x="750" y="320" fill="white" font-size="20">Open: нужный JPG</text>
+<text x="750" y="363" fill="white" font-size="20">Projection: Box</text>
+<text x="750" y="406" fill="white" font-size="20">Blend: 0.2 · sRGB</text>
+<circle cx="1015" cy="250" r="7" fill="#e9cf58"/><text x="750" y="270" fill="#e9cf58" font-size="21">→ Color</text><path d="M1015,250H1085" stroke="#e9cf58" stroke-width="4"/>
+<circle cx="735" cy="250" r="7" fill="#9c84e8"/>
+<rect x="1085" y="160" width="280" height="300" rx="12" fill="#17354b" stroke="#2ccde5"/>
+<text x="1100" y="200" fill="white" font-size="22">Principled BSDF</text>
+<text x="1100" y="320" fill="white" font-size="20">Base Color ← Color</text>
+<text x="1100" y="363" fill="white" font-size="20">Metallic 0</text>
+<text x="1100" y="406" fill="white" font-size="20">Roughness 0.85</text>
+<circle cx="1365" cy="250" r="7" fill="#69d383"/><text x="1100" y="270" fill="#69d383" font-size="21">→ BSDF</text><path d="M1365,250H1435" stroke="#69d383" stroke-width="4"/>
+<circle cx="1085" cy="250" r="7" fill="#e9cf58"/>
+<rect x="1435" y="160" width="280" height="300" rx="12" fill="#17354b" stroke="#2ccde5"/>
+<text x="1450" y="200" fill="white" font-size="22">Material Output</text>
+<text x="1450" y="320" fill="white" font-size="20">Surface ← BSDF</text>
+<circle cx="1435" cy="250" r="7" fill="#69d383"/>
+<text x="35" y="520" fill="#a2dcec" font-size="22">Outer: бетон.jpg · Damage: бетон-скол.jpg. Меняется изображение, связи остаются теми же.</text>
+<text x="35" y="565" fill="#a2dcec" font-size="21">Это цветовые изображения, не готовые Normal/Height-карты. Фото не прорезает бетонную геометрию.</text>
+</g></svg>
