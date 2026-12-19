@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SmartHomeApp.MainPage"
+             BackgroundColor="#F4F7FA">
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16"
+                             MaximumWidthRequest="500"
+                             HorizontalOptions="Center">
+            <Label Text="Умный дом" FontSize="28"
+                   FontAttributes="Bold" TextColor="#22364B" />
+            <Label Text="Управляй светом и температурой"
+                   TextColor="#526579" />
+
+            <Label Text="Освещение" FontAttributes="Bold"
+                   FontSize="20" TextColor="#22364B" />
+            <HorizontalStackLayout Spacing="12">
+                <Switch x:Name="LightSwitch" IsToggled="True"
+                        OnColor="#2769A5" Toggled="OnLightToggled" />
+                <Label x:Name="LightLabel" Text="Свет включён"
+                       VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <Label x:Name="BrightnessLabel" Text="Яркость: 60 %" />
+            <Slider x:Name="BrightnessSlider" Minimum="0" Maximum="100"
+                    Value="60" ValueChanged="OnBrightnessChanged" />
+            <Label Text="Индикатор яркости" TextColor="#526579" />
+            <ProgressBar x:Name="BrightnessBar" Progress="0.6"
+                         ProgressColor="#2769A5" />
+
+            <Label Text="Температура" FontAttributes="Bold"
+                   FontSize="20" TextColor="#22364B" />
+            <HorizontalStackLayout Spacing="16">
+                <Stepper x:Name="TempStepper" Minimum="16" Maximum="30"
+                         Increment="1" Value="22"
+                         ValueChanged="OnTempChanged" />
+                <Label x:Name="TempLabel" Text="22 °C"
+                       VerticalOptions="Center" FontSize="20" />
+            </HorizontalStackLayout>
+
+            <Label x:Name="SummaryLabel"
+                   Text="Свет включён, температура 22 °C"
+                   TextColor="#22364B" />
+            <Button Text="Вернуть настройки" Clicked="OnResetClicked"
+                    BackgroundColor="#2769A5" TextColor="White" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
