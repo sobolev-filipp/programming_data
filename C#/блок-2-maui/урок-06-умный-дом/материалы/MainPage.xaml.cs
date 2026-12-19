@@ -10,6 +10,8 @@ public partial class MainPage : ContentPage
     public MainPage()
     {
         InitializeComponent();
+        if (Application.Current != null)
+            Application.Current.UserAppTheme = AppTheme.Light;
         ready = true;
         UpdateHome();
     }
@@ -17,6 +19,8 @@ public partial class MainPage : ContentPage
     private void OnLightToggled(object? sender, ToggledEventArgs e)
     {
         if (!ready) return;
+        if (Application.Current != null)
+            Application.Current.UserAppTheme = e.Value ? AppTheme.Light : AppTheme.Dark;
         UpdateHome();
     }
 

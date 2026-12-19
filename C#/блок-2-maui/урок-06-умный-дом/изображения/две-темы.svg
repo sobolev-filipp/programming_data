@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360">
+  <rect width="900" height="360" fill="#f7f9fc"/>
+  <text x="450" y="39" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#22364b">Один Switch — две темы приложения</text>
+  <rect x="37" y="74" width="376" height="226" rx="24" fill="#f4f7fa" stroke="#9db5ce" stroke-width="2"/>
+  <text x="65" y="113" font-family="Segoe UI, sans-serif" font-size="21" font-weight="700" fill="#22364b">Свет включён</text>
+  <text x="65" y="148" font-family="Segoe UI, sans-serif" font-size="17" fill="#526579">LightSwitch.IsToggled = true</text>
+  <rect x="65" y="169" width="82" height="38" rx="19" fill="#2769a5"/>
+  <circle cx="125" cy="188" r="15" fill="white"/>
+  <text x="65" y="248" font-family="Consolas, monospace" font-size="17" fill="#22364b">AppTheme.Light</text>
+  <path d="M421 188h56" stroke="#617b99" stroke-width="4" marker-end="url(#arrow)"/>
+  <rect x="487" y="74" width="376" height="226" rx="24" fill="#14212f" stroke="#36516b" stroke-width="2"/>
+  <text x="515" y="113" font-family="Segoe UI, sans-serif" font-size="21" font-weight="700" fill="#f1f6fc">Свет выключен</text>
+  <text x="515" y="148" font-family="Segoe UI, sans-serif" font-size="17" fill="#b8c8d8">LightSwitch.IsToggled = false</text>
+  <rect x="515" y="169" width="82" height="38" rx="19" fill="#526579"/>
+  <circle cx="537" cy="188" r="15" fill="white"/>
+  <text x="515" y="248" font-family="Consolas, monospace" font-size="17" fill="#f1f6fc">AppTheme.Dark</text>
+  <text x="450" y="333" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="16" fill="#526579">AppThemeBinding выбирает цвета фона и текста для действующей темы</text>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#617b99"/></marker></defs>
+</svg>
