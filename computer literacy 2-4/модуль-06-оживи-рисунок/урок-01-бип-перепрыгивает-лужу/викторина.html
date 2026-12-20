@@ -1,92 +1,47 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Викторина · Прыжок Бипа</title><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(130deg,#a4d8ff,#f7e7b5);color:#203750;font:clamp(20px,2.1vw,30px) 'Comic Sans MS','Segoe UI',system-ui}.card{width:min(830px,96vw);background:white;padding:35px;border-radius:28px;box-shadow:0 16px 38px #204a7133;text-align:center}h1{font-size:clamp(31px,4vw,47px);color:#1469ad;margin:0 0 15px}.answers{display:grid;gap:12px;margin:22px 0}.answers button,.main{border:0;border-radius:14px;padding:14px 20px;font:inherit;cursor:pointer;background:#e8f4ff;color:#203750}.answers button:hover{background:#d7eaff}.answers button.correct{background:#b6efc3}.answers button.wrong{background:#ffd4d4}.main{background:#176eb6;color:white}#feedback{min-height:1.5em;font-weight:700}#progress{color:#60748a;font-size:.75em}.hidden{display:none!important}</style></head><body><main class="card"><h1>Прыжок Бипа. Проверь себя</h1><p id="progress"></p><h2 id="question"></h2><div id="answers" class="answers"></div><p id="feedback"></p><button id="next" class="main hidden">Дальше →</button><div id="result" class="hidden"><p id="score"></p><p>Звёзды начисляют за участие и старание. Ошибся? Попробуй снова.</p><button id="again" class="main">Повторить</button></div></main><script>
-const QUESTIONS=[
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Викторина · Бип перепрыгивает лужу</title><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(130deg,#a4d8ff,#f7e7b5);color:#203750;font:clamp(20px,2.1vw,30px) 'Comic Sans MS','Segoe UI',system-ui}.card{width:min(830px,96vw);background:white;padding:35px;border-radius:28px;box-shadow:0 16px 38px #204a7133;text-align:center}h1{font-size:clamp(31px,4vw,47px);color:#1469ad;margin:0 0 15px}.answers{display:grid;gap:12px;margin:22px 0}.answers button,.main{border:0;border-radius:14px;padding:14px 20px;font:inherit;cursor:pointer;background:#e8f4ff;color:#203750}.answers button:hover{background:#d7eaff}.answers button.correct{background:#b6efc3}.answers button.wrong{background:#ffd4d4}.main{background:#176eb6;color:white}#feedback{min-height:1.5em;font-weight:700}#progress{color:#60748a;font-size:.75em}.hidden{display:none!important}</style></head><body><main class="card"><h1>Бип перепрыгивает лужу. Проверь себя</h1><p id="progress"></p><h2 id="question"></h2><div id="answers" class="answers"></div><p id="feedback"></p><button id="next" class="main hidden">Дальше →</button><div id="result" class="hidden"><p id="score"></p><p>Звёзды начисляют за участие и старание. Ошибся? Попробуй снова.</p><button id="again" class="main">Повторить</button></div></main><script>
+const QUESTIONS = [
   {
-    "q": "Где лежат кадры?",
+    "q": "Как создать новый Frame?",
     "a": [
-      "В палитре",
-      "Под холстом",
-      "В меню браузера"
-    ],
-    "c": 1
-  },
-  {
-    "q": "Что показывает один кадр?",
-    "a": [
-      "Весь фильм",
-      "Один рисунок",
-      "Только цвет фона"
-    ],
-    "c": 1
-  },
-  {
-    "q": "Какая кнопка вставляет копию кадра?",
-    "a": [
-      "Два листка под кадром",
-      "Жёлтая Add +",
-      "Ведёрко у палитры"
+      "Щёлкнуть пустую клетку в строке слоя",
+      "Щёлкнуть цифру над лентой",
+      "Нажать Play"
     ],
     "c": 0
   },
   {
-    "q": "Где окажется копия при дублировании?",
+    "q": "Как перенести круг в следующий кадр?",
     "a": [
-      "В самом начале",
-      "В «Загрузках»",
-      "Справа от выбранного кадра"
-    ],
-    "c": 2
-  },
-  {
-    "q": "Как поменять положение только Бипа?",
-    "a": [
-      "Взять стрелку",
-      "Взять кальку",
-      "Открыть палитру"
+      "Выделить круг, Copy, создать пустой блок, Paste",
+      "Нажать дважды на Play",
+      "Перетащить название слоя"
     ],
     "c": 0
   },
   {
-    "q": "Что добавить между стартом и вершиной?",
+    "q": "Что покажет калька?",
     "a": [
-      "Пустой лист",
-      "Подъём",
-      "Приземление робота"
-    ],
-    "c": 1
-  },
-  {
-    "q": "Что показывает калька?",
-    "a": [
-      "Бледные позы",
-      "Всю палитру",
-      "Сохранённое имя"
+      "Соседнюю позу бледным цветом",
+      "Готовый GIF",
+      "Другой браузер"
     ],
     "c": 0
   },
   {
-    "q": "Как уменьшить большой рывок?",
+    "q": "Что меняет Length?",
     "a": [
-      "Увеличить робота",
-      "Добавить среднюю позу",
-      "Сдвинуть лужу"
+      "Длительность одного блока",
+      "Цвет фона",
+      "FPS всего проекта"
     ],
-    "c": 1
+    "c": 0
   },
   {
-    "q": "Как задержать только посадку?",
+    "q": "Где рабочий проект?",
     "a": [
-      "Сдвинуть ползунок скорости",
-      "Перерисовать фон",
-      "Нажать плюс над кадром"
-    ],
-    "c": 2
-  },
-  {
-    "q": "Что выбрать для редактирования завтра?",
-    "a": [
-      "Сохранить проект",
-      "Сделать только GIF",
-      "Скопировать снимок экрана"
+      "В файле .wick",
+      "В файле .gif",
+      "В названии слоя"
     ],
     "c": 0
   }

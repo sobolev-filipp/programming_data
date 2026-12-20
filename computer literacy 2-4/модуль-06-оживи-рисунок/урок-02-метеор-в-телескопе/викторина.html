@@ -1,76 +1,49 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Викторина · Обсерватория Бипа</title><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(130deg,#a4d8ff,#f7e7b5);color:#203750;font:clamp(20px,2.1vw,30px) 'Comic Sans MS','Segoe UI',system-ui}.card{width:min(830px,96vw);background:white;padding:35px;border-radius:28px;box-shadow:0 16px 38px #204a7133;text-align:center}h1{font-size:clamp(31px,4vw,47px);color:#1469ad;margin:0 0 15px}.answers{display:grid;gap:12px;margin:22px 0}.answers button,.main{border:0;border-radius:14px;padding:14px 20px;font:inherit;cursor:pointer;background:#e8f4ff;color:#203750}.answers button:hover{background:#d7eaff}.answers button.correct{background:#b6efc3}.answers button.wrong{background:#ffd4d4}.main{background:#176eb6;color:white}#feedback{min-height:1.5em;font-weight:700}#progress{color:#60748a;font-size:.75em}.hidden{display:none!important}</style></head><body><main class="card"><h1>Обсерватория Бипа. Проверь себя</h1><p id="progress"></p><h2 id="question"></h2><div id="answers" class="answers"></div><p id="feedback"></p><button id="next" class="main hidden">Дальше →</button><div id="result" class="hidden"><p id="score"></p><p>Звёзды начисляют за участие и старание. Ошибся? Попробуй снова.</p><button id="again" class="main">Повторить</button></div></main><script>
-const QUESTIONS=[
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Викторина · Обсерватория Бипа: метеор в телескопе</title><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(130deg,#a4d8ff,#f7e7b5);color:#203750;font:clamp(20px,2.1vw,30px) 'Comic Sans MS','Segoe UI',system-ui}.card{width:min(830px,96vw);background:white;padding:35px;border-radius:28px;box-shadow:0 16px 38px #204a7133;text-align:center}h1{font-size:clamp(31px,4vw,47px);color:#1469ad;margin:0 0 15px}.answers{display:grid;gap:12px;margin:22px 0}.answers button,.main{border:0;border-radius:14px;padding:14px 20px;font:inherit;cursor:pointer;background:#e8f4ff;color:#203750}.answers button:hover{background:#d7eaff}.answers button.correct{background:#b6efc3}.answers button.wrong{background:#ffd4d4}.main{background:#176eb6;color:white}#feedback{min-height:1.5em;font-weight:700}#progress{color:#60748a;font-size:.75em}.hidden{display:none!important}</style></head><body><main class="card"><h1>Обсерватория Бипа: метеор в телескопе. Проверь себя</h1><p id="progress"></p><h2 id="question"></h2><div id="answers" class="answers"></div><p id="feedback"></p><button id="next" class="main hidden">Дальше →</button><div id="result" class="hidden"><p id="score"></p><p>Звёзды начисляют за участие и старание. Ошибся? Попробуй снова.</p><button id="again" class="main">Повторить</button></div></main><script>
+const QUESTIONS = [
   {
-    "q": "Зачем показывать обсерваторию издали?",
+    "q": "Что сделает пролёт плавнее при той же длительности?",
     "a": [
-      "Увидеть место",
-      "Ускорить GIF",
-      "Выбрать кисть"
+      "Новые положения между опорными",
+      "Более длинная пауза в каждом кадре",
+      "Новый цвет неба"
     ],
     "c": 0
   },
   {
-    "q": "Что даёт кнопка Add + в конце ленты?",
+    "q": "Какие параметры держим одинаковыми в опыте?",
     "a": [
-      "Копию",
-      "Цвет фона",
-      "Пустой кадр"
-    ],
-    "c": 2
-  },
-  {
-    "q": "Чем задержать общий план?",
-    "a": [
-      "Плюсом над миниатюрой",
-      "Спидометром под холстом",
-      "Жёлтой карточкой в конце"
+      "Путь, число клеток и FPS",
+      "Только цвет метеора",
+      "Число разных рисунков"
     ],
     "c": 0
   },
   {
-    "q": "Что должно оставаться неподвижным во время пролёта?",
+    "q": "Как сделать Frame внутри удержания?",
     "a": [
-      "Метеор",
-      "Круг телескопа",
-      "Точка блика метеора"
-    ],
-    "c": 1
-  },
-  {
-    "q": "Как добавить среднюю позу метеора?",
-    "a": [
-      "Убрать круг",
-      "Дублировать левую позу",
-      "Сдвинуть первый общий план"
-    ],
-    "c": 1
-  },
-  {
-    "q": "Какая кнопка помогает взять звезду отдельно?",
-    "a": [
-      "Стрелка",
-      "Калька",
-      "Ведёрко"
+      "Щёлкнуть блок под нужной цифрой и нажать Add Frame",
+      "Нажать Play",
+      "Растянуть правый край"
     ],
     "c": 0
   },
   {
-    "q": "Что значит ×6 над кадром?",
+    "q": "Где должна быть поза 9?",
     "a": [
-      "Шесть звёзд на холсте",
-      "Весь ролик показывается быстрее",
-      "Кадр держится дольше"
+      "Между позами 8 и 10",
+      "На том же месте, что поза 8",
+      "За позой 10"
     ],
-    "c": 2
+    "c": 0
   },
   {
-    "q": "Какой файл можно снова открыть для правки кадров?",
+    "q": "Почему звёзды на месте?",
     "a": [
-      "PNG",
-      "Проект Brush Ninja",
-      "Снимок экрана"
+      "Фон на нижнем слое, отдельно от метеора",
+      "Звёзды нарисованы на метеоре",
+      "Потому что вырос FPS"
     ],
-    "c": 1
+    "c": 0
   }
 ];
 let questions=[],pos=0,correct=0,busy=false;
