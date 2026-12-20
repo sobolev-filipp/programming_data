@@ -20,7 +20,12 @@ public partial class MainPage : ContentPage
     {
         if (!ready) return;
         if (Application.Current != null)
-            Application.Current.UserAppTheme = e.Value ? AppTheme.Light : AppTheme.Dark;
+        {
+            if (e.Value)
+                Application.Current.UserAppTheme = AppTheme.Light;
+            else
+                Application.Current.UserAppTheme = AppTheme.Dark;
+        }
         UpdateHome();
     }
 
