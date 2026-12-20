@@ -1,47 +1,65 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Викторина · Мой мини-мультик</title><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(130deg,#a4d8ff,#f7e7b5);color:#203750;font:clamp(20px,2.1vw,30px) 'Comic Sans MS','Segoe UI',system-ui}.card{width:min(830px,96vw);background:white;padding:35px;border-radius:28px;box-shadow:0 16px 38px #204a7133;text-align:center}h1{font-size:clamp(31px,4vw,47px);color:#1469ad;margin:0 0 15px}.answers{display:grid;gap:12px;margin:22px 0}.answers button,.main{border:0;border-radius:14px;padding:14px 20px;font:inherit;cursor:pointer;background:#e8f4ff;color:#203750}.answers button:hover{background:#d7eaff}.answers button.correct{background:#b6efc3}.answers button.wrong{background:#ffd4d4}.main{background:#176eb6;color:white}#feedback{min-height:1.5em;font-weight:700}#progress{color:#60748a;font-size:.75em}.hidden{display:none!important}</style></head><body><main class="card"><h1>Мой мини-мультик. Проверь себя</h1><p id="progress"></p><h2 id="question"></h2><div id="answers" class="answers"></div><p id="feedback"></p><button id="next" class="main hidden">Дальше →</button><div id="result" class="hidden"><p id="score"></p><p>Звёзды начисляют за участие и старание. Ошибся? Попробуй снова.</p><button id="again" class="main">Повторить</button></div></main><script>
 const QUESTIONS = [
   {
-    "q": "Что идёт первым в раскадровке?",
+    "q": "Какие части есть в нашей истории?",
     "a": [
-      "Где и кто в сцене",
-      "Экспорт GIF",
-      "Удаление кадров"
+      "Место, действие, финал",
+      "Три одинаковые позы",
+      "Только финальный рисунок"
     ],
     "c": 0
   },
   {
-    "q": "Что выбрать для плавного взлёта?",
+    "q": "Когда появляется бутылка?",
     "a": [
-      "Tween с двумя крайними ключами",
-      "Один неподвижный Frame",
-      "Два слоя с одной и той же ракетой"
+      "На 17",
+      "На 5",
+      "На 1"
+    ],
+    "c": 1
+  },
+  {
+    "q": "Где ключи бутылки?",
+    "a": [
+      "На 1 и 20",
+      "На 4 и 10",
+      "На 5 и 16"
+    ],
+    "c": 2
+  },
+  {
+    "q": "Как проверить пролёт?",
+    "a": [
+      "Открыть цифру 10",
+      "Скрыть весь фон",
+      "Сразу экспортировать GIF"
     ],
     "c": 0
   },
   {
-    "q": "Как удержать фигуру в финале?",
+    "q": "Когда видна записка?",
     "a": [
-      "Продлить финальный блок",
-      "Удалить фон",
-      "Повысить FPS"
+      "С 5",
+      "С 17",
+      "На 1"
     ],
-    "c": 0
+    "c": 1
   },
   {
-    "q": "Как показать готовый мультик?",
+    "q": "Как задержать финал с площадкой или берегом?",
     "a": [
-      "Export → Animation → Export GIF",
-      "Open → GIF",
-      "Framerate → Apply"
+      "Поменять цвет всех слоёв",
+      "Перезапустить браузер",
+      "Продлить финал и фон"
     ],
-    "c": 0
+    "c": 2
   },
   {
-    "q": "Чем открыть для правки?",
+    "q": "Что открываем для редактирования?",
     "a": [
-      ".wick через open",
-      "GIF через new",
-      ".png через save"
+      "Проект .wick",
+      "Готовый GIF",
+      "Снимок экрана"
     ],
     "c": 0
   }
