@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300">
+<rect width="900" height="300" rx="24" fill="#eff6ff"/>
+<text x="450" y="44" text-anchor="middle" font-size="25" font-family="Arial" font-weight="bold" fill="#0f172a">Как читается один рекорд</text>
+<rect x="30" y="94" width="225" height="110" rx="16" fill="#fff" stroke="#0284c7" stroke-width="3"/>
+<text x="142" y="140" text-anchor="middle" font-size="23" font-family="monospace" fill="#075985">"Лея;12\n"</text>
+<text x="142" y="178" text-anchor="middle" font-size="16" font-family="Arial" fill="#334155">строка из файла</text>
+<text x="292" y="153" text-anchor="middle" font-size="25" font-family="Arial" fill="#0284c7">→</text>
+<rect x="330" y="94" width="225" height="110" rx="16" fill="#fff" stroke="#0284c7" stroke-width="3"/>
+<text x="442" y="140" text-anchor="middle" font-size="21" font-family="monospace" fill="#075985">['Лея', '12']</text>
+<text x="442" y="178" text-anchor="middle" font-size="16" font-family="Arial" fill="#334155">strip() и split(';')</text>
+<text x="590" y="153" text-anchor="middle" font-size="25" font-family="Arial" fill="#0284c7">→</text>
+<rect x="625" y="94" width="245" height="110" rx="16" fill="#fff" stroke="#0284c7" stroke-width="3"/>
+<text x="747" y="140" text-anchor="middle" font-size="19" font-family="monospace" fill="#075985">имя: Лея</text>
+<text x="747" y="172" text-anchor="middle" font-size="19" font-family="monospace" fill="#075985">очки: 12</text>
+<text x="450" y="260" text-anchor="middle" font-size="18" font-family="Arial" fill="#334155">Очки превращаются из строки в число через int().</text>
+</svg>

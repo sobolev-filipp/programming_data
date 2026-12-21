@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 350" font-family="Segoe UI,Arial,sans-serif">
+  <rect width="920" height="350" fill="#f0f9ff"/>
+  <text x="36" y="45" font-size="25" font-weight="700" fill="#075985">split("|"): строка становится списком</text>
+  <rect x="36" y="83" width="848" height="69" rx="13" fill="#fff" stroke="#7dd3fc" stroke-width="2"/>
+  <text x="57" y="127" font-size="20" fill="#0f172a">Лея</text>
+  <text x="250" y="127" font-size="22" fill="#0284c7">|</text>
+  <text x="296" y="127" font-size="20" fill="#0f172a">старый_мост</text>
+  <text x="549" y="127" font-size="22" fill="#0284c7">|</text>
+  <text x="595" y="127" font-size="20" fill="#0f172a">сигнал_найден</text>
+  <path d="M460 164 V194" stroke="#0284c7" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="36" y="216" width="248" height="76" rx="12" fill="#fff" stroke="#7dd3fc" stroke-width="2"/>
+  <rect x="336" y="216" width="248" height="76" rx="12" fill="#fff" stroke="#7dd3fc" stroke-width="2"/>
+  <rect x="636" y="216" width="248" height="76" rx="12" fill="#fff" stroke="#7dd3fc" stroke-width="2"/>
+  <text x="56" y="260" font-size="18" fill="#0f172a">parts[0] = "Лея "</text>
+  <text x="356" y="260" font-size="18" fill="#0f172a">parts[1] = " старый_мост "</text>
+  <text x="656" y="260" font-size="18" fill="#0f172a">parts[2] = " сигнал_найден"</text>
+  <text x="36" y="328" font-size="16" fill="#475569">Черта исчезла. Пробелы у частей остались: убери их через strip().</text>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#0284c7"/></marker></defs>
+</svg>

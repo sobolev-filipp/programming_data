@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 360" font-family="Segoe UI,Arial,sans-serif">
+  <rect width="920" height="360" fill="#f0f9ff"/>
+  <text x="36" y="45" font-size="25" font-weight="700" fill="#075985">Два вопроса к одной строке</text>
+  <text x="36" y="86" font-size="19" fill="#334155">text = "маяк и мост"</text>
+  <rect x="36" y="119" width="402" height="173" rx="16" fill="#fff" stroke="#7dd3fc" stroke-width="2"/>
+  <rect x="482" y="119" width="402" height="173" rx="16" fill="#fff" stroke="#7dd3fc" stroke-width="2"/>
+  <text x="58" y="159" font-size="20" font-weight="700" fill="#075985">"маяк" in text</text>
+  <text x="58" y="203" font-size="19" fill="#334155">Вопрос: есть ли?</text>
+  <text x="58" y="255" font-size="23" font-weight="700" fill="#15803d">True</text>
+  <text x="504" y="159" font-size="20" font-weight="700" fill="#075985">text.find("маяк")</text>
+  <text x="504" y="203" font-size="19" fill="#334155">Вопрос: с какой позиции?</text>
+  <text x="504" y="255" font-size="23" font-weight="700" fill="#15803d">0</text>
+  <text x="36" y="332" font-size="16" fill="#475569">Не найдено: in даёт False, find даёт -1. Ноль означает начало строки.</text>
+</svg>

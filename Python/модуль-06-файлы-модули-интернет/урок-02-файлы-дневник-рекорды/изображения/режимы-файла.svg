@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="350" viewBox="0 0 900 350">
+<rect width="900" height="350" rx="24" fill="#eff6ff"/>
+<text x="450" y="42" text-anchor="middle" font-size="25" font-family="Arial" font-weight="bold" fill="#0f172a">Один файл, три режима</text>
+<rect x="40" y="85" width="260" height="210" rx="18" fill="#fff" stroke="#dc2626" stroke-width="3"/>
+<text x="170" y="127" text-anchor="middle" font-size="30" font-family="Arial" font-weight="bold" fill="#991b1b">w</text>
+<text x="170" y="164" text-anchor="middle" font-size="18" font-family="Arial" fill="#0f172a">Новая запись</text>
+<text x="170" y="197" text-anchor="middle" font-size="17" font-family="Arial" fill="#0f172a">Старое содержимое</text>
+<text x="170" y="224" text-anchor="middle" font-size="17" font-family="Arial" fill="#991b1b">стирается при открытии</text>
+<text x="170" y="263" text-anchor="middle" font-size="16" font-family="Arial" fill="#334155">Начать файл заново</text>
+<rect x="320" y="85" width="260" height="210" rx="18" fill="#fff" stroke="#16a34a" stroke-width="3"/>
+<text x="450" y="127" text-anchor="middle" font-size="30" font-family="Arial" font-weight="bold" fill="#166534">a</text>
+<text x="450" y="164" text-anchor="middle" font-size="18" font-family="Arial" fill="#0f172a">Дозапись в конец</text>
+<text x="450" y="197" text-anchor="middle" font-size="17" font-family="Arial" fill="#0f172a">Старое содержимое</text>
+<text x="450" y="224" text-anchor="middle" font-size="17" font-family="Arial" fill="#166534">остаётся на месте</text>
+<text x="450" y="263" text-anchor="middle" font-size="16" font-family="Arial" fill="#334155">Добавить рекорд</text>
+<rect x="600" y="85" width="260" height="210" rx="18" fill="#fff" stroke="#0284c7" stroke-width="3"/>
+<text x="730" y="127" text-anchor="middle" font-size="30" font-family="Arial" font-weight="bold" fill="#075985">r</text>
+<text x="730" y="164" text-anchor="middle" font-size="18" font-family="Arial" fill="#0f172a">Только чтение</text>
+<text x="730" y="197" text-anchor="middle" font-size="17" font-family="Arial" fill="#0f172a">Если файла нет —</text>
+<text x="730" y="224" text-anchor="middle" font-size="17" font-family="Arial" fill="#075985">FileNotFoundError</text>
+<text x="730" y="263" text-anchor="middle" font-size="16" font-family="Arial" fill="#334155">Просмотр результатов</text>
+</svg>
