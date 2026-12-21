@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700" viewBox="0 0 900 700">
+<rect width="900" height="700" fill="#e9f1fb"/>
+<rect x="160" y="35" width="580" height="630" rx="25" fill="#f3f7fc" stroke="#b7cde4" stroke-width="3"/>
+<g font-family="Segoe UI, sans-serif" fill="#233a58">
+<text x="198" y="88" font-size="30" font-weight="700">Планировщик поездки</text>
+<text x="198" y="121" font-size="17" fill="#50647e">Выбери вылет и узнай время прибытия</text>
+<text x="198" y="158" font-size="17" font-weight="700">Откуда летим</text>
+<text x="214" y="195" font-size="17">Москва</text>
+<text x="198" y="238" font-size="17" font-weight="700">Куда летим</text>
+<text x="214" y="275" font-size="17">Казань</text>
+<text x="198" y="318" font-size="17" font-weight="700">Дата вылета</text>
+<text x="214" y="355" font-size="17">14.05.2027</text>
+<text x="198" y="398" font-size="17" font-weight="700">Время вылета</text>
+<text x="214" y="435" font-size="17">12:30</text>
+<text x="198" y="478" font-size="17" font-weight="700">Сколько минут лететь</text>
+<text x="214" y="515" font-size="17">135</text>
+</g>
+<g fill="white" stroke="#b7cde4" stroke-width="2"><rect x="198" y="168" width="502" height="40" rx="8"/><rect x="198" y="248" width="502" height="40" rx="8"/><rect x="198" y="328" width="502" height="40" rx="8"/><rect x="198" y="408" width="502" height="40" rx="8"/><rect x="198" y="488" width="502" height="40" rx="8"/></g>
+<g font-family="Segoe UI, sans-serif" font-size="17" fill="#233a58"><text x="214" y="195">Москва</text><text x="214" y="275">Казань</text><text x="214" y="355">14.05.2027</text><text x="214" y="435">12:30</text><text x="214" y="515">135</text></g>
+<rect x="198" y="543" width="502" height="47" rx="10" fill="#2467a8"/><text x="449" y="574" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700" fill="white" text-anchor="middle">Рассчитать поездку</text>
+<rect x="198" y="603" width="502" height="42" rx="10" fill="white" stroke="#b7cde4"/><text x="214" y="630" font-family="Segoe UI, sans-serif" font-size="16" fill="#233a58">Прибытие: 14.05.2027 14:45</text>
+</svg>

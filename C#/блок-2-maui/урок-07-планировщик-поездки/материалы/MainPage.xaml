@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TravelPlannerApp.MainPage"
+             BackgroundColor="#F3F7FC">
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="12"
+                             MaximumWidthRequest="520"
+                             HorizontalOptions="Center">
+            <Label Text="Планировщик поездки" FontSize="26"
+                   FontAttributes="Bold" TextColor="#233A58" />
+            <Label Text="Выбери вылет и узнай время прибытия"
+                   TextColor="#50647E" />
+
+            <Label Text="Откуда летим" FontAttributes="Bold" />
+            <Entry x:Name="FromEntry" Placeholder="Например, Москва" />
+            <Label Text="Куда летим" FontAttributes="Bold" />
+            <Entry x:Name="ToEntry" Placeholder="Например, Казань" />
+
+            <Label Text="Дата вылета" FontAttributes="Bold" />
+            <DatePicker x:Name="DepartureDatePicker" Format="dd.MM.yyyy" />
+            <Label Text="Время вылета" FontAttributes="Bold" />
+            <TimePicker x:Name="DepartureTimePicker" Format="HH:mm" />
+            <Label Text="Сколько минут лететь" FontAttributes="Bold" />
+            <Entry x:Name="FlightMinutesEntry" Placeholder="Например, 135"
+                   Keyboard="Numeric" />
+
+            <Button Text="Рассчитать поездку" Clicked="OnCalculateClicked"
+                    BackgroundColor="#2467A8" TextColor="White" />
+            <Border Stroke="#B7CDE4" StrokeThickness="1"
+                    StrokeShape="RoundRectangle 14" Padding="16"
+                    BackgroundColor="White">
+                <Label x:Name="ResultLabel" Text="Заполни данные о поездке"
+                       TextColor="#233A58" LineBreakMode="WordWrap" />
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

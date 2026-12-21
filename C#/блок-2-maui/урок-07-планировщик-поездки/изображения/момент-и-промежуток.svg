@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="320" viewBox="0 0 900 320">
+<rect width="900" height="320" fill="#f7f9fc"/><text x="450" y="44" text-anchor="middle" font-family="Segoe UI" font-size="26" font-weight="700" fill="#233a58">Когда? И как долго?</text>
+<line x1="110" y1="150" x2="790" y2="150" stroke="#7c9bbb" stroke-width="6"/><path d="M790 150l-20-12v24z" fill="#7c9bbb"/>
+<circle cx="265" cy="150" r="11" fill="#2467a8"/><circle cx="625" cy="150" r="11" fill="#2467a8"/>
+<text x="265" y="105" text-anchor="middle" font-family="Segoe UI" font-size="19" fill="#233a58">Вылет 12:30</text><text x="625" y="105" text-anchor="middle" font-family="Segoe UI" font-size="19" fill="#233a58">Прибытие 14:45</text>
+<path d="M275 193h340" stroke="#f09b3e" stroke-width="9" marker-end="url(#arrow)"/><text x="450" y="228" text-anchor="middle" font-family="Segoe UI" font-size="20" fill="#9a5d19">Полёт — 2 ч 15 мин</text>
+<text x="265" y="283" text-anchor="middle" font-family="Consolas" font-size="18" fill="#2467a8">DateTime</text><text x="450" y="283" text-anchor="middle" font-family="Consolas" font-size="18" fill="#9a5d19">TimeSpan</text><text x="625" y="283" text-anchor="middle" font-family="Consolas" font-size="18" fill="#2467a8">DateTime</text>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#f09b3e"/></marker></defs>
+</svg>

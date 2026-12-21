@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300">
+<rect width="900" height="300" fill="#f7f9fc"/><text x="450" y="40" text-anchor="middle" font-family="Segoe UI" font-size="25" font-weight="700" fill="#233a58">Собираем момент вылета</text>
+<rect x="35" y="85" width="240" height="100" rx="16" fill="#e6f0fb" stroke="#2467a8"/><text x="155" y="125" text-anchor="middle" font-family="Segoe UI" font-size="20" fill="#233a58">DatePicker.Date</text><text x="155" y="160" text-anchor="middle" font-family="Consolas" font-size="18" fill="#2467a8">14.05.2027</text>
+<text x="305" y="145" font-family="Segoe UI" font-size="32" fill="#233a58">+</text>
+<rect x="355" y="85" width="220" height="100" rx="16" fill="#fff0dd" stroke="#b36b28"/><text x="465" y="125" text-anchor="middle" font-family="Segoe UI" font-size="20" fill="#233a58">TimePicker.Time</text><text x="465" y="160" text-anchor="middle" font-family="Consolas" font-size="18" fill="#9a5d19">12:30</text>
+<text x="600" y="145" font-family="Segoe UI" font-size="32" fill="#233a58">=</text>
+<rect x="650" y="85" width="220" height="100" rx="16" fill="#e6f0fb" stroke="#2467a8"/><text x="760" y="125" text-anchor="middle" font-family="Segoe UI" font-size="20" fill="#233a58">DateTime вылета</text><text x="760" y="160" text-anchor="middle" font-family="Consolas" font-size="18" fill="#2467a8">14.05 12:30</text>
+<text x="450" y="250" text-anchor="middle" font-family="Segoe UI" font-size="19" fill="#50647e">В TimePicker хранится время от полуночи как TimeSpan, а не дата</text>
+</svg>
