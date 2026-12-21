@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="1000" viewBox="0 0 1660 1000">
+<rect width="1660" height="1000" fill="#081c2c" />
+<style>text{font-family:Arial,sans-serif;fill:#edf7ff;font-size:23px}.h{font-size:32px;font-weight:bold;fill:#57dbec}.small{font-size:21px;fill:#b8d7e8}</style>
+<text x="36" y="52" class="h" font-family="Arial,DejaVu Sans,sans-serif" fill="#57dbec" font-size="32" font-weight="bold">Поручень: семь точек пути и отдельное сечение</text>
+<text x="36" y="91" class="small" font-family="Arial,DejaVu Sans,sans-serif" fill="#b8d7e8" font-size="21">Вид Front (Numpad1): длина X, высота Z. Это бок саней. Все точки лежат на Y = −0.9.</text>
+<rect x="30" y="120" width="1030" height="480" rx="18" fill="#12334b" stroke="#45cbdc" />
+<path d="M80 155 V550" stroke="#274b63" />
+<path d="M180 155 V550" stroke="#274b63" />
+<path d="M280 155 V550" stroke="#274b63" />
+<path d="M380 155 V550" stroke="#274b63" />
+<path d="M480 155 V550" stroke="#274b63" />
+<path d="M580 155 V550" stroke="#274b63" />
+<path d="M680 155 V550" stroke="#274b63" />
+<path d="M780 155 V550" stroke="#274b63" />
+<path d="M880 155 V550" stroke="#274b63" />
+<path d="M980 155 V550" stroke="#274b63" />
+<path d="M60 155 H1020" stroke="#274b63" />
+<path d="M60 245 H1020" stroke="#274b63" />
+<path d="M60 335 H1020" stroke="#274b63" />
+<path d="M60 425 H1020" stroke="#274b63" />
+<path d="M60 515 H1020" stroke="#274b63" />
+<path d="M80 545 H1020 M80 545 V150" stroke="#b8d7e8" stroke-width="3" />
+<text x="997" y="579" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">X</text>
+<text x="48" y="154" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">Z</text>
+<path d="M220 570 L220 428 L795 428 L795 570 Z" fill="#9d263c" opacity=".55" />
+<path d="M136.0 203.00000000000006 C157.0 205.3 217.7 180.5 262.0 216.5 C306.3 252.5 313.3 385.2 402.0 419.0 C490.7 452.8 698.3 434.8 794.0 419.0 C889.7 403.2 950.3 349.2 976.0 324.5 C1001.7 299.8 964.3 277.2 948.0 270.5 C931.7 263.8 889.7 281.8 878.0 284.0" fill="none" stroke="#fbc552" stroke-width="9" stroke-linecap="round" />
+<circle cx="136.0" cy="203.00000000000006" r="10" fill="#fb923c" stroke="#fff" stroke-width="2" />
+<text x="115" y="241" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">1</text>
+<circle cx="262.0" cy="216.5" r="10" fill="#fb923c" stroke="#fff" stroke-width="2" />
+<text x="257.0" y="194.5" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">2</text>
+<circle cx="402.0" cy="419.0" r="10" fill="#fb923c" stroke="#fff" stroke-width="2" />
+<text x="382.0" y="459.0" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">3</text>
+<circle cx="794.0" cy="419.0" r="10" fill="#fb923c" stroke="#fff" stroke-width="2" />
+<text x="786.0" y="459.0" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">4</text>
+<circle cx="976.0" cy="324.5" r="10" fill="#fb923c" stroke="#fff" stroke-width="2" />
+<text x="996.0" y="336.5" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">5</text>
+<circle cx="948.0" cy="270.5" r="10" fill="#fb923c" stroke="#fff" stroke-width="2" />
+<text x="963.0" y="250.5" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">6</text>
+<circle cx="878.0" cy="284.0" r="10" fill="#fb923c" stroke="#fff" stroke-width="2" />
+<text x="858.0" y="264.0" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">7</text>
+<text x="100" y="185" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">Задний конец</text>
+<text x="770" y="535" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">Передний завиток</text>
+<text x="52" y="640" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">Точка</text>
+<text x="200" y="640" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">X</text>
+<text x="360" y="640" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">Y</text>
+<text x="520" y="640" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">Z</text>
+<text x="690" y="640" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">Как добавить</text>
+<text x="115" y="241" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">1</text>
+<text x="190" y="680" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">-1.6</text>
+<text x="345" y="680" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">−0.9</text>
+<text x="510" y="680" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">2.3</text>
+<text x="680" y="680" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">Первая точка</text>
+<text x="65" y="715" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">2</text>
+<text x="190" y="715" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">-1.15</text>
+<text x="345" y="715" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">−0.9</text>
+<text x="510" y="715" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">2.25</text>
+<text x="680" y="715" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">E → ПКМ → координаты</text>
+<text x="65" y="750" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">3</text>
+<text x="190" y="750" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">-0.65</text>
+<text x="345" y="750" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">−0.9</text>
+<text x="510" y="750" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">1.5</text>
+<text x="680" y="750" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">E → ПКМ → координаты</text>
+<text x="65" y="785" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">4</text>
+<text x="190" y="785" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">0.75</text>
+<text x="345" y="785" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">−0.9</text>
+<text x="510" y="785" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">1.5</text>
+<text x="680" y="785" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">E → ПКМ → координаты</text>
+<text x="65" y="820" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">5</text>
+<text x="190" y="820" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">1.4</text>
+<text x="345" y="820" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">−0.9</text>
+<text x="510" y="820" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">1.85</text>
+<text x="680" y="820" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">E → ПКМ → координаты</text>
+<text x="65" y="855" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">6</text>
+<text x="190" y="855" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">1.3</text>
+<text x="345" y="855" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">−0.9</text>
+<text x="510" y="855" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">2.05</text>
+<text x="680" y="855" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">E → ПКМ → координаты</text>
+<text x="65" y="890" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">7</text>
+<text x="190" y="890" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">1.05</text>
+<text x="345" y="890" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">−0.9</text>
+<text x="510" y="890" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">2</text>
+<text x="680" y="890" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">E → ПКМ → координаты</text>
+<rect x="1100" y="120" width="530" height="480" rx="18" fill="#12334b" stroke="#45cbdc" />
+<text x="1125" y="167" class="h" font-family="Arial,DejaVu Sans,sans-serif" fill="#57dbec" font-size="32" font-weight="bold">Rail_Profile: вид сверху</text>
+<text x="1125" y="202" class="small" font-family="Arial,DejaVu Sans,sans-serif" fill="#b8d7e8" font-size="21">Замкнутый контур в локальной XY</text>
+<path d="M1170 420 H1550 M1170 420 V250" stroke="#6e93aa" stroke-width="2" />
+<text x="1558" y="426" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">X</text>
+<text x="1158" y="245" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">Y</text>
+<rect x="1220" y="290" width="280" height="140" fill="none" stroke="#fbc552" stroke-width="6" />
+<circle cx="1220" cy="290" r="7" fill="#fb923c" />
+<circle cx="1500" cy="290" r="7" fill="#fb923c" />
+<circle cx="1500" cy="430" r="7" fill="#fb923c" />
+<circle cx="1220" cy="430" r="7" fill="#fb923c" />
+<text x="1320" y="275" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">0.16</text>
+<text x="1515" y="365" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">0.08</text>
+<text x="1125" y="476" class="small" font-family="Arial,DejaVu Sans,sans-serif" fill="#b8d7e8" font-size="21">Четыре ребра, внутри нет грани.</text>
+<text x="1125" y="510" class="small" font-family="Arial,DejaVu Sans,sans-serif" fill="#b8d7e8" font-size="21">Mesh → Curve; не поворачивай</text>
+<text x="1125" y="541" class="small" font-family="Arial,DejaVu Sans,sans-serif" fill="#b8d7e8" font-size="21">профиль из его локальной XY.</text>
+<rect x="1100" y="625" width="530" height="325" rx="18" fill="#12334b" stroke="#45cbdc" />
+<text x="1125" y="670" class="h" font-family="Arial,DejaVu Sans,sans-serif" fill="#57dbec" font-size="32" font-weight="bold">Настройки у ПОРУЧНЯ</text>
+<text x="1125" y="715" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">Geometry → Bevel → Object</text>
+<text x="1125" y="756" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">Object: Rail_Profile</text>
+<text x="1125" y="798" class="" font-family="Arial,DejaVu Sans,sans-serif" fill="#edf7ff" font-size="23">Fill Caps: включён</text>
+<text x="1125" y="842" class="small" font-family="Arial,DejaVu Sans,sans-serif" fill="#b8d7e8" font-size="21">Размер меняем у профиля.</text>
+<text x="1125" y="877" class="small" font-family="Arial,DejaVu Sans,sans-serif" fill="#b8d7e8" font-size="21">Поворот сечения: Tilt у пути.</text>
+<text x="1125" y="914" class="small" font-family="Arial,DejaVu Sans,sans-serif" fill="#b8d7e8" font-size="21">Поручень остаётся открытым.</text>
+<text x="36" y="978" class="small" font-family="Arial,DejaVu Sans,sans-serif" fill="#b8d7e8" font-size="21">Золотая линия — путь. Полоса появится после выбора профиля. Точки точные; изгиб между ними — ориентир.</text>
+</svg>
