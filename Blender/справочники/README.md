@@ -63,3 +63,8 @@
 - [Цвет и высота: две ветки материала](глубокое-погружение/процедурные-текстуры.md#image-height): UV, sRGB, Non-Color, Bump и Pack Resources.
 - [Node Wrangler](аддоны.md#node-wrangler): включение, Ctrl+T, просмотр выхода и возврат Surface.
 - [Карты и модели NASA](где-скачать.md): разные каталоги изображений и готовой геометрии.
+
+
+## Ноды материалов: наглядные карточки
+
+[Texture Coordinate, Mapping, Noise, Wave, Voronoi, ColorRamp, Image Texture, Bump, Principled BSDF и Material Output](глубокое-погружение/шейдерные-ноды.md#node-cards): назначение, параметры и примеры подключения с инфографиками. [Bump — отдельный подробный разбор](глубокое-погружение/шейдерные-ноды.md#bump).

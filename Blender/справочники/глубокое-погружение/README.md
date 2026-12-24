@@ -43,3 +43,8 @@
 ---
 
 🔙 [К справочникам](../) · [На главную](../../README.md)
+
+
+## Ноды материалов: наглядные карточки
+
+[Texture Coordinate, Mapping, Noise, Wave, Voronoi, ColorRamp, Image Texture, Bump, Principled BSDF и Material Output](шейдерные-ноды.md#node-cards): назначение, параметры и примеры подключения с инфографиками. [Bump — отдельный подробный разбор](шейдерные-ноды.md#bump).
