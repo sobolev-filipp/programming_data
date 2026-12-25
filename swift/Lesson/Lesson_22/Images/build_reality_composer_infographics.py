@@ -58,7 +58,7 @@ def arrow(d, a, b, color, width=10):
         d.polygon([(x, y), (x - 16, y - 30), (x + 16, y - 30)], fill=color)
 
 
-def art_crop(im, area, tint=0.93, zoom=1.0, focus=(0.5, 0.53)):
+def art_crop(im, area, tint=0.93, zoom=1.0, focus=(0.5, 0.53), saturation=1.0):
     x0, y0, x1, y1 = area
     tw, th = x1 - x0, y1 - y0
     src_w, src_h = ART.size
@@ -68,6 +68,7 @@ def art_crop(im, area, tint=0.93, zoom=1.0, focus=(0.5, 0.53)):
     cx = max(0, min(rw - tw, round(rw * focus[0] - tw / 2)))
     cy = max(0, min(rh - th, round(rh * focus[1] - th / 2)))
     cut = rendered.crop((cx, cy, cx + tw, cy + th))
+    cut = ImageEnhance.Color(cut).enhance(saturation)
     cut = ImageEnhance.Brightness(cut).enhance(tint)
     im.paste(cut, (x0, y0))
 
@@ -84,9 +85,9 @@ def start(title, subtitle):
     return im, d
 
 
-def panel(im, d, n, title, x, y, accent=CYAN, focus=(0.55, 0.5)):
+def panel(im, d, n, title, x, y, accent=CYAN, focus=(0.55, 0.5), saturation=1.0):
     bounds = (x, y, x + 1047, y + 602)
-    art_crop(im, (x + 9, y + 9, x + 1038, y + 592), 0.52, 1.0, focus)
+    art_crop(im, (x + 9, y + 9, x + 1038, y + 592), 0.52, 1.0, focus, saturation)
     d.rounded_rectangle(bounds, radius=28, outline=accent, width=5)
     stripe(d, (x + 7, y + 7, x + 1040, y + 104), accent)
     box(d, (x + 28, y + 23, x + 104, y + 94), fill=ORANGE, outline="#ffb866", r=35, width=3)
@@ -190,4 +191,29 @@ card(d, 1165, 938, 649, 212,
      [35, 33, 33, 33])
 finish(im, d, "Связь проекта редактора с Xcode сама по себе не меняет этот Swift-код.",
        "reality-composer-to-swift.png")
-print("Wrote three Blender-style four-panel diagrams to", ROOT)
+
+
+# 4: a material asset is created first, then assigned to one geometry entity.
+im, d = start("Как добавить материал на фигуру", "От общего default_material к отдельному зелёному покрытию")
+panel(im, d, 1, "Выдели нужный Box", 16, 167, CYAN, (0.50, 0.5), 0.16)
+card(d, 43, 320, 550, 213,
+     ["Hierarchy → IslandDraft", "Inspector → Model Component", "Material Slots:", "default_material"], CYAN,
+     [31, 29, 29, 31])
+
+panel(im, d, 2, "Создай свой ресурс", 1137, 167, ORANGE, (0.57, 0.5), 0.35)
+card(d, 1165, 320, 541, 221,
+     ["Project Browser → +", "Material → IslandGreen", "Пока на острове старый", "материал"], ORANGE,
+     [32, 32, 29, 29])
+
+panel(im, d, 3, "Задай вид поверхности", 16, 797, BLUE, (0.50, 0.5), 0.75)
+card(d, 43, 937, 600, 211,
+     ["Inspector → Shader", "Physically Based", "Base Color Tint → зелёный", "RGB: 76 / 175 / 95"], BLUE,
+     [31, 32, 29, 32])
+
+panel(im, d, 4, "Назначь острову", 1137, 797, GREEN, (0.56, 0.5), 1.0)
+card(d, 1165, 937, 650, 214,
+     ["Снова выбери IslandDraft", "Model Component →", "Material Slots → IslandGreen", "Проверь цвет в Viewport"], GREEN,
+     [30, 30, 30, 30])
+finish(im, d, "Ресурс материала сам по себе не перекрашивает фигуру — назначь его в Material Slots.",
+       "reality-composer-materials.png")
+print("Wrote four Blender-style four-panel diagrams to", ROOT)
