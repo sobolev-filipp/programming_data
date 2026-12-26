@@ -68,3 +68,6 @@
 ## Ноды материалов: наглядные карточки
 
 [Texture Coordinate, Mapping, Noise, Wave, Voronoi, ColorRamp, Image Texture, Bump, Principled BSDF и Material Output](глубокое-погружение/шейдерные-ноды.md#node-cards): назначение, параметры и примеры подключения с инфографиками. [Bump — отдельный подробный разбор](глубокое-погружение/шейдерные-ноды.md#bump).
+
+
+[Boolean: резак, Difference и материал среза](модификаторы.md#boolean) · [Mix Shader: покрытия и маска](глубокое-погружение/шейдерные-ноды.md#mix-mask).
