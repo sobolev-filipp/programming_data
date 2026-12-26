@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Викторина — Урок 6 «pip и JSON» (Python)</title>
+<style>
+  :root{
+    --bg1:#7dd3fc; --bg2:#0284c7; --card:#ffffff; --ink:#1f2937;
+    --accent:#0284c7; --ok:#16a34a; --bad:#dc2626; --soft:#e0f2fe;
+  }
+  *{box-sizing:border-box;font-family:"Segoe UI",system-ui,sans-serif}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,var(--bg1),var(--bg2));padding:20px;color:var(--ink)}
+  .app{background:var(--card);width:min(760px,100%);border-radius:24px;
+    box-shadow:0 25px 60px rgba(0,0,0,.35);padding:34px 34px 28px;position:relative;overflow:hidden}
+  h1{margin:0 0 6px;font-size:26px;text-align:center}
+  .sub{text-align:center;color:#64748b;margin-bottom:22px;font-size:15px}
+  .bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;margin-bottom:18px}
+  .bar>i{display:block;height:100%;width:0;background:var(--accent);transition:.4s}
+  .meta{display:flex;justify-content:space-between;font-size:14px;color:#64748b;margin-bottom:14px}
+  .q{font-size:22px;font-weight:700;margin:6px 0 20px;line-height:1.3}
+  .q code{background:#0f172a;color:#e2e8f0;padding:2px 8px;border-radius:6px;font-size:18px}
+  .opts{display:grid;gap:12px}
+  .opt{border:2px solid #e2e8f0;background:#fff;border-radius:14px;padding:15px 18px;font-size:18px;
+    text-align:left;cursor:pointer;transition:.15s;display:flex;align-items:center;gap:12px}
+  .opt:hover{border-color:var(--accent);background:var(--soft);transform:translateY(-2px)}
+  .opt b{background:var(--soft);color:var(--accent);width:30px;height:30px;border-radius:8px;
+    display:flex;align-items:center;justify-content:center;font-size:15px;flex:0 0 auto}
+  .opt span code{background:#0f172a;color:#e2e8f0;padding:1px 6px;border-radius:5px;font-size:16px}
+  .opt.ok{border-color:var(--ok);background:#dcfce7}
+  .opt.ok b{background:var(--ok);color:#fff}
+  .opt.bad{border-color:var(--bad);background:#fee2e2}
+  .opt.bad b{background:var(--bad);color:#fff}
+  .opt:disabled{cursor:default;transform:none}
+  .fb{margin-top:16px;padding:14px 16px;border-radius:12px;font-size:16px;display:none;line-height:1.4}
+  .fb.show{display:block}
+  .fb.good{background:#dcfce7;color:#166534}
+  .fb.no{background:#fee2e2;color:#991b1b}
+  .fb code{background:#0f172a;color:#e2e8f0;padding:1px 6px;border-radius:5px}
+  .btn{margin-top:18px;width:100%;padding:15px;border:0;border-radius:14px;background:var(--accent);
+    color:#fff;font-size:18px;font-weight:700;cursor:pointer;display:none}
+  .btn.show{display:block}
+  .btn:hover{filter:brightness(1.08)}
+  .center{text-align:center}
+  .score{font-size:64px;font-weight:800;margin:10px 0}
+  .emoji{font-size:70px}
+  .hint{color:#94a3b8;font-size:13px;text-align:center;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script>
+const QUESTIONS = [
+  {
+    "q": "Где выполняют <code>python -m pip install</code>?",
+    "a": [
+      "В терминале",
+      "В JSON-файле",
+      "Внутри print",
+      "В названии файла"
+    ],
+    "c": 0,
+    "e": "Установка — команда терминала."
+  },
+  {
+    "q": "Что делает <code>import json</code>?",
+    "a": [
+      "Скачивает пакет",
+      "Подключает стандартный модуль",
+      "Удаляет файл",
+      "Открывает браузер"
+    ],
+    "c": 1,
+    "e": "json входит в стандартную библиотеку Python."
+  },
+  {
+    "q": "Что записывает <code>json.dump(data, file)</code>?",
+    "a": [
+      "Имя папки",
+      "Только строки",
+      "Данные как JSON-текст",
+      "Список модулей"
+    ],
+    "c": 2,
+    "e": "dump преобразует данные Python и пишет в открытый файл."
+  },
+  {
+    "q": "Что возвращает <code>json.load(file)</code>?",
+    "a": [
+      "Новый пакет",
+      "Пустой файл",
+      "Только строку",
+      "Данные Python"
+    ],
+    "c": 3,
+    "e": "load читает JSON и восстанавливает структуру."
+  },
+  {
+    "q": "Чем в JSON становится <code>True</code>?",
+    "a": [
+      "true",
+      "True",
+      "yes",
+      "1"
+    ],
+    "c": 0,
+    "e": "JSON пишет логическое значение строчными буквами."
+  },
+  {
+    "q": "Чем в JSON становится <code>None</code>?",
+    "a": [
+      "None",
+      "null",
+      "empty",
+      "false"
+    ],
+    "c": 1,
+    "e": "JSON использует слово null."
+  },
+  {
+    "q": "Зачем передать <code>ensure_ascii=False</code>?",
+    "a": [
+      "Стереть файл",
+      "Проверить сеть",
+      "Оставить русские буквы читаемыми",
+      "Создать список"
+    ],
+    "c": 2,
+    "e": "Без него буквы могут быть записаны как \\u-последовательности."
+  },
+  {
+    "q": "Что меняет <code>indent=2</code>?",
+    "a": [
+      "Значения монет",
+      "Тип словаря",
+      "Режим файла",
+      "Оформление отступами"
+    ],
+    "c": 3,
+    "e": "Это форматирование текста, а не изменение данных."
+  },
+  {
+    "q": "Почему сохранёнку пишут в режиме <code>w</code>?",
+    "a": [
+      "Заменяют одно целое состояние",
+      "Дописывают только одну букву",
+      "Получают дату",
+      "Устанавливают пакет"
+    ],
+    "c": 0,
+    "e": "Старую версию заменяет обновлённый словарь."
+  },
+  {
+    "q": "Что произойдёт с двумя объектами JSON подряд в одном файле?",
+    "a": [
+      "Они станут списком",
+      "load не прочитает их как один объект",
+      "Они сольются в словарь",
+      "Превратятся в строки"
+    ],
+    "c": 1,
+    "e": "Два dump в a не создают общий массив."
+  },
+  {
+    "q": "Можно ли напрямую сохранить <code>set</code> через dump?",
+    "a": [
+      "Да, как кортеж",
+      "Да, как словарь",
+      "Нет, будет TypeError",
+      "Нет, будет NameError"
+    ],
+    "c": 2,
+    "e": "Сначала нужно представить данные подходящим типом, например списком."
+  },
+  {
+    "q": "Когда создаётся новое состояние в проекте?",
+    "a": [
+      "При каждом выборе меню",
+      "После каждой покупки",
+      "После выхода",
+      "Когда файл отсутствует или пуст"
+    ],
+    "c": 3,
+    "e": "Повторный запуск должен загрузить старое состояние."
+  },
+  {
+    "q": "😄 Где живёт команда pip install?",
+    "a": [
+      "В терминале",
+      "В рюкзаке героя",
+      "В словаре coins",
+      "В SVG-схеме"
+    ],
+    "c": 0,
+    "e": "Установку запускают отдельно от программы."
+  },
+  {
+    "q": "😄 Почему два JSON-героя подряд спорят?",
+    "a": [
+      "Не хватает монет",
+      "Это не один документ",
+      "Оба любят маяк",
+      "Нужен календарь"
+    ],
+    "c": 1,
+    "e": "load ожидает одно полное JSON-значение."
+  },
+  {
+    "q": "😄 Что надевает JSON на Python-слово True?",
+    "a": [
+      "Кавычки",
+      "Скобки",
+      "Маленькую букву t",
+      "Номер версии"
+    ],
+    "c": 2,
+    "e": "В JSON пишут true."
+  },
+  {
+    "q": "🤔 Игра изменила монеты только в словаре. Что увидит новый запуск?",
+    "a": [
+      "Новый счёт",
+      "Случайный счёт",
+      "Ошибка импорта",
+      "Старый счёт из файла"
+    ],
+    "c": 3,
+    "e": "Изменение памяти не сохраняется без dump."
+  },
+  {
+    "q": "🤔 Почему нельзя открыть старую сохранёнку в w до загрузки?",
+    "a": [
+      "Она очистится сразу",
+      "Пакет удалится",
+      "Дата изменится",
+      "Импорт повторится"
+    ],
+    "c": 0,
+    "e": "Режим w стирает при открытии."
+  },
+  {
+    "q": "🤔 Какой порядок верный для повторного запуска?",
+    "a": [
+      "new_game, стереть, load",
+      "load, изменить, dump",
+      "dump, load, удалить",
+      "pip, удалить, load"
+    ],
+    "c": 1,
+    "e": "Сначала восстановить состояние, затем изменить и сохранить."
+  }
+];
+
+let i=0, score=0, locked=false;
+const app=document.getElementById('app');
+
+function shuffle(){for(let k=QUESTIONS.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[QUESTIONS[k],QUESTIONS[j]]=[QUESTIONS[j],QUESTIONS[k]];}for(const Q of QUESTIONS){const cc=Q.a[Q.c];for(let k=Q.a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[Q.a[k],Q.a[j]]=[Q.a[j],Q.a[k]];}Q.c=Q.a.indexOf(cc);}}
+shuffle();
+
+function render(){
+  const Q=QUESTIONS[i];
+  app.innerHTML=`
+    <h1>Викторина: pip и JSON</h1>
+    <div class="sub">Урок 4 · Модуль 6 «Файлы, модули и интернет» · Python</div>
+    <div class="bar"><i style="width:${(i/QUESTIONS.length)*100}%"></i></div>
+    <div class="meta"><span>Вопрос ${i+1} из ${QUESTIONS.length}</span><span>⭐ Очки: ${score}</span></div>
+    <div class="q">${Q.q}</div>
+    <div class="opts" id="opts">
+      ${Q.a.map((t,n)=>`<button class="opt" data-n="${n}"><b>${n+1}</b><span>${t}</span></button>`).join('')}
+    </div>
+    <div class="fb" id="fb"></div>
+    <button class="btn" id="next">${i===QUESTIONS.length-1?'Показать результат →':'Следующий вопрос →'}</button>
+    <div class="hint">Можно отвечать клавишами 1–4</div>`;
+  locked=false;
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(+b.dataset.n));
+  document.getElementById('next').onclick=next;
+}
+
+function choose(n){
+  if(locked) return; locked=true;
+  const Q=QUESTIONS[i];
+  const opts=[...document.querySelectorAll('.opt')];
+  opts.forEach(b=>b.disabled=true);
+  opts[Q.c].classList.add('ok');
+  const fb=document.getElementById('fb');
+  if(n===Q.c){ score++; fb.className='fb show good'; fb.innerHTML='✅ Верно! '+Q.e; }
+  else { opts[n].classList.add('bad'); fb.className='fb show no'; fb.innerHTML='❌ Не совсем. '+Q.e; }
+  document.querySelector('.meta').children[1].textContent='⭐ Очки: '+score;
+  document.getElementById('next').classList.add('show');
+}
+
+function next(){ i++; if(i<QUESTIONS.length) render(); else result(); }
+
+function result(){
+  const pct=Math.round(score/QUESTIONS.length*100);
+  let em,msg;
+  if(pct===100){em='🏆';msg='Отлично! Ты умеешь сохранять и загружать данные JSON.';}
+  else if(pct>=70){em='🎉';msg='Хорошо! Повтори разницу между dump, load и режимами файла.';}
+  else if(pct>=40){em='👍';msg='Загляни в шпаргалку: сравни данные Python и текст JSON.';}
+  else {em='💪';msg='Открой итого.md и повтори первый и повторный запуск.';}
+  app.innerHTML=`
+    <div class="center">
+      <div class="emoji">${em}</div>
+      <h1>Готово!</h1>
+      <div class="score">${score} / ${QUESTIONS.length}</div>
+      <div class="sub">${msg}</div>
+      <button class="btn show" id="again">🔁 Пройти заново</button>
+    </div>`;
+  document.getElementById('again').onclick=()=>{i=0;score=0;shuffle();render();};
+}
+
+document.addEventListener('keydown',e=>{
+  if(['1','2','3','4'].includes(e.key)){ const b=document.querySelector(`.opt[data-n="${+e.key-1}"]`); if(b&&!b.disabled) choose(+e.key-1); }
+  if(e.key==='Enter'){ const nb=document.getElementById('next'); if(nb&&nb.classList.contains('show')) next(); }
+});
+
+render();
+</script>
+</body>
+</html>

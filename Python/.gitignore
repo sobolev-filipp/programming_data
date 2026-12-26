@@ -1,0 +1,3 @@
+# Python generates bytecode when an imported lesson module is run.
+__pycache__/
+*.pyc
