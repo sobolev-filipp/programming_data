@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 322" font-family="'Segoe UI',system-ui,sans-serif" role="img" aria-labelledby="title">
+  <title id="title">Четыре способа чтения файла</title>
+  <rect width="760" height="322" rx="18" fill="#f7f9fc"/>
+  <text x="30" y="46" font-size="24" font-weight="700" fill="#1f2937">Один файл, четыре способа чтения</text>
+  <text x="30" y="75" font-size="15" fill="#475569">Каждый пример начинает читать заново, с первой строки.</text>
+  <rect x="30" y="111" width="146" height="151" rx="12" fill="#0f172a"/>
+  <g fill="#e2e8f0" font-family="monospace" font-size="16">
+    <text x="48" y="145">Маяк\n</text>
+    <text x="48" y="180">\n</text>
+    <text x="48" y="215">Мост</text>
+  </g>
+  <g fill="#e0f2fe" stroke="#0284c7">
+    <rect x="203" y="104" width="524" height="37" rx="8"/>
+    <rect x="203" y="147" width="524" height="37" rx="8"/>
+    <rect x="203" y="190" width="524" height="37" rx="8"/>
+    <rect x="203" y="233" width="524" height="37" rx="8"/>
+  </g>
+  <g font-size="16" fill="#0c4a6e">
+    <text x="218" y="128">read()</text><text x="376" y="128">'Маяк\n\nМост'</text>
+    <text x="218" y="171">readline()</text><text x="376" y="171">'Маяк\n' за один вызов</text>
+    <text x="218" y="214">readlines()</text><text x="376" y="214">['Маяк\n', '\n', 'Мост']</text>
+    <text x="218" y="257">for line in file</text><text x="376" y="257">Три итерации, по строке в каждой</text>
+  </g>
+  <text x="30" y="300" font-size="15" font-style="italic" fill="#475569">Пустая строка '\n' читается, а ответ '' означает конец файла.</text>
+</svg>

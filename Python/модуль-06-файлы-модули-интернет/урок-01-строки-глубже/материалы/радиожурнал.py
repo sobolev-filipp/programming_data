@@ -1,4 +1,4 @@
-"""Радиожурнал: разбираем и собираем строки сообщений."""
+"""Радиожурнал маяка: проверка сообщений и подготовка текста журнала."""
 
 
 def parse_message(raw):
@@ -15,6 +15,13 @@ def parse_message(raw):
 
 def format_message(entry):
     return " | ".join([entry["name"], entry["place"], entry["report"]])
+
+
+def build_log(entries):
+    lines = []
+    for entry in entries:
+        lines.append(format_message(entry))
+    return "\n".join(lines)
 
 
 def show_entries(entries):
@@ -42,7 +49,7 @@ def search_entries(entries, query):
 def run():
     entries = []
     while True:
-        print("\n[1] Добавить  [2] Показать  [3] Найти  [0] Выход")
+        print("\n[1] Добавить  [2] Показать  [3] Найти  [4] Текст для файла  [0] Выход")
         choice = input("Выбор: ")
         if choice == "1":
             raw = input("Сообщение (имя | место | отчёт): ")
@@ -57,6 +64,11 @@ def run():
         elif choice == "3":
             query = input("Что найти: ")
             search_entries(entries, query)
+        elif choice == "4":
+            if entries:
+                print(build_log(entries))
+            else:
+                print("Журнал пуст.")
         elif choice == "0":
             print("Смена окончена.")
             break

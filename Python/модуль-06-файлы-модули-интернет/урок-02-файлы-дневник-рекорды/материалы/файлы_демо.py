@@ -1,14 +1,25 @@
-"""Короткий опыт с режимами: запускайте в папке, где можно создать файл."""
+"""Четыре способа прочитать один и тот же учебный файл."""
 
-with open("demo_records.txt", "w", encoding="utf-8") as file:
-    file.write("Лея;12\n")
+NAME = "demo_radio.txt"
 
-with open("demo_records.txt", "a", encoding="utf-8") as file:
-    file.write("Макс;17\n")
+with open(NAME, "w", encoding="utf-8") as file:
+    file.writelines(["Маяк\n", "\n", "Мост"])
 
-with open("demo_records.txt", "r", encoding="utf-8") as file:
-    print(file.read(), end="")
+with open(NAME, "r", encoding="utf-8") as file:
+    print(f"Весь текст: {repr(file.read())}")
 
-with open("demo_records.txt", "r", encoding="utf-8") as file:
-    for line in file:
-        print("Строка:", line.strip())
+with open(NAME, "r", encoding="utf-8") as file:
+    print(f"Все строки: {file.readlines()}")
+
+with open(NAME, "r", encoding="utf-8") as file:
+    print("Цикл for:")
+    for number, line in enumerate(file, 1):
+        print(f"{number}: {repr(line)}")
+
+with open(NAME, "r", encoding="utf-8") as file:
+    print("Цикл while и readline:")
+    while True:
+        line = file.readline()
+        print(repr(line))
+        if line == "":
+            break
