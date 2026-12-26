@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:MovieCatalogApp"
+             x:Class="MovieCatalogApp.MainPage"
+             BackgroundColor="#F3F4FA">
+    <Grid Padding="20" RowSpacing="12" RowDefinitions="Auto,Auto,Auto,Auto,*">
+        <Label Grid.Row="0" Text="Каталог фильмов" FontSize="26"
+               FontAttributes="Bold" TextColor="#28284A" />
+
+        <VerticalStackLayout Grid.Row="1" Spacing="8">
+            <Entry x:Name="TitleEntry" Placeholder="Название фильма" />
+            <Entry x:Name="GenreEntry" Placeholder="Жанр" />
+        </VerticalStackLayout>
+
+        <HorizontalStackLayout Grid.Row="2" Spacing="10">
+            <Button Text="Добавить" Clicked="OnAddClicked" />
+            <Button Text="Удалить выбранный" Clicked="OnRemoveClicked" />
+        </HorizontalStackLayout>
+
+        <Label x:Name="StatusLabel" Grid.Row="3"
+               Text="Выбери фильм или добавь свой" TextColor="#4D4D67" />
+
+        <CollectionView x:Name="MoviesView" Grid.Row="4"
+                        SelectionMode="Single"
+                        SelectionChanged="OnSelectionChanged">
+            <CollectionView.EmptyView>
+                <Label Text="Каталог пуст. Добавь первый фильм."
+                       HorizontalOptions="Center" VerticalOptions="Center" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="local:Movie">
+                    <Border Stroke="#BEC1D8" StrokeThickness="1"
+                            BackgroundColor="White" Padding="12" Margin="0,4">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding Title}" FontSize="18"
+                                   FontAttributes="Bold" TextColor="#28284A" />
+                            <Label Text="{Binding Genre}" TextColor="#666680" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
