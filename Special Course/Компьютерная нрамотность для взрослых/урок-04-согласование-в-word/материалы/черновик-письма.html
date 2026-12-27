@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Учебный черновик письма</title>
+  <style>
+    body { font: 1.05rem/1.5 system-ui, sans-serif; color: #172338; margin: 3rem auto; max-width: 46rem; padding: 0 1.25rem; }
+    label { display: block; font-weight: 650; margin: 1rem 0 .25rem; }
+    input, textarea, button { font: inherit; }
+    input[type=email], input[type=text], textarea { box-sizing: border-box; width: 100%; padding: .5rem; border: 1px solid #6c7d91; border-radius: .25rem; }
+    button { margin-top: 1rem; padding: .5rem .85rem; }
+    ul { padding-left: 1.4rem; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Учебный черновик письма</h1>
+  <p>Письмо сохранится как EML на этом компьютере. Страница работает локально и ничего не отправляет.</p>
+  <form id="draft">
+    <label for="to">Кому</label>
+    <input id="to" type="email" placeholder="coord@office.example" required>
+    <label for="subject">Тема письма</label>
+    <input id="subject" type="text" maxlength="64" required>
+    <label for="message">Текст письма</label>
+    <textarea id="message" rows="8" required></textarea>
+    <label for="attachments">Вложения — согласованные DOCX и PDF</label>
+    <input id="attachments" type="file" accept=".docx,.pdf" multiple required>
+    <ul id="file-list" aria-label="Выбранные вложения"></ul>
+    <button type="submit">Сохранить черновик EML</button>
+    <p id="status" role="status"></p>
+  </form>
+</main>
+<script>
+  const form = document.getElementById('draft');
+  const attachments = document.getElementById('attachments');
+  const fileList = document.getElementById('file-list');
+  const status = document.getElementById('status');
+  const encoder = new TextEncoder();
+  const fileTypes = {
+    docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    pdf: 'application/pdf'
+  };
+
+  function extension(filename) {
+    return filename.split('.').pop().toLowerCase();
+  }
+
+  function base64(bytes) {
+    const pieces = [];
+    for (let offset = 0; offset < bytes.length; offset += 16384) {
+      pieces.push(String.fromCharCode(...bytes.subarray(offset, offset + 16384)));
+    }
+    return btoa(pieces.join(''));
+  }
+
+  function lines(bytes) {
+    return (base64(bytes).match(/.{1,76}/g) || []).join('\r\n');
+  }
+
+  function encodeSubject(value) {
+    const chunks = [];
+    let chunk = '';
+    for (const character of value) {
+      if (encoder.encode(chunk + character).length > 39) {
+        chunks.push(chunk);
+        chunk = '';
+      }
+      chunk += character;
+    }
+    if (chunk) chunks.push(chunk);
+    return chunks.map(part => '=?UTF-8?B?' + base64(encoder.encode(part)) + '?=').join('\r\n ');
+  }
+
+  function encodeFilename(filename) {
+    return encodeURIComponent(filename).replace(/[!'()*]/g, character =>
+      '%' + character.charCodeAt(0).toString(16).toUpperCase());
+  }
+
+  attachments.addEventListener('change', () => {
+    fileList.replaceChildren();
+    for (const file of attachments.files) {
+      const row = document.createElement('li');
+      row.textContent = file.name;
+      fileList.append(row);
+    }
+    status.textContent = '';
+  });
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const files = Array.from(attachments.files);
+    const types = files.map(file => extension(file.name));
+    if (files.length !== 2 || !types.includes('docx') || !types.includes('pdf')) {
+      status.textContent = 'Выберите один согласованный DOCX и один PDF.';
+      return;
+    }
+    const recipient = document.getElementById('to').value.trim();
+    const subject = document.getElementById('subject').value.trim();
+    const message = document.getElementById('message').value.trim();
+    if (!subject || !message) {
+      status.textContent = 'Заполните тему и текст письма.';
+      return;
+    }
+    const boundary = 'Lesson04_' + Date.now().toString(16);
+    const parts = [
+      'X-Unsent: 1',
+      'To: ' + recipient,
+      'Subject: ' + encodeSubject(subject),
+      'MIME-Version: 1.0',
+      'Content-Type: multipart/mixed; boundary="' + boundary + '"',
+      '',
+      '--' + boundary,
+      'Content-Type: text/plain; charset=UTF-8',
+      'Content-Transfer-Encoding: base64',
+      '',
+      lines(encoder.encode(message))
+    ];
+    try {
+      for (const file of files) {
+        const ext = extension(file.name);
+        parts.push(
+          '--' + boundary,
+          'Content-Type: ' + fileTypes[ext],
+          'Content-Disposition: attachment;',
+          " filename*=UTF-8''" + encodeFilename(file.name),
+          'Content-Transfer-Encoding: base64',
+          '',
+          lines(new Uint8Array(await file.arrayBuffer()))
+        );
+      }
+      parts.push('--' + boundary + '--', '');
+      const url = URL.createObjectURL(new Blob([parts.join('\r\n')], {type:'message/rfc822'}));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'Учебный черновик.eml';
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+      status.textContent = 'Черновик сохранён с двумя вложениями. Проверьте папку загрузок.';
+    } catch {
+      status.textContent = 'Не удалось прочитать вложения. Выберите доступные локальные файлы и повторите.';
+    }
+  });
+</script>
+</body>
+</html>
