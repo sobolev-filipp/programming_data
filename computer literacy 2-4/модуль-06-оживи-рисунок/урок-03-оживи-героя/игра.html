@@ -27,13 +27,14 @@
   .card .badge{position:absolute;top:-8px;left:-8px;width:26px;height:26px;border-radius:50%;background:#37c871;color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;font-weight:bold;}
   .card .kk{position:absolute;bottom:3px;right:6px;font-size:11px;color:#9a96b8;}
   .say{min-height:22px;font-size:16px;font-weight:bold;margin:10px 0 2px;color:#2e9e5b;}
-  .over,.startc{background:rgba(255,255,255,.97);border-radius:16px;padding:14px;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
-  .bip{width:76px;height:auto;margin-bottom:4px;}
+  .over,.startc{background:rgba(255,255,255,.97);border-radius:16px;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;line-height:1.35;overflow-wrap:anywhere;}
+  .bip{width:76px;max-width:100%;height:auto;flex:none;}
   .btn{border:none;border-radius:16px;background:var(--yellow);color:#6b4e00;font-size:21px;font-weight:bold;padding:11px 26px;margin-top:10px;cursor:pointer;box-shadow:0 5px 0 #d9a900;}
   .btn:active{transform:translateY(3px);box-shadow:0 2px 0 #d9a900;}
   .big{font-size:24px;color:#2e9e5b;margin:4px 0;}
   .stars{font-size:38px;letter-spacing:3px;}
-  .tip{color:#9a96b8;font-size:12px;margin-top:9px;}
+  .tip{color:#67648a;font-size:13px;margin:0;}
+  @media(max-width:400px){.stage{padding:14px 12px}.startc,.over{padding:12px 4px}.startc .big{font-size:21px}.hud{flex-wrap:wrap;font-size:15px}}
   .hidden{display:none !important;}
 </style>
 </head>
@@ -41,16 +42,17 @@
 <div class="stage">
   <h1>🎞 Кадр за кадром</h1>
   <div class="sub">Кадры перепутались! Нажимай их по порядку — от начала к концу.</div>
-  <div class="hud">
-    <span class="box">⭐ <span id="score">0</span></span>
-    <span class="box">🎬 собрано <span id="streak">0</span></span>
-    <span class="box">❤️ <span id="lives">❤️❤️❤️</span></span>
-  </div>
-
   <div class="center">
-    <div class="task"><div class="lbl">Собери мультик:</div><div class="nm" id="tname">…</div><div class="arrow">👉 от первого кадра к последнему</div></div>
-    <div class="cards" id="cards"></div>
-    <div class="say" id="say"></div>
+    <div id="playScreen" class="hidden">
+      <div class="hud">
+        <span class="box">⭐ <span id="score">0</span></span>
+        <span class="box">🎬 собрано <span id="streak">0</span></span>
+        <span class="box">❤️ <span id="lives">❤️❤️❤️</span></span>
+      </div>
+      <div class="task"><div class="lbl">Собери мультик:</div><div class="nm" id="tname">…</div><div class="arrow">👉 от первого кадра к последнему</div></div>
+      <div class="cards" id="cards"></div>
+      <div class="say" id="say"></div>
+    </div>
 
     <div class="startc" id="startScreen">
       <svg class="bip" viewBox="0 0 120 130" xmlns="http://www.w3.org/2000/svg">
@@ -62,7 +64,7 @@
         <rect x="34" y="88" width="52" height="30" rx="14" fill="#43b7ff"/>
       </svg>
       <div class="big">Собери кадры по порядку!</div>
-      <p style="max-width:34ch;color:#5a5680;margin:0 auto">Аниматор раскладывает кадры от первого к последнему. Нажимай картинки по порядку — от начала движения к концу. Ошибся — минус жизнь!</p>
+      <p style="max-width:34ch;color:#5a5680;margin:0 auto">Нажимай картинки от первого кадра к последнему. Ошибка стоит одной жизни.</p>
       <button class="btn" onclick="startGame()">▶ Играть!</button>
       <p class="tip">Клик по кадрам или клавиши 1–4. 3 жизни.</p>
     </div>
@@ -141,6 +143,7 @@ function pick(b){
 function startGame(){
   document.getElementById('startScreen').classList.add('hidden');
   document.getElementById('overScreen').classList.add('hidden');
+  document.getElementById('playScreen').classList.remove('hidden');
   score=0; solved=0; lives=3; running=true;
   scoreEl.textContent='0'; streakEl.textContent='0'; livesEl.textContent='❤️❤️❤️';
   sayEl.textContent='С какого кадра начинается?'; sayEl.style.color='#2e9e5b';
@@ -148,6 +151,7 @@ function startGame(){
 }
 function endGame(){
   running=false;
+  document.getElementById('playScreen').classList.add('hidden');
   document.getElementById('overScreen').classList.remove('hidden');
   document.getElementById('overTitle').textContent='Монтаж окончен! 🎬';
   const st = score>=12?5:score>=9?4:score>=6?3:score>=3?2:1;
