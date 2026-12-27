@@ -1,6 +1,8 @@
 # MAUI: справочник по урокам 1–8
 
-> Этот справочник помогает **самостоятельно повторить второй блок по урок 8 включительно**. Здесь есть запуск проекта, объяснение XAML и C#, свойства изученных элементов, события с точными параметрами обработчиков и несколько готовых маленьких примеров. Если забыл `if`, массивы или методы C#, открой [общий справочник](../Справочник.md).
+> Постоянный адрес этого файла: `C#/Справочник-MAUI.md`. Ссылка есть в [главном README](README.md) и [README блока 2](блок-2-maui/README.md). Название файла не меняется при добавлении новых уроков.
+
+> Этот справочник помогает **самостоятельно повторить второй блок по урок 8 включительно**. Здесь есть запуск проекта, объяснение XAML и C#, свойства изученных элементов, события с точными параметрами обработчиков и несколько готовых маленьких примеров. Если забыл `if`, массивы или методы C#, открой [общий справочник](Справочник.md).
 
 **Как пользоваться:** сначала найди задачу в [быстром указателе](#быстрый-указатель), затем посмотри таблицу элемента и пример. XAML-фрагменты вставляют **внутрь страницы или контейнера**, C#-обработчики — **внутрь класса `MainPage`** в `MainPage.xaml.cs`. Примеры независимы: одинаковые имена в разных фрагментах не означают, что их нужно все вставить в один файл.
 
@@ -18,6 +20,7 @@
 | изменить яркость или температуру | [Switch, Slider, Stepper, ProgressBar](#этап-6-панель-умного-дома) | 6 |
 | выбрать дату и время поездки | [DatePicker и TimePicker](#этап-7-дата-время-и-поездка) | 7 |
 | показать каталог объектов | [Класс, коллекция и CollectionView](#этап-8-класс-коллекция-и-collectionview) | 8 |
+| разложить карточки по колонкам | [Изображения, сетка и перенос](#изображения-сетка-и-перенос) | 8 |
 | разобраться с `sender` и `e` | [События](#события-и-параметры-обработчика) | 1–6 |
 | взять несколько случаев вместе | [Готовый пример](#полный-небольшой-пример-анкета-кружка) | повторение |
 
@@ -29,7 +32,7 @@
 
 ### Windows: Visual Studio
 
-1. Установи Visual Studio с нагрузкой **.NET Multi-platform App UI development**. Для курса на **.NET 10** нужна подходящая версия Visual Studio; если в классе стоит VS 2022 с .NET 8/9, выбирай установленный совместимый шаблон. Сверь версии в [справочнике среды](среда-VisualStudio-и-VSCode.md).
+1. Установи Visual Studio с нагрузкой **.NET Multi-platform App UI development**. Для курса на **.NET 10** нужна подходящая версия Visual Studio; если в классе стоит VS 2022 с .NET 8/9, выбирай установленный совместимый шаблон. Сверь версии в [справочнике среды](справочники/среда-VisualStudio-и-VSCode.md).
 2. Открой Visual Studio → **Create a new project** → найди **.NET MAUI App** (не MAUI Blazor) → **Next**.
 3. Дай проекту имя, например `ClubApp`. Сохрани его в локальной папке, где есть права на запись.
 4. В Solution Explorer найди `MainPage.xaml` и вложенный `MainPage.xaml.cs`. Сначала поменяй только эти два файла.
@@ -38,7 +41,7 @@
 
 ### Mac: VS Code и терминал
 
-Нужны .NET SDK, MAUI workload и **полный Xcode** для Mac Catalyst. Установку, выбор совместимой версии Xcode и устранение ошибок после обновлений macOS/iOS смотри в [подробной инструкции среды](среда-VisualStudio-и-VSCode.md#-maui-блоки-23--подробно). Команды ниже выполняются в терминале **из папки с `.csproj`**:
+Нужны .NET SDK, MAUI workload и **полный Xcode** для Mac Catalyst. Установку, выбор совместимой версии Xcode и устранение ошибок после обновлений macOS/iOS смотри в [подробной инструкции среды](справочники/среда-VisualStudio-и-VSCode.md#-maui-блоки-23--подробно). Команды ниже выполняются в терминале **из папки с `.csproj`**:
 
 ```bash
 dotnet --version
@@ -61,8 +64,8 @@ dotnet build -t:Run -f net10.0-maccatalyst
 | C# не видит `x:Name` | проверить `x:Class`, namespace, совпадение имён; пересобрать проект |
 | XAML не открывается | найти первую ошибку разметки: закрывающий тег, кавычки, свойство |
 | старое окно после правок | сохранить оба файла, остановить запуск и пересобрать |
-| Mac сообщает о Xcode/SDK/signing | проверить совместимость Xcode и MAUI; подробный [разбор ошибок](среда-VisualStudio-и-VSCode.md#5а--главное-правило-xcode-и-maui-workload-должны-совпадать-по-версии) |
-| Windows сообщает о развёртывании | проверить Windows Machine, режим разработчика и локальную папку; см. [диагностику](среда-VisualStudio-и-VSCode.md#4а-windows-стандартный-maui-проект-не-запускается-инструкция-для-преподавателя) |
+| Mac сообщает о Xcode/SDK/signing | проверить совместимость Xcode и MAUI; подробный [разбор ошибок](справочники/среда-VisualStudio-и-VSCode.md#5а--главное-правило-xcode-и-maui-workload-должны-совпадать-по-версии) |
+| Windows сообщает о развёртывании | проверить Windows Machine, режим разработчика и локальную папку; см. [диагностику](справочники/среда-VisualStudio-и-VSCode.md#4а-windows-стандартный-maui-проект-не-запускается-инструкция-для-преподавателя) |
 
 ### Какие файлы в проекте
 
@@ -75,7 +78,7 @@ dotnet build -t:Run -f net10.0-maccatalyst
 | `Resources/Images` | изображения приложения | когда добавляем картинку |
 | `ИмяПроекта.csproj` | платформы, версия .NET, параметры сборки | только если понимаем, что меняем |
 
-**Новая страница:** в Visual Studio добавляют **.NET MAUI ContentPage (XAML)** через **Add → New Item**. На Mac страницу можно создать двумя согласованными файлами `SecondPage.xaml` и `SecondPage.xaml.cs` с одинаковым `x:Class` и namespace; точные шаги и пример файлов есть в [справочнике среды](среда-VisualStudio-и-VSCode.md#8-как-создать-новую-страницу-экран). **Переходы между страницами изучаются позже**, поэтому в уроках 1–6 все итоговые проекты остаются на одной странице.
+**Новая страница:** в Visual Studio добавляют **.NET MAUI ContentPage (XAML)** через **Add → New Item**. На Mac страницу можно создать двумя согласованными файлами `SecondPage.xaml` и `SecondPage.xaml.cs` с одинаковым `x:Class` и namespace; точные шаги и пример файлов есть в [справочнике среды](справочники/среда-VisualStudio-и-VSCode.md#8-как-создать-новую-страницу-экран). **Переходы между страницами изучаются позже**, поэтому в уроках 1–6 все итоговые проекты остаются на одной странице.
 
 ---
 
@@ -153,6 +156,10 @@ public partial class MainPage : ContentPage
 | CheckBox / RadioButton | `CheckedChanged` | `OnCheck(object? sender, CheckedChangedEventArgs e)` | `e.Value` (`bool`) |
 | Switch | `Toggled` | `OnToggle(object? sender, ToggledEventArgs e)` | `e.Value` (`bool`) |
 | Slider / Stepper | `ValueChanged` | `OnValue(object? sender, ValueChangedEventArgs e)` | `e.OldValue`, `e.NewValue` (`double`) |
+| DatePicker | `DateSelected` | `OnDate(object? sender, DateChangedEventArgs e)` | `e.OldDate`, `e.NewDate` |
+| TimePicker | `TimeSelected` (MAUI 9+) | `OnTime(object? sender, TimeChangedEventArgs e)` | `e.OldTime`, `e.NewTime` |
+| CollectionView | `SelectionChanged` | `OnPickMovie(object? sender, SelectionChangedEventArgs e)` | `e.CurrentSelection`, `e.PreviousSelection` |
+| CollectionView | `SizeChanged` | `OnResize(object? sender, EventArgs e)` | `((CollectionView)sender).Width` после проверки типа |
 
 `object?` означает: значение может быть `null`. **Не пиши `(Button)sender` без проверки**, если не уверен в источнике. Проверка типа одновременно даёт переменную нужного типа:
 
@@ -166,7 +173,7 @@ private void OnAnyButtonClicked(object? sender, EventArgs e)
 
 Так один метод можно назначить нескольким кнопкам. В XAML у каждой пишут `Clicked="OnAnyButtonClicked"`. Если элемент уже имеет `x:Name`, проще обратиться прямо к нему: `NameEntry.Text`, `FilmPicker.SelectedIndex`. Если одинаковый обработчик обслуживает **несколько** элементов, `sender` помогает узнать, какой именно изменился.
 
-**Важно:** `TextChanged`, `Toggled`, `CheckedChanged` и `ValueChanged` могут сработать и тогда, когда значение изменил **код**, а не ученик. При создании страницы начальные значения тоже могут вызвать события. Если обработчик обращается к ещё не созданному элементу, используй приём `ready` из [урока 6](../блок-2-maui/урок-06-умный-дом/урок.md#6-события-и-порядок-запуска-страницы).
+**Важно:** `TextChanged`, `Toggled`, `CheckedChanged` и `ValueChanged` могут сработать и тогда, когда значение изменил **код**, а не ученик. При создании страницы начальные значения тоже могут вызвать события. Если обработчик обращается к ещё не созданному элементу, используй приём `ready` из [урока 6](блок-2-maui/урок-06-умный-дом/урок.md#6-события-и-порядок-запуска-страницы).
 
 ---
 
@@ -366,7 +373,7 @@ Grid.SetColumn(one, 0);
 grid.Add(one);
 ```
 
-Grid сам **не** вычисляет результат калькулятора. Кнопки вызывают `Clicked`, а поля класса хранят первое число и выбранную операцию **между нажатиями**. Локальная переменная внутри обработчика исчезнет после его завершения. [Разбор калькулятора по шагам](../блок-2-maui/урок-03-grid-калькулятор/урок.md).
+Grid сам **не** вычисляет результат калькулятора. Кнопки вызывают `Clicked`, а поля класса хранят первое число и выбранную операцию **между нажатиями**. Локальная переменная внутри обработчика исчезнет после его завершения. [Разбор калькулятора по шагам](блок-2-maui/урок-03-grid-калькулятор/урок.md).
 
 **Частые ошибки:** использовать индекс 1 для первой строки; забыть `ColumnDefinitions` и ожидать два столбца; путать `ColumnSpan="2"` с `Column="2"`; класть ProgressBar или Slider в слишком узкий столбец `Auto`.
 
@@ -500,7 +507,7 @@ private void OnFilmChanged(object? sender, EventArgs e)
 }
 ```
 
-**Связать фильм и цену:** `string[] films = { "Комета", "Океан" }; int[] prices = { 300, 400 };`. Оба массива должны иметь одинаковый порядок. После проверки индекса `prices[index]` — цена выбранного фильма. [Рабочий пример из урока 4](../блок-2-maui/урок-04-билеты-в-кино/урок.md).
+**Связать фильм и цену:** `string[] films = { "Комета", "Океан" }; int[] prices = { 300, 400 };`. Оба массива должны иметь одинаковый порядок. После проверки индекса `prices[index]` — цена выбранного фильма. [Рабочий пример из урока 4](блок-2-maui/урок-04-билеты-в-кино/урок.md).
 
 ### CheckBox — независимый флажок
 
@@ -555,7 +562,7 @@ private void OnSizeChanged(object? sender, CheckedChangedEventArgs e)
 }
 ```
 
-При переходе на другой размер событие может прийти **дважды**: прежняя кнопка станет `false`, новая — `true`. Если общий метод пересчитывает цену, ему удобно читать `SmallRadio.IsChecked`, `MediumRadio.IsChecked`, `LargeRadio.IsChecked` и начинать расчёт заново. [Проект пиццы](../блок-2-maui/урок-05-конструктор-пиццы/урок.md).
+При переходе на другой размер событие может прийти **дважды**: прежняя кнопка станет `false`, новая — `true`. Если общий метод пересчитывает цену, ему удобно читать `SmallRadio.IsChecked`, `MediumRadio.IsChecked`, `LargeRadio.IsChecked` и начинать расчёт заново. [Проект пиццы](блок-2-maui/урок-05-конструктор-пиццы/урок.md).
 
 ---
 
@@ -697,7 +704,7 @@ private void OnLightToggled(object? sender, ToggledEventArgs e)
 }
 ```
 
-`e` — второй параметр обработчика. В `e.Value` уже лежит **новое** положение Switch. Обычный `if/else` читается так: `true` → светлая тема, `false` → тёмная. Короткая запись `e.Value ? AppTheme.Light : AppTheme.Dark` делает тот же выбор, но пока можно не использовать её. `ready` — поле класса: `private bool ready;`. После `InitializeComponent()` ставим исходную тему `AppTheme.Light`, затем `ready = true` и `UpdateHome()`. Полный согласованный код — в [уроке 6](../блок-2-maui/урок-06-умный-дом/урок.md). Системная тема компьютера не меняется.
+`e` — второй параметр обработчика. В `e.Value` уже лежит **новое** положение Switch. Обычный `if/else` читается так: `true` → светлая тема, `false` → тёмная. Короткая запись `e.Value ? AppTheme.Light : AppTheme.Dark` делает тот же выбор, но пока можно не использовать её. `ready` — поле класса: `private bool ready;`. После `InitializeComponent()` ставим исходную тему `AppTheme.Light`, затем `ready = true` и `UpdateHome()`. Полный согласованный код — в [уроке 6](блок-2-maui/урок-06-умный-дом/урок.md). Системная тема компьютера не меняется.
 
 ---
 
@@ -884,21 +891,21 @@ public partial class MainPage : ContentPage
 
 | Урок | Проект и готовые исходники |
 |---|---|
-| 1 | [«Моё настроение»](../блок-2-maui/урок-01-введение-maui-счётчик/урок.md) |
-| 2 | [«Конструктор космического корабля»](../блок-2-maui/урок-02-макеты-stack/урок.md) |
-| 3 | [«Калькулятор»](../блок-2-maui/урок-03-grid-калькулятор/урок.md) |
-| 4 | [«Генератор билетов в кино»](../блок-2-maui/урок-04-билеты-в-кино/урок.md) |
-| 5 | [«Конструктор пиццы»](../блок-2-maui/урок-05-конструктор-пиццы/урок.md) |
-| 6 | [«Умный дом»](../блок-2-maui/урок-06-умный-дом/урок.md) |
+| 1 | [«Моё настроение»](блок-2-maui/урок-01-введение-maui-счётчик/урок.md) |
+| 2 | [«Конструктор космического корабля»](блок-2-maui/урок-02-макеты-stack/урок.md) |
+| 3 | [«Калькулятор»](блок-2-maui/урок-03-grid-калькулятор/урок.md) |
+| 4 | [«Генератор билетов в кино»](блок-2-maui/урок-04-билеты-в-кино/урок.md) |
+| 5 | [«Конструктор пиццы»](блок-2-maui/урок-05-конструктор-пиццы/урок.md) |
+| 6 | [«Умный дом»](блок-2-maui/урок-06-умный-дом/урок.md) |
 
-**Официальные страницы для проверки свойств и событий:** [контролы MAUI](https://learn.microsoft.com/en-us/dotnet/maui/user-interface/controls/?view=net-maui-10.0), [Grid](https://learn.microsoft.com/en-us/dotnet/maui/user-interface/layouts/grid?view=net-maui-10.0), [Picker](https://learn.microsoft.com/en-us/dotnet/maui/user-interface/controls/picker?view=net-maui-10.0), [темы](https://learn.microsoft.com/en-us/dotnet/maui/user-interface/system-theme-changes?view=net-maui-10.0). Подробности установки и ошибок запуска — в [справочнике среды](среда-VisualStudio-и-VSCode.md).
+**Официальные страницы для проверки свойств и событий:** [контролы MAUI](https://learn.microsoft.com/en-us/dotnet/maui/user-interface/controls/?view=net-maui-10.0), [Grid](https://learn.microsoft.com/en-us/dotnet/maui/user-interface/layouts/grid?view=net-maui-10.0), [Picker](https://learn.microsoft.com/en-us/dotnet/maui/user-interface/controls/picker?view=net-maui-10.0), [темы](https://learn.microsoft.com/en-us/dotnet/maui/user-interface/system-theme-changes?view=net-maui-10.0). Подробности установки и ошибок запуска — в [справочнике среды](справочники/среда-VisualStudio-и-VSCode.md).
 
 
 ---
 
 ## Этап 7. Дата, время и поездка
 
-В [уроке 7](../блок-2-maui/урок-07-планировщик-поездки/урок.md) мы рассчитываем прибытие по дате и времени вылета. В готовом [проекте](../блок-2-maui/урок-07-планировщик-поездки/материалы/README-проект.md) используются два новых элемента.
+В [уроке 7](блок-2-maui/урок-07-планировщик-поездки/урок.md) мы рассчитываем прибытие по дате и времени вылета. В готовом [проекте](блок-2-maui/урок-07-планировщик-поездки/материалы/README-проект.md) используются два новых элемента.
 
 > **Момент** (`DateTime`) — конкретная точка в календаре. **Промежуток** (`TimeSpan`) — длина времени. Вылет и прибытие — моменты, длительность полёта — промежуток.
 
@@ -988,29 +995,31 @@ DateTime arrival = departure + flight;
 ResultLabel.Text = arrival.ToString("dd.MM.yyyy HH:mm");
 ```
 
-**Частая ошибка:** показать лишь `arrival.Hour`. Так пропадёт дата, и ночное прибытие будет выглядеть как прибытие в тот же день. Показывай дату вместе со временем. Для полного вывода, проверок минут и городов смотри [урок 7](../блок-2-maui/урок-07-планировщик-поездки/урок.md).
+**Частая ошибка:** показать лишь `arrival.Hour`. Так пропадёт дата, и ночное прибытие будет выглядеть как прибытие в тот же день. Показывай дату вместе со временем. Для полного вывода, проверок минут и городов смотри [урок 7](блок-2-maui/урок-07-планировщик-поездки/урок.md).
 
 
 ---
 
 ## Этап 8. Класс, коллекция и CollectionView
 
-В [уроке 8](../блок-2-maui/урок-08-каталог-фильмов/урок.md) каждый фильм — объект класса `Movie`, а экран строится по коллекции. Перед началом вспомни: **класс** описывает вид объекта, **объект** хранит конкретные значения. Например, у класса `Subject` есть `Name` и `Room`, а «Математика / 305» — конкретный объект. У нашего `Movie` свойства `Title` и `Genre`.
+В [уроке 8](блок-2-maui/урок-08-каталог-фильмов/урок.md) каждый фильм — объект класса `Movie`, а экран строится по коллекции. Перед началом вспомни: **класс** описывает вид объекта, **объект** хранит конкретные значения. Например, у класса `Subject` есть `Name` и `Room`, а «Математика / 305» — конкретный объект. У нашего `Movie` свойства `Title`, `Genre` и `Poster` — имя изображения.
 
 ```csharp
 public class Movie
 {
     public string Title { get; set; }
     public string Genre { get; set; }
-    public Movie(string title, string genre)
+    public string Poster { get; set; }
+    public Movie(string title, string genre, string poster)
     {
         Title = title;
         Genre = genre;
+        Poster = poster;
     }
 }
 ```
 
-`new Movie("Тайна маяка", "Приключения")` вызывает конструктор: аргументы попадают в параметры `title` и `genre`, затем в свойства нового объекта. Два вызова `new` дадут **два независимых объекта**.
+`new Movie("Тайна маяка", "Приключения", "poster_lighthouse.png")` вызывает конструктор: аргументы попадают в параметры `title`, `genre` и `poster`, затем в одноимённые свойства нового объекта. Два вызова `new` дадут **два независимых объекта**.
 
 ### ObservableCollection<T>
 
@@ -1018,7 +1027,7 @@ public class Movie
 
 ```csharp
 private readonly ObservableCollection<Movie> movies = new();
-movies.Add(new Movie("Тайна маяка", "Приключения"));
+movies.Add(new Movie("Тайна маяка", "Приключения", "poster_lighthouse.png"));
 ```
 
 Поле `movies` объявляется внутри класса `MainPage`, **вне обработчиков**. `readonly` запрещает заменить коллекцию, но не мешает `Add` и `Remove`. `ObservableCollection` не сообщает автоматически об изменении `film.Title` у существующего объекта; для этого нужна отдельная тема `INotifyPropertyChanged`.
@@ -1034,16 +1043,23 @@ movies.Add(new Movie("Тайна маяка", "Приключения"));
 | `EmptyView` | текст или элемент | что видно при пустом списке |
 | `SelectionMode` | `None`, `Single`, `Multiple` | сколько объектов можно выбрать |
 | `SelectedItem` | объект или `null` | выбранный объект при одиночном выборе |
+| `ItemsLayout` | `GridItemsLayout` или `LinearItemsLayout` | способ раскладки карточек |
 
 В XAML:
 
 ```xml
 <CollectionView x:Name="MoviesView" SelectionMode="Single"
-                SelectionChanged="OnSelectionChanged">
+                SelectionChanged="OnSelectionChanged"
+                SizeChanged="OnMoviesViewSizeChanged">
+    <CollectionView.ItemsLayout>
+        <GridItemsLayout Orientation="Vertical" Span="1"
+                         HorizontalItemSpacing="12" VerticalItemSpacing="12" />
+    </CollectionView.ItemsLayout>
     <CollectionView.EmptyView><Label Text="Каталог пуст" /></CollectionView.EmptyView>
     <CollectionView.ItemTemplate>
         <DataTemplate x:DataType="local:Movie">
             <VerticalStackLayout>
+                <Image Source="{Binding Poster}" HeightRequest="150" Aspect="AspectFill" />
                 <Label Text="{Binding Title}" />
                 <Label Text="{Binding Genre}" />
             </VerticalStackLayout>
@@ -1079,4 +1095,72 @@ if (MoviesView.SelectedItem is Movie selected)
     movies.Remove(selected);
 ```
 
-**Частая ошибка:** считать `SelectedItem` номером строки. При `Single` это сам объект `Movie` или `null`. Перед удалением лучше показать пользователю сообщение, если выбор отсутствует. Полный пример с проверками и исходниками — в [уроке](../блок-2-maui/урок-08-каталог-фильмов/урок.md).
+**Частая ошибка:** считать `SelectedItem` номером строки. При `Single` это сам объект `Movie` или `null`. Перед удалением лучше показать пользователю сообщение, если выбор отсутствует. Полный пример с проверками и исходниками — в [уроке](блок-2-maui/урок-08-каталог-фильмов/урок.md).
+
+
+### Изображения, сетка и перенос
+
+![Схема переноса карточек](блок-2-maui/урок-08-каталог-фильмов/изображения/колонки-и-перенос.svg)
+
+В фильме `Poster` — текст с именем картинки. Исходные учебные SVG лежат в `Resources/Images` MAUI-проекта. После копирования файлов пересобери приложение; обработанный MAUI ресурс в коде и привязке называется с `.png`, например `poster_lighthouse.png`. `Image Source="{Binding Poster}"` берёт имя изображения из текущего объекта.
+
+| Свойство Image | Тип и пример | Что делает |
+|---|---|---|
+| `Source` | имя ресурса, `{Binding Poster}` | выбирает рисунок карточки |
+| `HeightRequest` | число больше 0, `150` | задаёт высоту области |
+| `Aspect` | `AspectFit`, `AspectFill`, `Fill`, `Center` | задаёт способ вписывания; `AspectFill` может обрезать края |
+
+`CollectionView.ItemsLayout` в нашем проекте содержит `GridItemsLayout`:
+
+| Свойство GridItemsLayout | Допустимые значения | Смысл |
+|---|---|---|
+| `Orientation` | `Vertical`, `Horizontal` | направление прокрутки; при Vertical — колонки |
+| `Span` | целое число от 1 | число колонок при Vertical |
+| `HorizontalItemSpacing` | неотрицательное число | промежуток между колонками |
+| `VerticalItemSpacing` | неотрицательное число | промежуток между строками |
+
+`Span="2"` ставит две карточки рядом, третью — на следующую строку. Но **само число колонок не адаптируется**. При `SizeChanged` мы читаем `view.Width`: меньше 560 → 1 колонка, 560–899 → 2, от 900 → 3. Эти пороги выбирает автор проекта.
+
+**XAML-подключение события:**
+
+```xml
+<CollectionView x:Name="MoviesView"
+                SizeChanged="OnMoviesViewSizeChanged" />
+```
+
+**C#-обработчик:**
+
+```csharp
+private void OnMoviesViewSizeChanged(object? sender, EventArgs e)
+{
+    if (sender is not CollectionView view ||
+        view.ItemsLayout is not GridItemsLayout grid) return;
+    if (view.Width <= 0) return;
+    int columns;
+    if (view.Width >= 900) columns = 3;
+    else if (view.Width >= 560) columns = 2;
+    else columns = 1;
+    if (grid.Span != columns) grid.Span = columns;
+}
+```
+
+`sender` проверяется до чтения `Width`. `e` имеет тип `EventArgs` и ширину не содержит. Схема соответствует [итоговому коду урока 8](блок-2-maui/урок-08-каталог-фильмов/урок.md).
+
+### Дополнительный пример события TimePicker в MAUI 9 и 10
+
+В основном проекте урока 7 время читается по `Button.Clicked`, чтобы код работал и с MAUI 8. Если у тебя MAUI 9 или 10, можно подключить `TimeSelected`. На MAUI 8 этот пример **не соберётся**.
+
+```xml
+<TimePicker TimeSelected="OnTimeSelected" />
+```
+
+```csharp
+private void OnTimeSelected(object? sender, TimeChangedEventArgs e)
+{
+    TimeSpan? time = e.NewTime;
+    ResultLabel.Text = time == null ? "Время не выбрано"
+        : time.Value.ToString(@"hh\:mm");
+}
+```
+
+`sender` здесь TimePicker. `e.OldTime` — прежнее время, `e.NewTime` — новое. В MAUI 10 значение может отсутствовать, поэтому переменная `TimeSpan?` и проверка `null` подходят для примера. На MAUI 8 используй кнопку из раздела урока 7.

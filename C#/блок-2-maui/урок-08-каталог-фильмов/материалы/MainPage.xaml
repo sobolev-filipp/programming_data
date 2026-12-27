@@ -23,7 +23,13 @@
 
         <CollectionView x:Name="MoviesView" Grid.Row="4"
                         SelectionMode="Single"
-                        SelectionChanged="OnSelectionChanged">
+                        SelectionChanged="OnSelectionChanged"
+                        SizeChanged="OnMoviesViewSizeChanged">
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout Orientation="Vertical" Span="1"
+                                 HorizontalItemSpacing="12"
+                                 VerticalItemSpacing="12" />
+            </CollectionView.ItemsLayout>
             <CollectionView.EmptyView>
                 <Label Text="Каталог пуст. Добавь первый фильм."
                        HorizontalOptions="Center" VerticalOptions="Center" />
@@ -31,8 +37,10 @@
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="local:Movie">
                     <Border Stroke="#BEC1D8" StrokeThickness="1"
-                            BackgroundColor="White" Padding="12" Margin="0,4">
+                            BackgroundColor="White" Padding="12">
                         <VerticalStackLayout Spacing="4">
+                            <Image Source="{Binding Poster}" HeightRequest="150"
+                                   Aspect="AspectFill" />
                             <Label Text="{Binding Title}" FontSize="18"
                                    FontAttributes="Bold" TextColor="#28284A" />
                             <Label Text="{Binding Genre}" TextColor="#666680" />

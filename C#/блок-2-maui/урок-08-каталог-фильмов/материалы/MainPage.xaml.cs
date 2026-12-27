@@ -9,11 +9,13 @@ public class Movie
 {
     public string Title { get; set; }
     public string Genre { get; set; }
+    public string Poster { get; set; }
 
-    public Movie(string title, string genre)
+    public Movie(string title, string genre, string poster)
     {
         Title = title;
         Genre = genre;
+        Poster = poster;
     }
 }
 
@@ -25,8 +27,8 @@ public partial class MainPage : ContentPage
     {
         InitializeComponent();
         MoviesView.ItemsSource = movies;
-        movies.Add(new Movie("Тайна маяка", "Приключения"));
-        movies.Add(new Movie("Звёздный маршрут", "Фантастика"));
+        movies.Add(new Movie("Тайна маяка", "Приключения", "poster_lighthouse.png"));
+        movies.Add(new Movie("Звёздный маршрут", "Фантастика", "poster_space.png"));
     }
 
     private void OnAddClicked(object? sender, EventArgs e)
@@ -39,7 +41,7 @@ public partial class MainPage : ContentPage
             return;
         }
 
-        movies.Add(new Movie(title, genre));
+        movies.Add(new Movie(title, genre, "poster_default.png"));
         TitleEntry.Text = "";
         GenreEntry.Text = "";
         StatusLabel.Text = "Фильм добавлен. Всего: " + movies.Count;
@@ -64,5 +66,19 @@ public partial class MainPage : ContentPage
         {
             StatusLabel.Text = "Выбран фильм: " + selected.Title;
         }
+    }
+
+    private void OnMoviesViewSizeChanged(object? sender, EventArgs e)
+    {
+        if (sender is not CollectionView view ||
+            view.ItemsLayout is not GridItemsLayout grid)
+            return;
+
+        double width = view.Width;
+        if (width <= 0) return;
+
+        int columns = width >= 900 ? 3 : width >= 560 ? 2 : 1;
+        if (grid.Span != columns)
+            grid.Span = columns;
     }
 }
