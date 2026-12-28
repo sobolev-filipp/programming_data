@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1880" height="1060" viewBox="0 0 1880 1060">
+<rect width="1880" height="1060" fill="#081c2c" />
+<text x="35" y="55" font-family="Arial,sans-serif" font-size="34" fill="#50d9e8">Бетон: один Mapping, три карты, один Principled</text>
+<text x="35" y="100" font-family="Arial,sans-serif" font-size="24" fill="#edf7ff">Все Image Texture: Box, Blend 0.2. Цвет sRGB; шероховатость и высота Non-Color.</text>
+<rect x="30" y="420" width="230" height="180" rx="12" fill="#17374d" stroke="#50d9e8" stroke-width="2" />
+<text x="45" y="455" font-family="Arial,sans-serif" font-size="24" fill="#edf7ff">Texture Coordinate</text>
+<text x="45" y="505" font-family="Arial,sans-serif" font-size="20" fill="#edf7ff">Выход: Generated</text>
+<rect x="310" y="420" width="220" height="180" rx="12" fill="#17374d" stroke="#50d9e8" stroke-width="2" />
+<text x="325" y="455" font-family="Arial,sans-serif" font-size="24" fill="#edf7ff">Mapping</text>
+<text x="325" y="505" font-family="Arial,sans-serif" font-size="20" fill="#edf7ff">Вход: Vector</text>
+<text x="325" y="535" font-family="Arial,sans-serif" font-size="20" fill="#edf7ff">Выход: Vector</text>
+<path d="M260 510 C315 510 255 510 310 510" fill="none" stroke="#ad8ced" stroke-width="4" />
+<circle cx="310" cy="510" r="6" fill="#ad8ced" />
+<rect x="620" y="180" width="370" height="180" rx="12" fill="#17374d" stroke="#50d9e8" stroke-width="2" />
+<text x="635" y="215" font-family="Arial,sans-serif" font-size="24" fill="#edf7ff">Image: diff</text>
+<text x="635" y="265" font-family="Arial,sans-serif" font-size="20" fill="#edf7ff">sRGB · карта цвета</text>
+<text x="635" y="295" font-family="Arial,sans-serif" font-size="20" fill="#edf7ff">rough_concrete_diff_4k.jpg</text>
+<path d="M530 510 C585 510 565 225 620 225" fill="none" stroke="#ad8ced" stroke-width="4" />
+<circle cx="620" cy="225" r="6" fill="#ad8ced" />
+<text x="635" y="236" font-family="Arial,sans-serif" font-size="18" fill="#ad8ced">Vector</text>
+<text x="920" y="343" font-family="Arial,sans-serif" font-size="19" fill="#f8d45f">Color</text>
+<rect x="620" y="420" width="370" height="180" rx="12" fill="#17374d" stroke="#50d9e8" stroke-width="2" />
+<text x="635" y="455" font-family="Arial,sans-serif" font-size="24" fill="#edf7ff">Image: rough</text>
+<text x="635" y="505" font-family="Arial,sans-serif" font-size="20" fill="#edf7ff">Non-Color · шероховатость</text>
+<text x="635" y="535" font-family="Arial,sans-serif" font-size="20" fill="#edf7ff">rough_concrete_rough_4k.exr</text>
+<path d="M530 510 C585 510 565 465 620 465" fill="none" stroke="#ad8ced" stroke-width="4" />
+<circle cx="620" cy="465" r="6" fill="#ad8ced" />
+<text x="635" y="476" font-family="Arial,sans-serif" font-size="18" fill="#ad8ced">Vector</text>
+<text x="920" y="583" font-family="Arial,sans-serif" font-size="19" fill="#f8d45f">Color</text>
+<rect x="620" y="660" width="370" height="180" rx="12" fill="#17374d" stroke="#50d9e8" stroke-width="2" />
+<text x="635" y="695" font-family="Arial,sans-serif" font-size="24" fill="#edf7ff">Image: disp</text>
+<text x="635" y="745" font-family="Arial,sans-serif" font-size="20" fill="#edf7ff">Non-Color · высота</text>
+<text x="635" y="775" font-family="Arial,sans-serif" font-size="20" fill="#edf7ff">rough_concrete_disp_4k.png</text>
+<path d="M530 510 C585 510 565 705 620 705" fill="none" stroke="#ad8ced" stroke-width="4" />
+<circle cx="620" cy="705" r="6" fill="#ad8ced" />
+<text x="635" y="716" font-family="Arial,sans-serif" font-size="18" fill="#ad8ced">Vector</text>
+<text x="920" y="823" font-family="Arial,sans-serif" font-size="19" fill="#f8d45f">Color</text>
+<rect x="1310" y="200" width="270" height="700" rx="12" fill="#17374d" stroke="#50d9e8" stroke-width="2" />
+<text x="1325" y="235" font-family="Arial,sans-serif" font-size="24" fill="#edf7ff">Principled BSDF</text>
+<text x="1325" y="335" font-family="Arial,sans-serif" font-size="20" fill="#edf7ff">Metallic 0</text>
+<text x="1325" y="275" font-family="Arial,sans-serif" font-size="23" fill="#f8d45f">Base Color</text>
+<text x="1325" y="515" font-family="Arial,sans-serif" font-size="23" fill="#edf7ff">Roughness</text>
+<text x="1325" y="755" font-family="Arial,sans-serif" font-size="23" fill="#ad8ced">Normal</text>
+<text x="1495" y="855" font-family="Arial,sans-serif" font-size="21" fill="#73de9e">BSDF</text>
+<path d="M990 335 C1045 335 1255 270 1310 270" fill="none" stroke="#f8d45f" stroke-width="4" />
+<circle cx="1310" cy="270" r="6" fill="#f8d45f" />
+<path d="M990 575 C1045 575 1255 510 1310 510" fill="none" stroke="#bfc9d2" stroke-width="4" />
+<circle cx="1310" cy="510" r="6" fill="#bfc9d2" />
+<rect x="1040" y="660" width="220" height="180" rx="12" fill="#17374d" stroke="#50d9e8" stroke-width="2" />
+<text x="1055" y="695" font-family="Arial,sans-serif" font-size="24" fill="#edf7ff">Bump</text>
+<text x="1055" y="745" font-family="Arial,sans-serif" font-size="20" fill="#edf7ff">Strength 0.2</text>
+<text x="1055" y="775" font-family="Arial,sans-serif" font-size="20" fill="#edf7ff">Distance 0.01</text>
+<text x="1055" y="720" font-family="Arial,sans-serif" font-size="20" fill="#edf7ff">Height</text>
+<path d="M990 815 C1045 815 985 705 1040 705" fill="none" stroke="#bfc9d2" stroke-width="4" />
+<circle cx="1040" cy="705" r="6" fill="#bfc9d2" />
+<path d="M1260 790 C1315 790 1255 750 1310 750" fill="none" stroke="#ad8ced" stroke-width="4" />
+<circle cx="1310" cy="750" r="6" fill="#ad8ced" />
+<rect x="1660" y="740" width="200" height="180" rx="12" fill="#17374d" stroke="#50d9e8" stroke-width="2" />
+<text x="1675" y="775" font-family="Arial,sans-serif" font-size="24" fill="#edf7ff">Output</text>
+<text x="1675" y="825" font-family="Arial,sans-serif" font-size="20" fill="#edf7ff">Surface</text>
+<path d="M1580 850 C1635 850 1605 820 1660 820" fill="none" stroke="#73de9e" stroke-width="4" />
+<circle cx="1660" cy="820" r="6" fill="#73de9e" />
+<text x="35" y="965" font-family="Arial,sans-serif" font-size="25" fill="#edf7ff">Цвет → Base Color · Roughness → Roughness · Высота → Bump Height → Normal</text>
+<text x="35" y="1010" font-family="Arial,sans-serif" font-size="24" fill="#b8d7e8">Bump меняет освещение мелких неровностей. Пролом остаётся задачей Boolean.</text>
+<text x="1170" y="825" font-family="Arial" font-size="20" fill="#ad8ced">Normal</text></svg>

@@ -28,6 +28,6 @@
 <text x="1450" y="200" fill="white" font-size="22">Material Output</text>
 <text x="1450" y="320" fill="white" font-size="20">Surface ← BSDF</text>
 <circle cx="1435" cy="250" r="7" fill="#69d383"/>
-<text x="35" y="520" fill="#a2dcec" font-size="22">Outer: бетон.jpg · Damage: бетон-скол.jpg. Меняется изображение, связи остаются теми же.</text>
+<text x="35" y="520" fill="#a2dcec" font-size="22">Outer: rough_concrete_diff_4k.jpg · Damage: бетон-скол.jpg.</text>
 <text x="35" y="565" fill="#a2dcec" font-size="21">Это цветовые изображения, не готовые Normal/Height-карты. Фото не прорезает бетонную геометрию.</text>
 </g></svg>
