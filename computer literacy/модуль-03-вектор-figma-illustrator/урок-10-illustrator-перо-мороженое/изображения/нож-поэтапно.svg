@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="400" viewBox="0 0 1100 400">
+  <rect width="1100" height="400" fill="#FFF4E2"/>
+  <defs>
+    <path id="spoon" d="M610 115 C618 103 646 109 647 125 L540 305 C565 326 569 359 553 388 C537 414 505 420 482 399 C459 380 465 344 487 319 L508 295 Z"/>
+    <path id="spoon-top" d="M610 115 C618 103 646 109 647 125 L540 305 L545 310 H500 L508 295 Z"/>
+    <path id="spoon-bottom" d="M500 310 H545 C565 326 569 359 553 388 C537 414 505 420 482 399 C459 380 465 344 487 319 Z"/>
+  </defs>
+  <g fill="white" stroke="#CBD2D7"><rect x="20" y="24" width="250" height="350" rx="14"/><rect x="290" y="24" width="250" height="350" rx="14"/><rect x="560" y="24" width="250" height="350" rx="14"/><rect x="830" y="24" width="250" height="350" rx="14"/></g>
+  <g font-family="Arial" font-size="17" font-weight="bold" fill="#102B46" text-anchor="middle"><text x="145" y="58">1. Целая ложка</text><text x="415" y="58">2. Разрез внутри шарика</text><text x="685" y="58">3. Две части</text><text x="955" y="58">4. В мороженом</text></g>
+  <g transform="translate(-240 25) scale(.7)"><use href="#spoon" fill="#E5E8EA" stroke="#102B46" stroke-width="6"/></g>
+  <g transform="translate(30 25) scale(.7)"><use href="#spoon" fill="#E5E8EA" stroke="#102B46" stroke-width="6"/><path d="M450 310 H590" stroke="#E97870" stroke-width="5" stroke-dasharray="11 8"/></g>
+  <g transform="translate(300 25) scale(.7)"><use href="#spoon-bottom" fill="#AEB9C2" stroke="#102B46" stroke-width="6"/><use href="#spoon-top" fill="#E5E8EA" stroke="#102B46" stroke-width="6"/></g>
+  <g transform="translate(570 25) scale(.7)"><use href="#spoon-bottom" fill="#AEB9C2" stroke="#102B46" stroke-width="6"/><path d="M445 300 C465 258 548 262 579 301 C611 347 588 410 540 433 C485 454 428 409 445 300Z" fill="#F78FAE" stroke="#102B46" stroke-width="7"/><use href="#spoon-top" fill="#E5E8EA" stroke="#102B46" stroke-width="6"/></g>
+  <g font-family="Arial" font-size="15" fill="#526070" text-anchor="middle"><text x="145" y="346">Замкнутый силуэт</text><text x="415" y="346">Жест через оба края</text><text x="685" y="346">Не сдвигай части</text><text x="955" y="346">Верх спереди, низ сзади</text></g>
+</svg>

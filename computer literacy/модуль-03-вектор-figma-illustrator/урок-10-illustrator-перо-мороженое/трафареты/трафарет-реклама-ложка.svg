@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800pt" height="1000pt" viewBox="0 0 800 1000">
+  <rect width="800" height="1000" fill="white"/>
+  <g font-family="Arial" fill="#102B46"><text x="40" y="45" font-size="24">ЛОЖКА · вход в мороженое</text><text x="40" y="75" font-size="15">Серый путь A–G строится целиком. Красная линия — жест Ножа.</text></g>
+  <path d="M610 115 C618 103 646 109 647 125 L540 305 C565 326 569 359 553 388 C537 414 505 420 482 399 C459 380 465 344 487 319 L508 295 Z" fill="none" stroke="#A7AEB3" stroke-width="2.5"/>
+  <path d="M450 310 H590" stroke="#E97870" stroke-width="2" stroke-dasharray="9 6"/>
+  <g fill="#102B46" font-family="Arial" font-size="14"><text x="603" y="105">A</text><text x="652" y="122">B</text><text x="543" y="295">C</text><text x="563" y="394">D</text><text x="467" y="422">E</text><text x="454" y="318">F</text><text x="495" y="285">G</text></g>
+  <text x="40" y="820" font-family="Arial" font-size="17" fill="#A7454C">После разреза верхнюю часть оставь перед мороженым.</text>
+  <text x="40" y="850" font-family="Arial" font-size="17" fill="#A7454C">Нижнюю часть спрячь за мороженым.</text>
+  <text x="40" y="940" font-family="Arial" font-size="15" fill="#526070">800 × 1000 pt · заблокируй шаблон, рисуй на новом слое</text>
+</svg>
