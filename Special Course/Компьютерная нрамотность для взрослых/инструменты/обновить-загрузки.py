@@ -13,7 +13,7 @@ LINK = re.compile(
     r'<a href="(?P<href>[^"]*)" download(?:="[^"]*")?'
     r'(?: data-source="(?P<source>[^"]*)")?>'
 )
-ALLOWED_EXTENSIONS = {".txt", ".png", ".docx"}
+ALLOWED_EXTENSIONS = {".txt", ".png", ".docx", ".csv", ".xlsx"}
 
 
 def update_page(page: Path, check: bool) -> bool:
